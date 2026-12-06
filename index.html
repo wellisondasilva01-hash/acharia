@@ -54,41 +54,25 @@
       <div class="cats-round-grid" id="categorias-redondas"></div>
     </section>
 
-    <!-- HERO refeito: foto da modelo sem nada por cima; texto abaixo (mobile)
-         ou ao lado, em painel navy (tablet/desktop) -->
-    <section class="hero" id="hero" style="margin-bottom:0">
+    <!-- HERO (novo topo): um só bloco, dividido ao meio — modelo à
+         esquerda, texto à direita em fundo creme, sem nada por cima
+         da modelo. Baixo e largo (~280px no celular, ~420px no
+         desktop) para os produtos aparecerem logo na primeira tela.
+         Sem subtítulo, sem faixa de confiança (foi para o rodapé)
+         e sem carrossel. -->
+    <section class="hero" id="hero">
       <div class="hero-media">
         <picture>
           <source media="(max-width: 767px)" srcset="assets/img/hero-poster-mobile.jpg">
-          <img src="assets/img/hero-poster.jpg" width="1600" height="1067" alt="Modelo com vestido midi creme em parede clara — coleção Acharia" fetchpriority="high">
+          <img src="assets/img/hero-poster.jpg" width="1600" height="1067" alt="Modelo com vestido midi creme em parede clara — coleção Acharia" fetchpriority="high" onerror="var s=this.closest('picture').querySelector('source');if(s)s.remove();if(!this.dataset.fb){this.dataset.fb='1';this.src=(this.currentSrc||'').indexOf('mobile')>-1?'assets/img/hero-poster.jpg':'assets/img/hero-poster-mobile.jpg';}else{this.style.display='none';this.closest('.hero-media').style.background='var(--navy)';}">
         </picture>
       </div>
       <div class="hero-content">
         <span class="eyebrow">Escolhidos a dedo, só para você</span>
-        <h1 id="hero-titulo">O look que você merece, sem pagar caro.</h1>
-        <p id="hero-subtitulo">Peças com avaliação real de quem comprou. A gente garimpou — você só escolhe.</p>
-        <a class="hero-link" href="?categoria=ate-50" id="hero-cta">Ver coleção →</a>
-        <p class="trust-micro">★ Avaliação real de quem comprou · Compra segura na Shopee</p>
+        <h1>O look que você merece, sem pagar caro.</h1>
+        <a class="hero-link" href="?categoria=ate-50">Ver coleção →</a>
       </div>
     </section>
-
-    <!-- Banner tendência: Réveillon (clicável) -->
-    <a class="banner-tendencia" href="?ocasiao=reveillon" aria-label="Ver looks brancos de Réveillon até R$ 50">
-      <img src="assets/img/banner-reveillon.jpg" width="900" height="300" alt="Mulher de vestido branco e dourado na praia ao entardecer, festa de Réveillon" loading="lazy">
-      <span class="banner-tendencia-texto">
-        <span class="eyebrow">Réveillon · 31 de dezembro</span>
-        <span class="banner-tendencia-titulo">Looks brancos até R$ 50 para brilhar na virada</span>
-        <span class="banner-tendencia-cta">Ver os looks →</span>
-      </span>
-    </a>
-
-    <!-- Faixa de confiança -->
-    <div class="trust-strip" role="list">
-      <div role="listitem"><span class="ico">✓</span><p>Compra segura</p><small>pagamento direto na Shopee</small></div>
-      <div role="listitem"><span class="ico">★</span><p>Avaliação real de quem comprou</p><small>nota de quem já comprou</small></div>
-      <div role="listitem"><span class="ico">R$</span><p>Preço justo, conferido</p><small>sem desconto inventado</small></div>
-      <div role="listitem"><span class="ico">♥</span><p>Escolhido a dedo</p><small>não é catálogo — só o que vale a pena</small></div>
-    </div>
 
     <div class="wrap" style="padding-top:48px">
       <!-- Destaques da semana: rolagem lateral -->
@@ -271,6 +255,7 @@
           </ul>
         </div>
       </div>
+      <p class="footer-trust">★ Avaliação real de quem comprou · Compra segura na Shopee</p>
       <p class="disclaimer">Aviso de afiliado: a Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso. As fotos dos produtos são as da Shopee; algumas fotos foram geradas para representar fielmente o produto anunciado.</p>
       <p class="copy">© 2026 Acharia — Todos os direitos reservados.</p>
     </div>
@@ -310,14 +295,6 @@
         `<a href="?categoria=${c.slug}" data-cat="${c.slug}">${escapeHtml(c.nome)}</a>`).join('');
       document.getElementById('footer-categorias').innerHTML = cat.categorias.map(c =>
         `<li><a href="?categoria=${c.slug}">${escapeHtml(c.nome)}</a></li>`).join('');
-
-      const banner = (cat.banners || []).find(b => b.ativo);
-      if (banner) {
-        document.getElementById('hero-titulo').textContent = banner.titulo;
-        document.getElementById('hero-subtitulo').textContent = banner.subtitulo;
-        // Texto fixo "Ver coleção →", como na referência; só o destino vem do banner.
-        document.getElementById('hero-cta').href = banner.link;
-      }
 
       const visiveis = cat.produtos.filter(p => p.visivel !== false);
 
@@ -458,9 +435,12 @@
         // Com o "Ver tudo" ativo, a home continua inteira visível e só a
         // grade "Todos os produtos" mostra o filtro (é ela que o usuário
         // vê ao rolar até lá). Filtro manual ou link direto (?categoria=,
-        // ?ocasiao=, busca) esconde as seções e mostra só o catálogo.
+        // ?ocasiao=, busca) esconde o hero e as seções, e mostra só o
+        // catálogo — os círculos de categoria ficam SEMPRE visíveis:
+        // hero e frases ficam só na home, e a página filtrada vai
+        // direto a título + filtros + produtos.
         const filtrando = (estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null || estado.colecao) && !verTudoAtivo;
-        ['secao-destaques', 'secao-para-voce', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
+        ['hero', 'secao-destaques', 'secao-para-voce', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
           document.getElementById(id).classList.toggle('hidden', !!filtrando));
         const p = new URLSearchParams();
         if (estado.q) p.set('q', estado.q);

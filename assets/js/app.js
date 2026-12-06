@@ -26,8 +26,8 @@ async function carregarCatalogo() {
     localStorage.removeItem('vynel_catalogo');
   } catch (e) { /* armazenamento indisponível: segue normalmente */ }
   const normalizar = (d) => {
-    if (Array.isArray(d)) return { produtos: d, categorias: [], looks: [], banners: [] };
-    if (d && Array.isArray(d.produtos)) return { produtos: d.produtos, categorias: d.categorias || [], looks: d.looks || [], banners: d.banners || [] };
+    if (Array.isArray(d)) return { produtos: d, categorias: [], looks: [] };
+    if (d && Array.isArray(d.produtos)) return { produtos: d.produtos, categorias: d.categorias || [], looks: d.looks || [] };
     return null;
   };
   const esperar = (ms) => new Promise(r => setTimeout(r, ms));
@@ -45,7 +45,7 @@ async function carregarCatalogo() {
       }
     }
   }
-  CATALOGO = { produtos: [], categorias: [], looks: [], banners: [] };
+  CATALOGO = { produtos: [], categorias: [], looks: [] };
   return CATALOGO;
   })();
   return CATALOGO_PROMESSA;

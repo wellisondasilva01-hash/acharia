@@ -208,76 +208,33 @@ section { margin-bottom: var(--section-gap); }
 .trust-micro { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .trust-micro .star { color: var(--gold); }
 
-/* ---------- Hero refeito: nada cobre a modelo ----------
-   Mobile: foto em cima (modelo inteira, sem corte) e texto ABAIXO num
-   bloco navy — nunca sobreposto à foto.
-   Tablet/Desktop: duas colunas — texto navy à esquerda, foto à direita. */
-.hero { display: grid; grid-template-columns: 1fr; background: var(--navy-deep); color: #fff; overflow: hidden; margin: 12px 12px 0; border-radius: 18px; }
-/* Altura por proporção (4/5) em vez de 380px fixo: a foto da modelo
-   respira em telas estreitas sem cortar. */
-.hero-media { position: relative; aspect-ratio: 4 / 5; background: #cfc0ac; }
+/* ---------- Hero (novo topo): um só bloco, dividido ao meio ----------
+   Modelo à esquerda, texto à direita em fundo creme — sem nada por
+   cima da modelo. Baixo e largo para os produtos aparecerem logo:
+   280px no celular, 380px no tablet, 420px no desktop. Sem subtítulo,
+   sem faixa de confiança e sem carrossel. */
+.hero {
+  display: grid; grid-template-columns: 47% 53%;
+  height: 280px; max-height: 300px;
+  background: var(--cream); color: var(--navy);
+  overflow: hidden; margin: 12px 12px 0; border-radius: 18px;
+}
+.hero-media { position: relative; background: #cfc0ac; min-height: 0; }
 .hero-media picture { display: block; width: 100%; height: 100%; }
 .hero-media img {
   width: 100%; height: 100%; display: block;
-  object-fit: contain; object-position: center;
+  object-fit: cover; object-position: center;
 }
 .hero-content {
-  background: var(--navy); padding: 20px 20px 22px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 12px 12px; min-width: 0; overflow: hidden;
 }
-.hero-content .eyebrow { color: var(--gold); margin-bottom: 8px; }
-.hero-content h1 { color: #fff; font-size: 26px; max-width: none; margin-bottom: 8px; }
-.hero-content p { color: rgba(255, 255, 255, .92); font-size: 14px; max-width: none; margin-bottom: 4px; }
+.hero-content .eyebrow { color: var(--gold); margin-bottom: 4px; font-size: 10px; line-height: 1.3; }
+.hero-content h1 { color: var(--navy); font-size: 19px; line-height: 1.15; max-width: none; margin-bottom: 8px; }
 .hero-link {
-  display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .02em;
+  display: inline-flex; align-items: center; min-height: 40px;
+  color: var(--navy); font-weight: 700; font-size: 13px; letter-spacing: .02em; white-space: nowrap;
 }
-.hero-content .trust-micro { color: rgba(255, 255, 255, .8); margin-top: 2px; }
-
-/* ---------- Banner tendência (clicável) ---------- */
-.banner-tendencia {
-  position: relative; display: block; overflow: hidden;
-  margin: 0; line-height: 0;
-}
-.banner-tendencia img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 1; object-fit: cover; max-height: 160px; }
-.banner-tendencia::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(10, 30, 50, .72) 0%, rgba(10, 30, 50, .38) 55%, rgba(10, 30, 50, .08) 100%);
-}
-.banner-tendencia-texto {
-  position: absolute; z-index: 2; left: 20px; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 6px; line-height: 1.2; max-width: 34ch;
-}
-.banner-tendencia-texto .eyebrow { color: var(--gold-light); margin-bottom: 0; }
-.banner-tendencia-titulo {
-  font-family: var(--font-display); font-weight: 600; color: #fff;
-  font-size: 24px; letter-spacing: -0.01em; line-height: 1.15;
-}
-.banner-tendencia-cta {
-  display: inline-block; align-self: flex-start; margin-top: 6px;
-  background: var(--gold); color: var(--navy-deep); font-weight: 700; font-size: 13px;
-  letter-spacing: .04em; padding: 9px 16px; border-radius: 999px;
-}
-.banner-tendencia:hover .banner-tendencia-cta, .banner-tendencia:active .banner-tendencia-cta { background: var(--gold-light); }
-@media (max-width: 767px) {
-  .banner-tendencia-texto { left: 16px; gap: 4px; max-width: 42ch; }
-  .banner-tendencia-titulo { font-size: 19px; }
-  .banner-tendencia-cta { font-size: 12px; padding: 8px 14px; margin-top: 4px; min-height: 36px; display: inline-flex; align-items: center; }
-}
-@media (min-width: 768px) {
-  .banner-tendencia img { max-height: 280px; }
-  .banner-tendencia-texto { left: 48px; }
-  .banner-tendencia-titulo { font-size: 36px; }
-}
-
-/* ---------- Faixa de confiança ---------- */
-.trust-strip {
-  background: var(--white); border-bottom: 1px solid var(--border);
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border);
-}
-.trust-strip div { background: var(--white); padding: 16px 12px; text-align: center; }
-.trust-strip .ico { display: block; font-size: 20px; color: var(--gold); margin-bottom: 4px; }
-.trust-strip p { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.4; }
-.trust-strip small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 
 /* ---------- Cards de produto ---------- */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -472,6 +429,8 @@ body.has-sticky-cta { padding-bottom: 84px; }
 .site-footer a { color: rgba(255, 255, 255, .85); }
 .site-footer a:hover { color: #fff; }
 .footer-grid { display: grid; gap: 28px; margin-bottom: 28px; }
+/* Linha de confiança — mora só no rodapé, não no hero. */
+.footer-trust { font-size: 13px; font-weight: 600; color: var(--gold-light); margin-bottom: 18px; }
 /* Textos secundários do rodapé com contraste ≥4.5:1 (branco 75% sobre navy). */
 .disclaimer { font-size: 12px; color: rgba(255, 255, 255, .75); border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 18px; line-height: 1.6; }
 .copy { font-size: 12px; color: rgba(255, 255, 255, .75); margin-top: 12px; }
@@ -552,10 +511,9 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: calc(57px + env(safe-ar
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .carousel .card { flex-basis: 42%; max-width: 300px; }
   .car-btn { display: flex; }
-  .hero { margin: 0; border-radius: 0; grid-template-columns: 42% 58%; }
-  .hero-media { height: 420px; aspect-ratio: auto; }
-  .hero-media img { object-fit: cover; object-position: right center; }
-  .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 28px 32px; }
+  .hero { margin: 0; border-radius: 0; grid-template-columns: 45% 55%; height: 380px; max-height: 420px; }
+  .hero-media img { object-fit: cover; object-position: center; }
+  .hero-content { padding: 28px 32px; }
   .hero-content h1 { font-size: 32px; }
   .header-inner { flex-wrap: nowrap; padding: 0 var(--pad); }
   .menu-btn, .header-icons { display: none; }
@@ -567,7 +525,6 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: calc(57px + env(safe-ar
   .cats-round-grid .cat-round:last-child { grid-column: auto; }
   .cat-foto { width: 76px; height: 76px; }
   .cats-round h2 { font-size: 28px; }
-  .trust-strip { grid-template-columns: repeat(4, 1fr); }
   .looks { grid-template-columns: repeat(3, 1fr); }
   .ocasiao-grid { grid-template-columns: repeat(3, 1fr); }
   .ocasiao-tile.wide { grid-column: auto; aspect-ratio: 4 / 3; }
@@ -586,8 +543,7 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: calc(57px + env(safe-ar
   h2 { font-size: 36px; }
   .grid { grid-template-columns: repeat(4, minmax(0, 280px)); justify-content: center; }
   .grid-compact { grid-template-columns: repeat(4, 1fr); }
-  .hero { max-width: 1440px; margin: 0 auto; }
-  .hero-media { height: 520px; }
+  .hero { max-width: 1440px; margin: 0 auto; height: 420px; max-height: 420px; }
   .hero-content h1 { font-size: 40px; }
   .cats-round-grid { grid-template-columns: repeat(9, 1fr); }
   .carousel .card { flex-basis: 30%; max-width: 320px; }

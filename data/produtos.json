@@ -61,16 +61,6 @@
    "slug": "ate-50"
   }
  ],
- "banners": [
-  {
-   "id": "banner-1",
-   "ativo": true,
-   "titulo": "O look que você merece, sem pagar caro.",
-   "subtitulo": "Peças com avaliação real de quem comprou. A gente garimpou — você só escolhe.",
-   "cta": "Ver coleção",
-   "link": "?categoria=ate-50"
-  }
- ],
  "produtos": [
   {
    "id": "calca-pantalona-duna-elisjeans",
