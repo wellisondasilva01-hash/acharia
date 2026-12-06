@@ -1,658 +1,1018 @@
 {
-  "$schema": "https://json.schemastore.org/vercel",
-  "cleanUrls": true,
-  "headers": [
+ "$schema": "https://json.schemastore.org/vercel",
+ "cleanUrls": true,
+ "headers": [
+  {
+   "source": "/admin.html",
+   "headers": [
     {
-      "source": "/admin.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/admin",
-      "destination": "/admin.html"
-    },
-    {
-      "source": "/data/produtos.json",
-      "destination": "/produtos.json"
-    },
-    {
-      "source": "/assets/js/app.js",
-      "destination": "/app.js"
-    },
-    {
-      "source": "/assets/css/style.css",
-      "destination": "/style.css"
-    },
-    {
-      "source": "/assets/video/hero-banner.mp4",
-      "destination": "/hero-banner.mp4"
-    },
-    {
-      "source": "/assets/img/banner-reveillon.jpg",
-      "destination": "/banner-reveillon.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-azul-claro.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-azul-claro.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-lilas.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-lilas.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-marrom.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-nude.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-nude.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-preto.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-verde-militar.jpg",
-      "destination": "/blusa-canelado-baby-look-branca-cor-verde-militar.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-canelado-branca-modelo.jpg",
-      "destination": "/blusa-canelado-branca-modelo.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-amarelo-claro.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-amarelo-claro.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-azul-claro.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-azul-claro.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-branco.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-lilas.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-lilas.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-marrom.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-nude.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-nude.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-rosa-bebe.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-rosa-bebe.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica-cor-verde-militar.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-verde-militar.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-premium-manga-curta-basica.jpg",
-      "destination": "/assets/img/blusa-premium-manga-curta-basica.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-regata-cut-out-marrom-modelo.jpg",
-      "destination": "/blusa-regata-cut-out-marrom-modelo.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg",
-      "destination": "/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-nude.jpg",
-      "destination": "/blusa-suplex-fivela-dourada-cor-nude.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-off-white.jpg",
-      "destination": "/blusa-suplex-fivela-dourada-cor-off-white.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-preto.jpg",
-      "destination": "/blusa-suplex-fivela-dourada-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-vermelho.jpg",
-      "destination": "/blusa-suplex-fivela-dourada-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/blusa-suplex-fivela-dourada.jpg",
-      "destination": "/blusa-suplex-fivela-dourada.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-branco.jpg",
-      "destination": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-cafe.jpg",
-      "destination": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-cafe.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-caramelo.jpg",
-      "destination": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-caramelo.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-baguete-meia-lua-ombro.jpg",
-      "destination": "/assets/img/bolsa-baguete-meia-lua-ombro.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-branco.jpg",
-      "destination": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-cafe.jpg",
-      "destination": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-cafe.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-caramelo.jpg",
-      "destination": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-caramelo.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-meia-lua-pequena-transversal.jpg",
-      "destination": "/assets/img/bolsa-meia-lua-pequena-transversal.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-transversal-pequena-cor-bege-claro.jpg",
-      "destination": "/bolsa-transversal-pequena-cor-bege-claro.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-transversal-pequena-cor-branco.jpg",
-      "destination": "/bolsa-transversal-pequena-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-transversal-pequena-cor-marrom.jpg",
-      "destination": "/bolsa-transversal-pequena-cor-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-transversal-pequena-cor-preto.jpg",
-      "destination": "/bolsa-transversal-pequena-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/bolsa-transversal-pequena.jpg",
-      "destination": "/bolsa-transversal-pequena.jpg"
-    },
-    {
-      "source": "/assets/img/brinco-ear-cuff-gota-cor-prata.jpg",
-      "destination": "/brinco-ear-cuff-gota-cor-prata.jpg"
-    },
-    {
-      "source": "/assets/img/brinco-ear-cuff-gota.jpg",
-      "destination": "/brinco-ear-cuff-gota.jpg"
-    },
-    {
-      "source": "/assets/img/brinco-luxo-dourado-elegante.jpg",
-      "destination": "/assets/img/brinco-luxo-dourado-elegante.jpg"
-    },
-    {
-      "source": "/assets/img/brinco-ondulado-dourado-cor-prata.jpg",
-      "destination": "/brinco-ondulado-dourado-cor-prata.jpg"
-    },
-    {
-      "source": "/assets/img/brinco-ondulado-dourado.jpg",
-      "destination": "/brinco-ondulado-dourado.jpg"
-    },
-    {
-      "source": "/assets/img/calca-legging-canelada-vinho-modelo.jpg",
-      "destination": "/calca-legging-canelada-vinho-modelo.jpg"
-    },
-    {
-      "source": "/assets/img/calca-pantalona-duna.jpg",
-      "destination": "/calca-pantalona-duna.jpg"
-    },
-    {
-      "source": "/assets/img/categoria-acessorios.jpg",
-      "destination": "/categoria-acessorios.jpg"
-    },
-    {
-      "source": "/assets/img/categoria-ate-50.jpg",
-      "destination": "/categoria-ate-50.jpg"
-    },
-    {
-      "source": "/assets/img/categoria-bolsas.jpg",
-      "destination": "/categoria-bolsas.jpg"
-    },
-    {
-      "source": "/assets/img/categoria-calcados.jpg",
-      "destination": "/categoria-calcados.jpg"
-    },
-    {
-      "source": "/assets/img/categoria-conjuntos.jpg",
-      "destination": "/categoria-conjuntos.jpg"
-    },
-    {
-      "source": "/assets/img/categoria-saias.jpg",
-      "destination": "/categoria-saias.jpg"
-    },
-    {
-      "source": "/assets/img/cinto-dourado-corrente-cor-prata.jpg",
-      "destination": "/cinto-dourado-corrente-cor-prata.jpg"
-    },
-    {
-      "source": "/assets/img/cinto-dourado-corrente.jpg",
-      "destination": "/cinto-dourado-corrente.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-bella-cor-branco.jpg",
-      "destination": "/conjunto-bella-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-azul-escuro.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-azul-escuro.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-lilas.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-lilas.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-marrom.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-preto.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-rosa.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-rosa.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-verde-militar.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-verde-militar.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-vermelho.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao-cor-vinho.jpg",
-      "destination": "/conjunto-calca-blusa-verao-cor-vinho.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-calca-blusa-verao.jpg",
-      "destination": "/conjunto-calca-blusa-verao.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-fitness-legging-flare-baby-tee.jpg",
-      "destination": "/assets/img/conjunto-fitness-legging-flare-baby-tee.jpg"
-    },
-    {
-      "source": "/assets/img/conjunto-semi-joias-trio-brincos-coracao.jpg",
-      "destination": "/assets/img/conjunto-semi-joias-trio-brincos-coracao.jpg"
-    },
-    {
-      "source": "/assets/img/cropped-top-branco-academia.jpg",
-      "destination": "/cropped-top-branco-academia.jpg"
-    },
-    {
-      "source": "/assets/img/hero-poster-mobile.jpg",
-      "destination": "/hero-poster-mobile.jpg"
-    },
-    {
-      "source": "/assets/img/hero-poster.jpg",
-      "destination": "/hero-poster.jpg"
-    },
-    {
-      "source": "/assets/img/kit-aneis-dourados.jpg",
-      "destination": "/kit-aneis-dourados.jpg"
-    },
-    {
-      "source": "/assets/img/kit-bolsa-praia-palha-cor-azul.jpg",
-      "destination": "/kit-bolsa-praia-palha-cor-azul.jpg"
-    },
-    {
-      "source": "/assets/img/kit-bolsa-praia-palha-cor-bege.jpg",
-      "destination": "/kit-bolsa-praia-palha-cor-bege.jpg"
-    },
-    {
-      "source": "/assets/img/kit-bolsa-praia-palha-cor-branco.jpg",
-      "destination": "/kit-bolsa-praia-palha-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/kit-bolsa-praia-palha-cor-preto.jpg",
-      "destination": "/kit-bolsa-praia-palha-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/kit-bolsa-praia-palha-cor-rosa.jpg",
-      "destination": "/kit-bolsa-praia-palha-cor-rosa.jpg"
-    },
-    {
-      "source": "/assets/img/kit-bolsa-praia-palha.jpg",
-      "destination": "/kit-bolsa-praia-palha.jpg"
-    },
-    {
-      "source": "/assets/img/kit-trio-brinco-argola-click-ouro-18k.jpg",
-      "destination": "/assets/img/kit-trio-brinco-argola-click-ouro-18k.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-azul-royal.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-azul-royal.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-branco.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-cinza.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-cinza.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-marrom.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-verde-militar.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-verde-militar.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-verde-oliva.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-verde-oliva.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso-cor-vermelho.jpg",
-      "destination": "/saia-midi-fenda-bolso-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/saia-midi-fenda-bolso.jpg",
-      "destination": "/saia-midi-fenda-bolso.jpg"
-    },
-    {
-      "source": "/assets/img/saia-tule-praia-cor-branco.jpg",
-      "destination": "/saia-tule-praia-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/saia-tule-praia.jpg",
-      "destination": "/saia-tule-praia.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-amarelo.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-amarelo.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-claro.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-claro.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-royal.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-royal.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-bege.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-bege.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-branco.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-off-white.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-off-white.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-preto.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-rosa-escuro.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-rosa-escuro.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-verde-militar.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-verde-militar.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-vermelho.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/saida-praia-renda-curta-arrastao.jpg",
-      "destination": "/assets/img/saida-praia-renda-curta-arrastao.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-branco.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-nude.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-nude.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-ouro.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-ouro.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-prata.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-prata.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-basica-verniz.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-basica-verniz.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-percata-cor-azul-bebe.jpg",
-      "destination": "/sandalia-rasteirinha-percata-cor-azul-bebe.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-percata-cor-preto.jpg",
-      "destination": "/sandalia-rasteirinha-percata-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-percata-cor-vermelho.jpg",
-      "destination": "/sandalia-rasteirinha-percata-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-percata.jpg",
-      "destination": "/sandalia-rasteirinha-percata.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-azul.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-azul.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-branco.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-cafe.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-cafe.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-dourado.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-dourado.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-nude.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-nude.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-prata.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-prata.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-rose.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-rose.jpg"
-    },
-    {
-      "source": "/assets/img/sandalia-rasteirinha-strass-brilho.jpg",
-      "destination": "/assets/img/sandalia-rasteirinha-strass-brilho.jpg"
-    },
-    {
-      "source": "/assets/img/short-fitness-canelado-marrom-modelo.jpg",
-      "destination": "/short-fitness-canelado-marrom-modelo.jpg"
-    },
-    {
-      "source": "/assets/img/short-saia-academia-branco-modelo.jpg",
-      "destination": "/short-saia-academia-branco-modelo.jpg"
-    },
-    {
-      "source": "/assets/img/top-cropped-frente-unica-branco-modelo.jpg",
-      "destination": "/top-cropped-frente-unica-branco-modelo.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-branco-reveillon-cor-amarelo.jpg",
-      "destination": "/vestido-branco-reveillon-cor-amarelo.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-branco-reveillon.jpg",
-      "destination": "/vestido-branco-reveillon.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-canelado-rosa-pink.jpg",
-      "destination": "/vestido-canelado-rosa-pink.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-camponesa-vermelho.jpg",
-      "destination": "/vestido-curto-camponesa-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-estampado-floral.jpg",
-      "destination": "/vestido-curto-estampado-floral.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-amarelo.jpg",
-      "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-amarelo.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-azul.jpg",
-      "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-azul.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-branco.jpg",
-      "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-branco.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-rosa.jpg",
-      "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-rosa.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-verde.jpg",
-      "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-verde.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura.jpg",
-      "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-marrom.jpg",
-      "destination": "/vestido-curto-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-preto-basico.jpg",
-      "destination": "/vestido-curto-preto-basico.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-marrom-claro.jpg",
-      "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-marrom-claro.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-pink.jpg",
-      "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-pink.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-preto.jpg",
-      "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-verde-claro.jpg",
-      "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-verde-claro.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-vermelho.jpg",
-      "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha.jpg",
-      "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-longo-canelado-preto.jpg",
-      "destination": "/vestido-longo-canelado-preto.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-manga-princesa-tubinho-marrom.jpg",
-      "destination": "/vestido-manga-princesa-tubinho-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-canelado-marrom.jpg",
-      "destination": "/vestido-midi-canelado-marrom.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-canelado-preto-vista.jpg",
-      "destination": "/vestido-midi-canelado-preto-vista.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-floral-preto-bolso.jpg",
-      "destination": "/vestido-midi-floral-preto-bolso.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-laco-vista.jpg",
-      "destination": "/vestido-midi-laco-vista.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao-cor-azul.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao-cor-azul.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao-cor-prata.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao-cor-prata.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao-cor-preto.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao-cor-preto.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-metalizado-verao.jpg",
-      "destination": "/assets/img/vestido-midi-metalizado-verao.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-midi-suplex-preto-floral.jpg",
-      "destination": "/vestido-midi-suplex-preto-floral.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-nina-gola-alta.jpg",
-      "destination": "/vestido-nina-gola-alta.jpg"
-    },
-    {
-      "source": "/assets/img/vestido-regata-azul-floral.jpg",
-      "destination": "/vestido-regata-azul-floral.jpg"
+   ]
+  },
+  {
+   "source": "/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
     }
-  ]
+   ]
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/admin",
+   "destination": "/admin.html"
+  },
+  {
+   "source": "/data/produtos.json",
+   "destination": "/produtos.json"
+  },
+  {
+   "source": "/assets/js/app.js",
+   "destination": "/app.js"
+  },
+  {
+   "source": "/assets/css/style.css",
+   "destination": "/style.css"
+  },
+  {
+   "source": "/assets/video/hero-banner.mp4",
+   "destination": "/hero-banner.mp4"
+  },
+  {
+   "source": "/assets/img/banner-reveillon.jpg",
+   "destination": "/banner-reveillon.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-azul-claro.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-azul-claro.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-lilas.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-lilas.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-marrom.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-nude.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-nude.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-preto.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-baby-look-branca-cor-verde-militar.jpg",
+   "destination": "/blusa-canelado-baby-look-branca-cor-verde-militar.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-canelado-branca-modelo.jpg",
+   "destination": "/blusa-canelado-branca-modelo.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-amarelo-claro.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-amarelo-claro.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-azul-claro.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-azul-claro.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-branco.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-lilas.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-lilas.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-marrom.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-nude.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-nude.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-rosa-bebe.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-rosa-bebe.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica-cor-verde-militar.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica-cor-verde-militar.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-premium-manga-curta-basica.jpg",
+   "destination": "/assets/img/blusa-premium-manga-curta-basica.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-regata-cut-out-marrom-modelo.jpg",
+   "destination": "/blusa-regata-cut-out-marrom-modelo.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg",
+   "destination": "/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-suplex-fivela-dourada-cor-nude.jpg",
+   "destination": "/blusa-suplex-fivela-dourada-cor-nude.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-suplex-fivela-dourada-cor-off-white.jpg",
+   "destination": "/blusa-suplex-fivela-dourada-cor-off-white.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-suplex-fivela-dourada-cor-preto.jpg",
+   "destination": "/blusa-suplex-fivela-dourada-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-suplex-fivela-dourada-cor-vermelho.jpg",
+   "destination": "/blusa-suplex-fivela-dourada-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-suplex-fivela-dourada.jpg",
+   "destination": "/blusa-suplex-fivela-dourada.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-branco.jpg",
+   "destination": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-cafe.jpg",
+   "destination": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-cafe.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-caramelo.jpg",
+   "destination": "/assets/img/bolsa-baguete-meia-lua-ombro-cor-caramelo.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-baguete-meia-lua-ombro.jpg",
+   "destination": "/assets/img/bolsa-baguete-meia-lua-ombro.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-branco.jpg",
+   "destination": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-cafe.jpg",
+   "destination": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-cafe.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-caramelo.jpg",
+   "destination": "/assets/img/bolsa-meia-lua-pequena-transversal-cor-caramelo.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-meia-lua-pequena-transversal.jpg",
+   "destination": "/assets/img/bolsa-meia-lua-pequena-transversal.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-transversal-pequena-cor-bege-claro.jpg",
+   "destination": "/bolsa-transversal-pequena-cor-bege-claro.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-transversal-pequena-cor-branco.jpg",
+   "destination": "/bolsa-transversal-pequena-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-transversal-pequena-cor-marrom.jpg",
+   "destination": "/bolsa-transversal-pequena-cor-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-transversal-pequena-cor-preto.jpg",
+   "destination": "/bolsa-transversal-pequena-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-transversal-pequena.jpg",
+   "destination": "/bolsa-transversal-pequena.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-ear-cuff-gota-cor-prata.jpg",
+   "destination": "/brinco-ear-cuff-gota-cor-prata.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-ear-cuff-gota.jpg",
+   "destination": "/brinco-ear-cuff-gota.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-luxo-dourado-elegante.jpg",
+   "destination": "/assets/img/brinco-luxo-dourado-elegante.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-ondulado-dourado-cor-prata.jpg",
+   "destination": "/brinco-ondulado-dourado-cor-prata.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-ondulado-dourado.jpg",
+   "destination": "/brinco-ondulado-dourado.jpg"
+  },
+  {
+   "source": "/assets/img/calca-legging-canelada-vinho-modelo.jpg",
+   "destination": "/calca-legging-canelada-vinho-modelo.jpg"
+  },
+  {
+   "source": "/assets/img/calca-pantalona-duna.jpg",
+   "destination": "/calca-pantalona-duna.jpg"
+  },
+  {
+   "source": "/assets/img/categoria-acessorios.jpg",
+   "destination": "/categoria-acessorios.jpg"
+  },
+  {
+   "source": "/assets/img/categoria-ate-50.jpg",
+   "destination": "/categoria-ate-50.jpg"
+  },
+  {
+   "source": "/assets/img/categoria-bolsas.jpg",
+   "destination": "/categoria-bolsas.jpg"
+  },
+  {
+   "source": "/assets/img/categoria-calcados.jpg",
+   "destination": "/categoria-calcados.jpg"
+  },
+  {
+   "source": "/assets/img/categoria-conjuntos.jpg",
+   "destination": "/categoria-conjuntos.jpg"
+  },
+  {
+   "source": "/assets/img/categoria-saias.jpg",
+   "destination": "/categoria-saias.jpg"
+  },
+  {
+   "source": "/assets/img/cinto-dourado-corrente-cor-prata.jpg",
+   "destination": "/cinto-dourado-corrente-cor-prata.jpg"
+  },
+  {
+   "source": "/assets/img/cinto-dourado-corrente.jpg",
+   "destination": "/cinto-dourado-corrente.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-bella-cor-branco.jpg",
+   "destination": "/conjunto-bella-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-azul-escuro.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-azul-escuro.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-lilas.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-lilas.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-marrom.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-preto.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-rosa.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-rosa.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-verde-militar.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-verde-militar.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-vermelho.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao-cor-vinho.jpg",
+   "destination": "/conjunto-calca-blusa-verao-cor-vinho.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-blusa-verao.jpg",
+   "destination": "/conjunto-calca-blusa-verao.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-fitness-legging-flare-baby-tee.jpg",
+   "destination": "/assets/img/conjunto-fitness-legging-flare-baby-tee.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-semi-joias-trio-brincos-coracao.jpg",
+   "destination": "/assets/img/conjunto-semi-joias-trio-brincos-coracao.jpg"
+  },
+  {
+   "source": "/assets/img/cropped-top-branco-academia.jpg",
+   "destination": "/cropped-top-branco-academia.jpg"
+  },
+  {
+   "source": "/assets/img/hero-poster-mobile.jpg",
+   "destination": "/hero-poster-mobile.jpg"
+  },
+  {
+   "source": "/assets/img/hero-poster.jpg",
+   "destination": "/hero-poster.jpg"
+  },
+  {
+   "source": "/assets/img/kit-aneis-dourados.jpg",
+   "destination": "/kit-aneis-dourados.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-praia-palha-cor-azul.jpg",
+   "destination": "/kit-bolsa-praia-palha-cor-azul.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-praia-palha-cor-bege.jpg",
+   "destination": "/kit-bolsa-praia-palha-cor-bege.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-praia-palha-cor-branco.jpg",
+   "destination": "/kit-bolsa-praia-palha-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-praia-palha-cor-preto.jpg",
+   "destination": "/kit-bolsa-praia-palha-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-praia-palha-cor-rosa.jpg",
+   "destination": "/kit-bolsa-praia-palha-cor-rosa.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-praia-palha.jpg",
+   "destination": "/kit-bolsa-praia-palha.jpg"
+  },
+  {
+   "source": "/assets/img/kit-trio-brinco-argola-click-ouro-18k.jpg",
+   "destination": "/assets/img/kit-trio-brinco-argola-click-ouro-18k.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-azul-royal.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-azul-royal.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-branco.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-cinza.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-cinza.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-marrom.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-verde-militar.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-verde-militar.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-verde-oliva.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-verde-oliva.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso-cor-vermelho.jpg",
+   "destination": "/saia-midi-fenda-bolso-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-fenda-bolso.jpg",
+   "destination": "/saia-midi-fenda-bolso.jpg"
+  },
+  {
+   "source": "/assets/img/saia-tule-praia-cor-branco.jpg",
+   "destination": "/saia-tule-praia-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/saia-tule-praia.jpg",
+   "destination": "/saia-tule-praia.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-amarelo.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-amarelo.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-claro.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-claro.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-royal.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-azul-royal.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-bege.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-bege.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-branco.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-off-white.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-off-white.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-preto.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-rosa-escuro.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-rosa-escuro.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-verde-militar.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-verde-militar.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao-cor-vermelho.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/saida-praia-renda-curta-arrastao.jpg",
+   "destination": "/assets/img/saida-praia-renda-curta-arrastao.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-branco.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-nude.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-nude.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-ouro.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-ouro.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-prata.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-basica-verniz-cor-prata.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-basica-verniz.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-basica-verniz.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-percata-cor-azul-bebe.jpg",
+   "destination": "/sandalia-rasteirinha-percata-cor-azul-bebe.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-percata-cor-preto.jpg",
+   "destination": "/sandalia-rasteirinha-percata-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-percata-cor-vermelho.jpg",
+   "destination": "/sandalia-rasteirinha-percata-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-percata.jpg",
+   "destination": "/sandalia-rasteirinha-percata.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-azul.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-azul.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-branco.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-cafe.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-cafe.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-dourado.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-dourado.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-nude.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-nude.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-prata.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-prata.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-rose.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho-cor-rose.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-rasteirinha-strass-brilho.jpg",
+   "destination": "/assets/img/sandalia-rasteirinha-strass-brilho.jpg"
+  },
+  {
+   "source": "/assets/img/short-fitness-canelado-marrom-modelo.jpg",
+   "destination": "/short-fitness-canelado-marrom-modelo.jpg"
+  },
+  {
+   "source": "/assets/img/short-saia-academia-branco-modelo.jpg",
+   "destination": "/short-saia-academia-branco-modelo.jpg"
+  },
+  {
+   "source": "/assets/img/top-cropped-frente-unica-branco-modelo.jpg",
+   "destination": "/top-cropped-frente-unica-branco-modelo.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-branco-reveillon-cor-amarelo.jpg",
+   "destination": "/vestido-branco-reveillon-cor-amarelo.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-branco-reveillon.jpg",
+   "destination": "/vestido-branco-reveillon.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-canelado-rosa-pink.jpg",
+   "destination": "/vestido-canelado-rosa-pink.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-camponesa-vermelho.jpg",
+   "destination": "/vestido-curto-camponesa-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-estampado-floral.jpg",
+   "destination": "/vestido-curto-estampado-floral.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-amarelo.jpg",
+   "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-amarelo.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-azul.jpg",
+   "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-azul.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-branco.jpg",
+   "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-branco.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-rosa.jpg",
+   "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-rosa.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-verde.jpg",
+   "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura-cor-verde.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura.jpg",
+   "destination": "/assets/img/vestido-curto-manga-curta-estampa-floral-glamaura.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-marrom.jpg",
+   "destination": "/vestido-curto-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-preto-basico.jpg",
+   "destination": "/vestido-curto-preto-basico.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-marrom-claro.jpg",
+   "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-marrom-claro.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-pink.jpg",
+   "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-pink.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-preto.jpg",
+   "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-verde-claro.jpg",
+   "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-verde-claro.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-vermelho.jpg",
+   "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-curto-rodado-camponesa-alcinha.jpg",
+   "destination": "/assets/img/vestido-curto-rodado-camponesa-alcinha.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-longo-canelado-preto.jpg",
+   "destination": "/vestido-longo-canelado-preto.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-manga-princesa-tubinho-marrom.jpg",
+   "destination": "/vestido-manga-princesa-tubinho-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-canelado-marrom.jpg",
+   "destination": "/vestido-midi-canelado-marrom.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-canelado-preto-vista.jpg",
+   "destination": "/vestido-midi-canelado-preto-vista.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-floral-preto-bolso.jpg",
+   "destination": "/vestido-midi-floral-preto-bolso.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-laco-vista.jpg",
+   "destination": "/vestido-midi-laco-vista.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao-cor-azul.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-azul.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao-cor-prata.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-prata.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao-cor-preto.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-preto.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-metalizado-verao.jpg",
+   "destination": "/assets/img/vestido-midi-metalizado-verao.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-suplex-preto-floral.jpg",
+   "destination": "/vestido-midi-suplex-preto-floral.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-nina-gola-alta.jpg",
+   "destination": "/vestido-nina-gola-alta.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-regata-azul-floral.jpg",
+   "destination": "/vestido-regata-azul-floral.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-feminina-curta-babado-em-saia-elegante.jpg",
+   "destination": "/vestido-feminina-curta-babado-em-saia-elegante.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-camponesa-regata-feminino-com-elastex-nas-costas-fen.jpg",
+   "destination": "/vestido-camponesa-regata-feminino-com-elastex-nas-costas-fen.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-feminino-midi-com-fenda-estampa-floral-verde-manga-b.jpg",
+   "destination": "/vestido-feminino-midi-com-fenda-estampa-floral-verde-manga-b.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-feminino-de-alca-canelado-basico-vestido-midi-vestid.jpg",
+   "destination": "/vestido-feminino-de-alca-canelado-basico-vestido-midi-vestid.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-feminino-fenda-lateral-longo-tecido-p-m-g-moda.jpg",
+   "destination": "/vestido-midi-feminino-fenda-lateral-longo-tecido-p-m-g-moda.jpg"
+  },
+  {
+   "source": "/assets/img/kit-2-3-4-vestido-tubinho-feminino-canelado-alcinha-basico-v.jpg",
+   "destination": "/kit-2-3-4-vestido-tubinho-feminino-canelado-alcinha-basico-v.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-tubinho-com-manga-curta-regata-com-fenda-para-o.jpg",
+   "destination": "/vestido-midi-tubinho-com-manga-curta-regata-com-fenda-para-o.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-regata-com-fenda-feminino-luxo-para-festas.jpg",
+   "destination": "/vestido-midi-regata-com-fenda-feminino-luxo-para-festas.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-midi-fenda-canelado-salvatore-fashion.jpg",
+   "destination": "/vestido-midi-fenda-canelado-salvatore-fashion.jpg"
+  },
+  {
+   "source": "/assets/img/camisa-manga-longa-feminina-social-y-casual-listrada-em-crep.jpg",
+   "destination": "/camisa-manga-longa-feminina-social-y-casual-listrada-em-crep.jpg"
+  },
+  {
+   "source": "/assets/img/camisa-cropped-feminina-manga-longa-listrada-em-crepinho-blu.jpg",
+   "destination": "/camisa-cropped-feminina-manga-longa-listrada-em-crepinho-blu.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-cropped-dray-feminina-fitness-treino-academia-suplex-p.jpg",
+   "destination": "/blusa-cropped-dray-feminina-fitness-treino-academia-suplex-p.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-feminina-preta-estampada-lua-estrela-vintage-100-algod.jpg",
+   "destination": "/blusa-feminina-preta-estampada-lua-estrela-vintage-100-algod.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-cropped-feminino-frase-calma-caraio-100-algodao-top-ma.jpg",
+   "destination": "/blusa-cropped-feminino-frase-calma-caraio-100-algodao-top-ma.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-cropped-super-poderosas-academia-feminino-100-algodao.jpg",
+   "destination": "/blusa-cropped-super-poderosas-academia-feminino-100-algodao.jpg"
+  },
+  {
+   "source": "/assets/img/cropped-feminino-academia-preto-varias-estampas-100-algodao.jpg",
+   "destination": "/cropped-feminino-academia-preto-varias-estampas-100-algodao.jpg"
+  },
+  {
+   "source": "/assets/img/cropped-feminino-canelado-alca-fina-regata-feminina-new-york.jpg",
+   "destination": "/cropped-feminino-canelado-alca-fina-regata-feminina-new-york.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-cropped-feminino-viscolycra-multiformas-3-em-1-onca-po.jpg",
+   "destination": "/blusa-cropped-feminino-viscolycra-multiformas-3-em-1-onca-po.jpg"
+  },
+  {
+   "source": "/assets/img/blusa-feminina-estilosa-cropped-tricot-modal-texturizado-alc.jpg",
+   "destination": "/blusa-feminina-estilosa-cropped-tricot-modal-texturizado-alc.jpg"
+  },
+  {
+   "source": "/assets/img/calca-legging-feminina-flare-suplex-bailarina-lamovie-academ.jpg",
+   "destination": "/calca-legging-feminina-flare-suplex-bailarina-lamovie-academ.jpg"
+  },
+  {
+   "source": "/assets/img/calca-cargo-feminina-preta-skinny-estilosa-moda-cinto-calca.jpg",
+   "destination": "/calca-cargo-feminina-preta-skinny-estilosa-moda-cinto-calca.jpg"
+  },
+  {
+   "source": "/assets/img/calca-jogger-street-feminina-ampla-bolsos-funcionais-cintura.jpg",
+   "destination": "/calca-jogger-street-feminina-ampla-bolsos-funcionais-cintura.jpg"
+  },
+  {
+   "source": "/assets/img/saida-de-praia-calca-pantalona-de-tule.jpg",
+   "destination": "/saida-de-praia-calca-pantalona-de-tule.jpg"
+  },
+  {
+   "source": "/assets/img/calca-pantalona-feminina-fendas-laterais-cintura-alto-forrad.jpg",
+   "destination": "/calca-pantalona-feminina-fendas-laterais-cintura-alto-forrad.jpg"
+  },
+  {
+   "source": "/assets/img/calca-pantalona-feminina-wide-leg-moletinho-algodao-premium.jpg",
+   "destination": "/calca-pantalona-feminina-wide-leg-moletinho-algodao-premium.jpg"
+  },
+  {
+   "source": "/assets/img/calca-jogger-feminina-molitom-grosso-cintutra-alta-inverno-f.jpg",
+   "destination": "/calca-jogger-feminina-molitom-grosso-cintutra-alta-inverno-f.jpg"
+  },
+  {
+   "source": "/assets/img/calca-tule-saia-de-praia-bolinha-saida-de-praia-saida-de-pra.jpg",
+   "destination": "/calca-tule-saia-de-praia-bolinha-saida-de-praia-saida-de-pra.jpg"
+  },
+  {
+   "source": "/assets/img/calca-de-moletom-feminina-jogger-sem-pelucia-confortavel-tec.jpg",
+   "destination": "/calca-de-moletom-feminina-jogger-sem-pelucia-confortavel-tec.jpg"
+  },
+  {
+   "source": "/assets/img/calca-de-moletom-grossa-sem-felpa-feminina-inverno-jogger-c.jpg",
+   "destination": "/calca-de-moletom-grossa-sem-felpa-feminina-inverno-jogger-c.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-3-marias-liso-longo-com-botoes-forrados-e-cinto-com.jpg",
+   "destination": "/vestido-3-marias-liso-longo-com-botoes-forrados-e-cinto-com.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-gestante-soltinho-regata-e-short-leve-plus-size.jpg",
+   "destination": "/conjunto-gestante-soltinho-regata-e-short-leve-plus-size.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-shorts-gode-e-t-shirt-blusa-8-estampas.jpg",
+   "destination": "/conjunto-shorts-gode-e-t-shirt-blusa-8-estampas.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-de-calca-fitness-empina-bumbum-feminino-academia.jpg",
+   "destination": "/conjunto-de-calca-fitness-empina-bumbum-feminino-academia.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-feminino-duna-regata-short-leve-confortavel-e-elega.jpg",
+   "destination": "/conjunto-feminino-duna-regata-short-leve-confortavel-e-elega.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-calca-e-blusa-feminina-calca-pantalona-com-blusa-fe.jpg",
+   "destination": "/conjunto-calca-e-blusa-feminina-calca-pantalona-com-blusa-fe.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-feminino-academia-top-e-short-poliamida-premium.jpg",
+   "destination": "/conjunto-feminino-academia-top-e-short-poliamida-premium.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-2-pecas-short-cintura-alta-estampado-blusa-regata-c.jpg",
+   "destination": "/conjunto-2-pecas-short-cintura-alta-estampado-blusa-regata-c.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-blusa-regata-e-short-com-bolso-feminino-cos-cintura.jpg",
+   "destination": "/conjunto-blusa-regata-e-short-com-bolso-feminino-cos-cintura.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-camiseta-regata-feminina-e-short-com-bolso-cintura.jpg",
+   "destination": "/conjunto-camiseta-regata-feminina-e-short-com-bolso-cintura.jpg"
+  },
+  {
+   "source": "/assets/img/conjunto-feminino-blusa-regata-e-short-com-bolso-cintura-alt.jpg",
+   "destination": "/conjunto-feminino-blusa-regata-e-short-com-bolso-cintura-alt.jpg"
+  },
+  {
+   "source": "/assets/img/shorts-saia-plissada-street-couro-sintetico-cintura-alta-fiv.jpg",
+   "destination": "/shorts-saia-plissada-street-couro-sintetico-cintura-alta-fiv.jpg"
+  },
+  {
+   "source": "/assets/img/saia-curta-feminina-acetinada-alfaiataria-com-ziper-traseiro.jpg",
+   "destination": "/saia-curta-feminina-acetinada-alfaiataria-com-ziper-traseiro.jpg"
+  },
+  {
+   "source": "/assets/img/shorts-saia-couro-feminina-plissada-street-cintura-alta-cour.jpg",
+   "destination": "/shorts-saia-couro-feminina-plissada-street-cintura-alta-cour.jpg"
+  },
+  {
+   "source": "/assets/img/saia-estampa-feminina-para-praia-novidade-2024-sem-babado.jpg",
+   "destination": "/saia-estampa-feminina-para-praia-novidade-2024-sem-babado.jpg"
+  },
+  {
+   "source": "/assets/img/pareo-liso-curta-com-babado-lenco-moda-praia-elegante-verao.jpg",
+   "destination": "/pareo-liso-curta-com-babado-lenco-moda-praia-elegante-verao.jpg"
+  },
+  {
+   "source": "/assets/img/saia-longa-saida-de-praia-furada-com-fendas-e-cordao-de-regu.jpg",
+   "destination": "/saia-longa-saida-de-praia-furada-com-fendas-e-cordao-de-regu.jpg"
+  },
+  {
+   "source": "/assets/img/saia-midi-com-recortes-malha-comfort-salvatore-fashion.jpg",
+   "destination": "/saia-midi-com-recortes-malha-comfort-salvatore-fashion.jpg"
+  },
+  {
+   "source": "/assets/img/short-saia-alfaiataria-cintura-alta-elegante-com-fivela-moda.jpg",
+   "destination": "/short-saia-alfaiataria-cintura-alta-elegante-com-fivela-moda.jpg"
+  },
+  {
+   "source": "/assets/img/saia-curta-tricot-furadinha-saida-de-praia-feminina-estilo-v.jpg",
+   "destination": "/saia-curta-tricot-furadinha-saida-de-praia-feminina-estilo-v.jpg"
+  },
+  {
+   "source": "/assets/img/saia-feminina-premium-midi-regata-com-fenda-feminino-luxo-pa.jpg",
+   "destination": "/saia-feminina-premium-midi-regata-com-fenda-feminino-luxo-pa.jpg"
+  },
+  {
+   "source": "/assets/img/estilo-vintage-feminino-bolsa-de-mao-marrom-designer-versati.jpg",
+   "destination": "/estilo-vintage-feminino-bolsa-de-mao-marrom-designer-versati.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-feminina-pequena-alca-transversal-tiracolo-lado-latera.jpg",
+   "destination": "/bolsa-feminina-pequena-alca-transversal-tiracolo-lado-latera.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-pequena-feminina-grife-luxo-alca-confortavel-com-divis.jpg",
+   "destination": "/bolsa-pequena-feminina-grife-luxo-alca-confortavel-com-divis.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-feminina-media-bolsas-femininas-bolsa-pequena-feminina.jpg",
+   "destination": "/bolsa-feminina-media-bolsas-femininas-bolsa-pequena-feminina.jpg"
+  },
+  {
+   "source": "/assets/img/bolsas-femininas-bolsa-feminina-pequena-media-feminina-bolsa.jpg",
+   "destination": "/bolsas-femininas-bolsa-feminina-pequena-media-feminina-bolsa.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-feminina-bolsas-femininas-bolsinha-media-feminina-bols.jpg",
+   "destination": "/bolsa-feminina-bolsas-femininas-bolsinha-media-feminina-bols.jpg"
+  },
+  {
+   "source": "/assets/img/kit-bolsa-feminina-transversal-bolsa-tiracolo-anjik-carteira.jpg",
+   "destination": "/kit-bolsa-feminina-transversal-bolsa-tiracolo-anjik-carteira.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-feminina-bolsas-femininas-pequena-de-mao-tiracolo-bols.jpg",
+   "destination": "/bolsa-feminina-bolsas-femininas-pequena-de-mao-tiracolo-bols.jpg"
+  },
+  {
+   "source": "/assets/img/bolsa-feminina-casual-textura-macia-de-ombro-e-transversal-a.jpg",
+   "destination": "/bolsa-feminina-casual-textura-macia-de-ombro-e-transversal-a.jpg"
+  },
+  {
+   "source": "/assets/img/tenis-feminino-moleca-sneaker-casual-com-cadarco-confortavel.jpg",
+   "destination": "/tenis-feminino-moleca-sneaker-casual-com-cadarco-confortavel.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-feminina-salto-alto-grosso-amarracao-camurca-salto.jpg",
+   "destination": "/sandalia-feminina-salto-alto-grosso-amarracao-camurca-salto.jpg"
+  },
+  {
+   "source": "/assets/img/salto-bloco-sandalia-feminina-salto-grosso-quadrado-vermelho.jpg",
+   "destination": "/salto-bloco-sandalia-feminina-salto-grosso-quadrado-vermelho.jpg"
+  },
+  {
+   "source": "/assets/img/sandalia-feminina-rasteirinha-plana-de-strass.jpg",
+   "destination": "/sandalia-feminina-rasteirinha-plana-de-strass.jpg"
+  },
+  {
+   "source": "/assets/img/sapatilha-feminina-bico-fino-caramelo-elegante-sapato-femini.jpg",
+   "destination": "/sapatilha-feminina-bico-fino-caramelo-elegante-sapato-femini.jpg"
+  },
+  {
+   "source": "/assets/img/sapatilha-feminina-rasteirinha-sandalia-mocassim-feminino-ca.jpg",
+   "destination": "/sapatilha-feminina-rasteirinha-sandalia-mocassim-feminino-ca.jpg"
+  },
+  {
+   "source": "/assets/img/sapatilha-feminina-mocassim-feminino-rasteirinha-rasteira-ca.jpg",
+   "destination": "/sapatilha-feminina-mocassim-feminino-rasteirinha-rasteira-ca.jpg"
+  },
+  {
+   "source": "/assets/img/sapatilha-feminina-rasteirinha-sandalia-mocassim-femini-2.jpg",
+   "destination": "/sapatilha-feminina-rasteirinha-sandalia-mocassim-femini-2.jpg"
+  },
+  {
+   "source": "/assets/img/sapatilha-bico-feminina-fino-casual-confortavel-sapato-bico.jpg",
+   "destination": "/sapatilha-bico-feminina-fino-casual-confortavel-sapato-bico.jpg"
+  },
+  {
+   "source": "/assets/img/sapatilha-feminino-mule-sapato-bico-fino-mocassim-rasteirinh.jpg",
+   "destination": "/sapatilha-feminino-mule-sapato-bico-fino-mocassim-rasteirinh.jpg"
+  },
+  {
+   "source": "/assets/img/oculos-de-sol-london-gatinho-premium-vintage-classico-retro.jpg",
+   "destination": "/oculos-de-sol-london-gatinho-premium-vintage-classico-retro.jpg"
+  },
+  {
+   "source": "/assets/img/oculos-de-sol-capri-feminino-quadrado-grande-premium-classic.jpg",
+   "destination": "/oculos-de-sol-capri-feminino-quadrado-grande-premium-classic.jpg"
+  },
+  {
+   "source": "/assets/img/oculos-de-sol-jade-gatinho-premium-vintage-classico-blogueir.jpg",
+   "destination": "/oculos-de-sol-jade-gatinho-premium-vintage-classico-blogueir.jpg"
+  },
+  {
+   "source": "/assets/img/maxi-brinco-feminino-com-franja-e-micangas-sofisticacao-e-co.jpg",
+   "destination": "/maxi-brinco-feminino-com-franja-e-micangas-sofisticacao-e-co.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-feminino-de-crucifixo-banhado-a-prata-925-cravejado-z.jpg",
+   "destination": "/brinco-feminino-de-crucifixo-banhado-a-prata-925-cravejado-z.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-feminino-de-prata-925-lua-nova-banhado-a-prata-925-it.jpg",
+   "destination": "/brinco-feminino-de-prata-925-lua-nova-banhado-a-prata-925-it.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-feminino-de-argola-banhado-a-ouro-24k-pingente-cravej.jpg",
+   "destination": "/brinco-feminino-de-argola-banhado-a-ouro-24k-pingente-cravej.jpg"
+  },
+  {
+   "source": "/assets/img/brinco-feminino-de-argola-prata-lua-banhado-prata-925-delica.jpg",
+   "destination": "/brinco-feminino-de-argola-prata-lua-banhado-prata-925-delica.jpg"
+  },
+  {
+   "source": "/assets/img/maxi-brinco-feminino-com-franja-e-micangas-estilo-boho-com-m.jpg",
+   "destination": "/maxi-brinco-feminino-com-franja-e-micangas-estilo-boho-com-m.jpg"
+  },
+  {
+   "source": "/assets/img/colar-feminino-gargantilhas-chocker-cristais-de-vidro-colori.jpg",
+   "destination": "/colar-feminino-gargantilhas-chocker-cristais-de-vidro-colori.jpg"
+  },
+  {
+   "source": "/assets/img/anel-feminino-letra-ajustavel-de-ouro-banhado-ponto-de-luz-z.jpg",
+   "destination": "/anel-feminino-letra-ajustavel-de-ouro-banhado-ponto-de-luz-z.jpg"
+  },
+  {
+   "source": "/assets/img/anel-feminino-de-letra-entre-e-escolha-a-sua-banho-a-ouro-24.jpg",
+   "destination": "/anel-feminino-de-letra-entre-e-escolha-a-sua-banho-a-ouro-24.jpg"
+  },
+  {
+   "source": "/assets/img/kit-choker-tailandia-colar-ponto-de-luz-de-ouro-feminino-ele.jpg",
+   "destination": "/kit-choker-tailandia-colar-ponto-de-luz-de-ouro-feminino-ele.jpg"
+  },
+  {
+   "source": "/assets/img/colar-feminino-de-ouro-ponto-de-luz-elegante-cordao-cadeado.jpg",
+   "destination": "/colar-feminino-de-ouro-ponto-de-luz-elegante-cordao-cadeado.jpg"
+  },
+  {
+   "source": "/assets/img/colar-feminino-de-ouro-rabo-de-rato-1-2mm-45cm-banhado-a-our.jpg",
+   "destination": "/colar-feminino-de-ouro-rabo-de-rato-1-2mm-45cm-banhado-a-our.jpg"
+  },
+  {
+   "source": "/assets/img/colar-feminino-de-ouro-choker-piastrine-elegante-gargantilha.jpg",
+   "destination": "/colar-feminino-de-ouro-choker-piastrine-elegante-gargantilha.jpg"
+  },
+  {
+   "source": "/assets/img/cinto-feminino-marrocos-boho-country-chic-disco-couro-vegano.jpg",
+   "destination": "/cinto-feminino-marrocos-boho-country-chic-disco-couro-vegano.jpg"
+  },
+  {
+   "source": "/assets/img/choker-com-pingente-signos-de-prata-925-colar-feminino-40cm.jpg",
+   "destination": "/choker-com-pingente-signos-de-prata-925-colar-feminino-40cm.jpg"
+  },
+  {
+   "source": "/assets/img/colar-gargantilha-com-pedra-prata-925-ponto-de-luz-feminino.jpg",
+   "destination": "/colar-gargantilha-com-pedra-prata-925-ponto-de-luz-feminino.jpg"
+  },
+  {
+   "source": "/assets/img/saida-de-praia-feminina-com-cintura-elastica-fenda-lateral-e.jpg",
+   "destination": "/saida-de-praia-feminina-com-cintura-elastica-fenda-lateral-e.jpg"
+  },
+  {
+   "source": "/assets/img/kit-3-bolsa-feminina-sacola-shopper-transversal-de-ombro-peq.jpg",
+   "destination": "/kit-3-bolsa-feminina-sacola-shopper-transversal-de-ombro-peq.jpg"
+  }
+ ]
 }

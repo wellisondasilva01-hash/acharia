@@ -93,8 +93,10 @@ function comModeloPrimeiro(lista) {
 }
 
 /* ---------- Ordenação da vitrine ----------
-   1º) Mais bonitos no topo: foto em modelo, depois maior avaliação,
-       depois mais vendas.
+   1º) Mais bonitos no topo: foto em modelo, depois roupa antes de
+       acessório, depois escore = avaliação × log10(vendas+10)
+       (mais vendas e melhor avaliação na frente; poucas vendas
+       não passam na frente só pela nota alta).
    2º) Dentro de cada par (2 produtos lado a lado), o mais barato fica à
        esquerda e o mais caro à direita — vale no grid de 2 colunas do
        celular e nas linhas do desktop (cada linha é formada por pares).
@@ -105,17 +107,23 @@ function comModeloPrimeiro(lista) {
    (cada linha é formada por pares), o mais caro fica à direita.
    "Bonito" = foto em modelo primeiro; depois ROUPA antes de acessório
    (vestido/blusa/calça em modelo vende o look; cinto e bolsa ficam
-   para depois, mesmo com nota alta); depois avaliação, depois vendas. */
+   para depois, mesmo com nota alta); depois um ESCORE que combina
+   avaliação e vendas — avaliação × log10(vendas+10) — para que um
+   produto com pouquíssimas vendas (ex.: 5 vendas e nota 5,0) NÃO
+   passe na frente de um com muitas vendas e boa avaliação. Os de
+   mais vendas e melhor avaliação ficam na frente. */
 const ROUPAS = new Set(['vestidos', 'blusas', 'calcas', 'conjuntos', 'saias']);
+function escoreVitrine(p) {
+  const av = (typeof p.avaliacao === 'number' && Number.isFinite(p.avaliacao)) ? p.avaliacao : 0;
+  return av * Math.log10(vendasNumero(p) + 10);
+}
 function ordenarVitrine(lista) {
   const bonitos = [...lista].sort((a, b) => {
     const modelo = (temFotoModelo(b) ? 1 : 0) - (temFotoModelo(a) ? 1 : 0);
     if (modelo) return modelo;
     const roupa = ((ROUPAS.has(b.categoria) ? 1 : 0) - (ROUPAS.has(a.categoria) ? 1 : 0));
     if (roupa) return roupa;
-    const av = (b.avaliacao ?? 0) - (a.avaliacao ?? 0);
-    if (av) return av;
-    return vendasNumero(b) - vendasNumero(a);
+    return escoreVitrine(b) - escoreVitrine(a);
   });
   const ordenados = [];
   for (let i = 0; i < bonitos.length; i += 2) {
