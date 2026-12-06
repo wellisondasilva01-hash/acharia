@@ -123,11 +123,6 @@ section { margin-bottom: var(--section-gap); }
   display: inline-flex; align-items: center; justify-content: center;
 }
 .icon-btn svg { display: block; }
-.sacola-count {
-  position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px;
-  padding: 0 4px; border-radius: 999px; background: var(--gold); color: var(--navy-deep);
-  font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
-}
 .site-header .search-form { order: 4; flex-basis: 100%; margin-top: 10px; }
 .nav-cats { display: none; }
 .nav-cats.open { display: flex; }
@@ -145,7 +140,8 @@ section { margin-bottom: var(--section-gap); }
 }
 .cat-foto img { width: 100%; height: 100%; object-fit: cover; }
 .cat-inicial { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--gold); }
-.cat-nome { font-size: 12px; font-weight: 600; color: var(--ink); text-align: center; line-height: 1.25; }
+/* Rótulo da categoria em serifada: o "i" de "Saias" não se confunde com "l". */
+.cat-nome { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--ink); text-align: center; line-height: 1.25; }
 
 /* ---------- Pílulas de Destaques (layout E) ---------- */
 .pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
@@ -186,7 +182,9 @@ section { margin-bottom: var(--section-gap); }
 .trust-micro { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .trust-micro .star { color: var(--gold); }
 
-/* ---------- Hero: caixa navy no canto inferior esquerdo (referência E) ---------- */
+/* ---------- Hero: caixa navy no canto inferior esquerdo (referência E) ----------
+   Desktop: altura fixa em vez de aspect-ratio + max-height, para a foto cobrir
+   100% da largura sem sobrar faixa navy vazia à direita. */
 .hero { position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; margin: 12px 12px 0; border-radius: 18px; }
 .hero-media { position: relative; aspect-ratio: 4 / 5; max-height: 78vh; }
 .hero-media video, .hero-media img {
@@ -252,12 +250,6 @@ section { margin-bottom: var(--section-gap); }
 .card-media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--sand); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .card:hover .card-media img { transform: scale(1.02); }
-.badge {
-  position: absolute; top: 10px; left: 10px; z-index: 2;
-  background: var(--navy); color: #fff; font-size: 11px; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px;
-}
-.badge-gold { background: var(--gold-light); color: var(--navy); }
 /* Coração de favorito no canto superior direito do card (alvo de toque 44px). */
 .fav-btn {
   position: absolute; top: 6px; right: 6px; z-index: 3;
@@ -286,6 +278,18 @@ section { margin-bottom: var(--section-gap); }
 .ph .initial { font-family: var(--font-display); font-size: 44px; font-weight: 600; }
 .ph-label { font-size: 12px; color: var(--muted); }
 .empty { color: var(--muted); padding: 24px 0; text-align: center; }
+
+/* ---------- Skeleton de carregamento (página do produto) ---------- */
+.carregando { color: var(--muted); font-size: 14px; text-align: center; padding: 12px 0 24px; }
+.skeleton-bloco { aspect-ratio: 3 / 4; background: var(--sand); animation: skeleton-pulso 1.4s ease-in-out infinite; }
+.skeleton-linha {
+  display: block; height: 16px; border-radius: 4px; background: var(--sand);
+  margin: 12px 0; animation: skeleton-pulso 1.4s ease-in-out infinite;
+}
+.skeleton-linha.curta { width: 40%; }
+.skeleton-linha.media { width: 70%; }
+.skeleton-linha.preco { height: 28px; width: 55%; }
+@keyframes skeleton-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 /* ---------- Carrossel: Destaques da semana ---------- */
 .carousel-wrap { position: relative; }
@@ -359,9 +363,11 @@ section { margin-bottom: var(--section-gap); }
 
 /* ---------- Página de produto ---------- */
 .breadcrumb { font-size: 13px; color: var(--muted); padding: 18px 0 12px; }
+/* Foto do produto inteira, sem cortar: contain em vez de cover (a foto da
+   pantalona, por exemplo, tem texto nas bordas que era cortado). */
 .product { display: grid; gap: 20px; margin-bottom: 32px; }
-.product-media { aspect-ratio: 3 / 4; background: var(--sand); overflow: hidden; }
-.product-media img { width: 100%; height: 100%; object-fit: cover; }
+.product-media { background: var(--sand); overflow: hidden; }
+.product-media img { width: 100%; height: auto; object-fit: contain; display: block; }
 .product-info h1 { font-size: 28px; margin: 6px 0 10px; }
 .product-info .price { font-size: 28px; font-weight: 700; color: var(--navy); margin: 14px 0 4px; }
 .product-info .price small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
@@ -397,7 +403,7 @@ body.has-sticky-cta { padding-bottom: 84px; }
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   background: var(--white); border-top: 1px solid var(--border);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
 }
 .bottom-nav button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -416,7 +422,7 @@ body.has-sticky-cta { padding-bottom: 84px; }
 body.has-bottom-nav { padding-bottom: 64px; }
 body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
 
-/* ---------- Painel inferior: Favoritos / Sacola / Perfil ---------- */
+/* ---------- Painel inferior: Favoritos / Perfil ---------- */
 .painel { position: fixed; inset: 0; z-index: 80; }
 .painel-backdrop { position: absolute; inset: 0; background: rgba(10, 30, 50, .55); }
 .painel-conteudo {
@@ -436,19 +442,6 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
 .painel-sub:first-child { margin-top: 0; }
 .painel-conteudo p { font-size: 14px; margin-bottom: 10px; }
 .painel-lista { padding-left: 20px; font-size: 14px; display: grid; gap: 8px; margin-bottom: 10px; }
-.sacola-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 0; border-top: 1px solid var(--border);
-}
-.sacola-thumb { width: 64px; height: 80px; object-fit: cover; flex: 0 0 auto; background: var(--sand); }
-.sacola-thumb-vazio {
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 26px; color: var(--gold);
-}
-.sacola-info { flex: 1; min-width: 0; }
-.sacola-nome { font-size: 14px; font-weight: 600; line-height: 1.35; }
-.sacola-preco { font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 2px; }
-.sacola-item .btn { flex: 0 0 auto; }
 .painel .btn-block { margin-top: 14px; }
 
 /* ---------- Admin ---------- */
@@ -476,7 +469,7 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
   .carousel .card { flex-basis: 42%; }
   .car-btn { display: flex; }
   .hero { margin: 0; border-radius: 0; }
-  .hero-media { aspect-ratio: 16 / 8; max-height: 560px; }
+  .hero-media { aspect-ratio: auto; height: 420px; max-height: none; }
   .hero-content { left: 32px; right: auto; bottom: 32px; padding: 28px; }
   .hero-content h1 { font-size: 36px; }
   .header-inner { flex-wrap: nowrap; padding: 0 var(--pad); }
@@ -508,6 +501,7 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
   h2 { font-size: 36px; }
   .grid { grid-template-columns: repeat(4, 1fr); }
   .grid-compact { grid-template-columns: repeat(4, 1fr); }
+  .hero-media { height: 520px; }
   .cats-round-grid { grid-template-columns: repeat(9, 1fr); }
   .carousel .card { flex-basis: 30%; }
   .search-form { max-width: 480px; margin-left: auto; }

@@ -18,10 +18,6 @@
     <div class="header-inner">
       <a class="logo" href="index.html">ACHARIA<small>achadinhos escolhidos a dedo</small></a>
       <div class="header-icons">
-        <button class="icon-btn" id="header-sacola-btn" aria-label="Ver sacola">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-          <span class="sacola-count" data-contador-sacola hidden>0</span>
-        </button>
       </div>
       <form class="search-form" action="index.html" role="search">
         <input type="search" name="q" placeholder="Buscar vestido, calça, cor…" aria-label="Buscar produtos">
@@ -33,7 +29,21 @@
 
   <main class="wrap">
     <p class="breadcrumb"><a href="index.html">Início</a> <span id="migalha-categoria"></span></p>
-    <div id="conteudo"></div>
+    <div id="conteudo">
+      <!-- Estado de carregamento: aparece antes do JS montar o produto. -->
+      <div class="product skeleton" aria-hidden="true">
+        <div class="product-media skeleton-bloco"></div>
+        <div class="product-info">
+          <span class="skeleton-linha curta"></span>
+          <span class="skeleton-linha"></span>
+          <span class="skeleton-linha media"></span>
+          <span class="skeleton-linha preco"></span>
+          <span class="skeleton-linha"></span>
+          <span class="skeleton-linha"></span>
+        </div>
+      </div>
+      <p class="carregando">Carregando o achadinho…</p>
+    </div>
     <section id="secao-look" aria-labelledby="titulo-look" class="hidden">
       <div class="section-head">
         <span class="eyebrow">Complete o look</span>
@@ -49,12 +59,12 @@
 
   <div class="sticky-cta hidden" id="sticky-cta">
     <span class="sc-price" id="sticky-preco"></span>
-    <a class="btn" id="sticky-botao" href="#" target="_blank" rel="nofollow sponsored noopener">Quero esse achadinho</a>
+    <a class="btn" id="sticky-botao" href="#" target="_blank" rel="nofollow sponsored noopener">Comprar na Shopee</a>
   </div>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="disclaimer">Aviso de afiliado: a Acharia participa do Programa de Afiliados Shopee. Ao clicar em “Quero esse achadinho” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>
+      <p class="disclaimer">Aviso de afiliado: a Acharia participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>
       <p class="copy">© 2026 Acharia — Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -63,11 +73,10 @@
     <a href="index.html"><span class="ico">⌂</span>Home</a>
     <button type="button" id="nav-buscar"><span class="ico">⌕</span>Buscar</button>
     <button type="button" id="nav-favoritos"><span class="ico">♥</span>Favoritos</button>
-    <button type="button" id="nav-sacola"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>Sacola</button>
     <button type="button" id="nav-perfil"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>Perfil</button>
   </nav>
 
-  <!-- Painel inferior: Favoritos / Sacola / Perfil -->
+  <!-- Painel inferior: Favoritos / Perfil -->
   <div class="painel" id="painel" hidden>
     <div class="painel-backdrop" data-fechar-painel></div>
     <section class="painel-conteudo" role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
@@ -86,16 +95,13 @@
       document.getElementById('menu-categorias').innerHTML = '<a href="index.html">Todas</a>' +
         cat.categorias.map(c => `<a href="index.html?categoria=${c.slug}">${escapeHtml(c.nome)}</a>`).join('');
 
-      // Navegação inferior (layout E) e sacola no header — funciona mesmo sem produto
+      // Navegação inferior (layout E) — funciona mesmo sem produto
       document.getElementById('nav-buscar').addEventListener('click', () => {
         const input = document.querySelector('.search-form input');
         if (input) { input.focus(); input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       });
       document.getElementById('nav-favoritos').addEventListener('click', mostrarFavoritos);
-      document.getElementById('nav-sacola').addEventListener('click', mostrarSacola);
       document.getElementById('nav-perfil').addEventListener('click', mostrarPerfil);
-      document.getElementById('header-sacola-btn').addEventListener('click', mostrarSacola);
-      atualizarContadorSacola();
 
       const id = new URLSearchParams(location.search).get('id');
       const p = cat.produtos.find(x => x.id === id && x.visivel !== false);
@@ -133,7 +139,7 @@
           <p class="price">${BRL.format(p.preco)}<small>na Shopee</small></p>
           ${coresHTML(p)}
           <p class="desc">${escapeHtml(p.descricao || '')}</p>
-          <a class="btn btn-block" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Quero esse achadinho</a>
+          <a class="btn btn-block" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>
           <p class="trust-micro">🔒 Compra segura na Shopee · pagamento por lá<br><span class="star">★</span> ${micro}</p>
           <div class="affiliate-note">
             <b>Compra segura na Shopee:</b> ao clicar no botão, você será levada para a página do produto na Shopee, onde a compra acontece. A Acharia é uma vitrine de afiliados e pode receber uma comissão pela indicação, sem custo extra para você. Preço e frete conferidos na Shopee — podem variar por lá.

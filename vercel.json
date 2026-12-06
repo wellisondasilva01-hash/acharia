@@ -169,6 +169,78 @@
     {
       "source": "/assets/img/categoria-acessorios.jpg",
       "destination": "/categoria-acessorios.jpg"
+    },
+    {
+      "source": "/assets/img/categoria-ate-50.jpg",
+      "destination": "/categoria-ate-50.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-branco-reveillon.jpg",
+      "destination": "/vestido-branco-reveillon.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-bella-cor-branco.jpg",
+      "destination": "/conjunto-bella-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-branca-modelo.jpg",
+      "destination": "/blusa-canelado-branca-modelo.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada.jpg",
+      "destination": "/blusa-suplex-fivela-dourada.jpg"
+    },
+    {
+      "source": "/assets/img/brinco-ondulado-dourado.jpg",
+      "destination": "/brinco-ondulado-dourado.jpg"
+    },
+    {
+      "source": "/assets/img/brinco-ear-cuff-gota.jpg",
+      "destination": "/brinco-ear-cuff-gota.jpg"
+    },
+    {
+      "source": "/assets/img/cinto-dourado-corrente.jpg",
+      "destination": "/cinto-dourado-corrente.jpg"
+    },
+    {
+      "source": "/assets/img/kit-aneis-dourados.jpg",
+      "destination": "/kit-aneis-dourados.jpg"
+    },
+    {
+      "source": "/assets/img/cropped-top-branco-academia.jpg",
+      "destination": "/cropped-top-branco-academia.jpg"
+    },
+    {
+      "source": "/assets/img/saia-tule-praia.jpg",
+      "destination": "/saia-tule-praia.jpg"
+    },
+    {
+      "source": "/assets/img/sandalia-rasteirinha-percata.jpg",
+      "destination": "/sandalia-rasteirinha-percata.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao.jpg",
+      "destination": "/conjunto-calca-blusa-verao.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso.jpg",
+      "destination": "/saia-midi-fenda-bolso.jpg"
+    },
+    {
+      "source": "/assets/img/bolsa-transversal-pequena.jpg",
+      "destination": "/bolsa-transversal-pequena.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha.jpg",
+      "destination": "/kit-bolsa-praia-palha.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-canelado-preto-vista.jpg",
+      "destination": "/vestido-midi-canelado-preto-vista.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-laco-vista.jpg",
+      "destination": "/vestido-midi-laco-vista.jpg"
     }
   ]
 }

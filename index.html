@@ -34,10 +34,6 @@
       <a class="logo" href="index.html">ACHARIA<small>achadinhos escolhidos a dedo</small></a>
       <div class="header-icons">
         <button class="icon-btn" id="header-busca-btn" aria-label="Buscar produtos">⌕</button>
-        <button class="icon-btn" id="header-sacola-btn" aria-label="Ver sacola">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-          <span class="sacola-count" data-contador-sacola hidden>0</span>
-        </button>
       </div>
       <form class="search-form" id="busca-form" role="search">
         <input type="search" id="busca" name="q" placeholder="Buscar vestido, calça, cor…" aria-label="Buscar produtos" autocomplete="off">
@@ -220,7 +216,7 @@
       <div class="footer-grid">
         <div>
           <h3>Acharia.</h3>
-          <p>Curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados antes de entrar aqui.</p>
+          <p>Curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados.</p>
         </div>
         <div>
           <h3>Categorias</h3>
@@ -230,12 +226,12 @@
           <h3>Como funciona</h3>
           <ul>
             <li>Você escolhe o produto aqui</li>
-            <li>Clica em “Quero esse achadinho”</li>
+            <li>Clica em “Comprar na Shopee”</li>
             <li>A compra acontece na Shopee, com segurança</li>
           </ul>
         </div>
       </div>
-      <p class="disclaimer">Aviso de afiliado: a Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Quero esse achadinho” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso. As fotos dos produtos são as da Shopee; 5 fotos foram geradas para representar fielmente o produto anunciado.</p>
+      <p class="disclaimer">Aviso de afiliado: a Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso. As fotos dos produtos são as da Shopee; algumas fotos foram geradas para representar fielmente o produto anunciado.</p>
       <p class="copy">© 2026 Acharia — Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -244,11 +240,10 @@
     <button type="button" id="nav-home" class="ativo"><span class="ico">⌂</span>Home</button>
     <button type="button" id="nav-buscar"><span class="ico">⌕</span>Buscar</button>
     <button type="button" id="nav-favoritos"><span class="ico">♥</span>Favoritos</button>
-    <button type="button" id="nav-sacola"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>Sacola</button>
     <button type="button" id="nav-perfil"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>Perfil</button>
   </nav>
 
-  <!-- Painel inferior: Favoritos / Sacola / Perfil -->
+  <!-- Painel inferior: Favoritos / Perfil -->
   <div class="painel" id="painel" hidden>
     <div class="painel-backdrop" data-fechar-painel></div>
     <section class="painel-conteudo" role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
@@ -293,7 +288,8 @@
         saias: 'assets/img/categoria-saias.jpg',
         bolsas: 'assets/img/categoria-bolsas.jpg',
         calcados: 'assets/img/categoria-calcados.jpg',
-        acessorios: 'assets/img/categoria-acessorios.jpg'
+        acessorios: 'assets/img/categoria-acessorios.jpg',
+        'ate-50': 'assets/img/categoria-ate-50.jpg'
       };
       document.getElementById('categorias-redondas').innerHTML = cat.categorias.map(c => {
         const p = c.slug === 'ate-50'
@@ -329,7 +325,7 @@
       // Achadinhos até R$50 (8 mais bem avaliados)
       const ate50 = [...visiveis].filter(p => p.preco <= 50)
         .sort((a, b) => (b.avaliacao ?? 0) - (a.avaliacao ?? 0)).slice(0, 8);
-      renderGrid(document.getElementById('grid-ate-50'), ate50, { badge: 'Até R$ 50', badgeClass: 'badge-gold' });
+      renderGrid(document.getElementById('grid-ate-50'), ate50);
 
       // Looks completos
       renderLooks(document.getElementById('lista-looks'), cat);
@@ -413,22 +409,18 @@
       document.getElementById('header-busca-btn').addEventListener('click', focarBusca);
       document.getElementById('nav-buscar').addEventListener('click', focarBusca);
 
-      // Navegação inferior (layout E): Home, Buscar, Favoritos, Sacola, Perfil
+      // Navegação inferior (layout E): Home, Buscar, Favoritos, Perfil
       document.getElementById('nav-home').addEventListener('click', () => {
         fecharPainel();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       document.getElementById('nav-favoritos').addEventListener('click', mostrarFavoritos);
-      document.getElementById('nav-sacola').addEventListener('click', mostrarSacola);
       document.getElementById('nav-perfil').addEventListener('click', mostrarPerfil);
-      document.getElementById('header-sacola-btn').addEventListener('click', mostrarSacola);
-      atualizarContadorSacola();
 
-      // Links diretos: index.html#buscar | #favoritos | #sacola | #perfil
+      // Links diretos: index.html#buscar | #favoritos | #perfil
       const hash = location.hash.replace('#', '');
       if (hash === 'buscar') focarBusca();
       else if (hash === 'favoritos') mostrarFavoritos();
-      else if (hash === 'sacola') mostrarSacola();
       else if (hash === 'perfil') mostrarPerfil();
 
       aplicar();

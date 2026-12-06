@@ -135,15 +135,13 @@ function cardHTML(p, opts = {}) {
   const media = img
     ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(p.nome)}" loading="lazy" data-fallback-nome="${escapeHtml(p.nome)}">`
     : placeholderHTML(p);
-  const badge = opts.badge ? `<span class="badge ${opts.badgeClass || ''}">${escapeHtml(opts.badge)}</span>` : (p.destaque ? '<span class="badge">Destaque</span>' : '');
   const fav = ehFavorito(p.id);
   const favBtn = `<button type="button" class="fav-btn${fav ? ' ativo' : ''}" data-fav="${escapeHtml(p.id)}" aria-pressed="${fav}" aria-label="Favoritar ${escapeHtml(p.nome)}">♥</button>`;
   const cta = opts.compact ? '' :
-    `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Quero esse achadinho</a>`;
+    `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`;
   const vendas = (opts.compact || !p.vendas) ? '' : `<span class="card-sales">${escapeHtml(p.vendas)}</span>`;
   return `<article class="card${opts.compact ? ' card-compact' : ''}">
     <div class="card-media">
-      ${badge}
       ${favBtn}
       ${media}
     </div>
@@ -252,7 +250,6 @@ document.addEventListener('error', (e) => {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-afiliado]');
   if (!a) return;
-  salvarNaSacola(a.dataset.afiliado);
   try {
     const log = JSON.parse(localStorage.getItem('acharia_cliques') || '[]');
     log.push({ produto: a.dataset.afiliado, data: new Date().toISOString(), destino: a.href });
@@ -260,7 +257,7 @@ document.addEventListener('click', (e) => {
   } catch (err) { /* armazenamento indisponível: o clique segue normalmente */ }
 });
 
-/* ---------- Favoritos e Sacola (localStorage, só no navegador da visitante) ---------- */
+/* ---------- Favoritos (localStorage, só no navegador da visitante) ---------- */
 function lerLista(chave) {
   try {
     const v = JSON.parse(localStorage.getItem(chave) || '[]');
@@ -284,20 +281,6 @@ function alternarFavorito(id) {
   });
   return fav;
 }
-function lerSacola() { return lerLista('acharia_sacola'); }
-function salvarNaSacola(id) {
-  if (!id) return;
-  const s = lerSacola();
-  if (!s.includes(id)) salvarLista('acharia_sacola', [...s, id].slice(-50));
-  atualizarContadorSacola();
-}
-function atualizarContadorSacola() {
-  const n = lerSacola().length;
-  document.querySelectorAll('[data-contador-sacola]').forEach(el => {
-    el.textContent = String(n);
-    el.hidden = n === 0;
-  });
-}
 /* Coração dos cards: favorita/desfavorita sem sair da página. */
 document.addEventListener('click', (e) => {
   const fav = e.target.closest('[data-fav]');
@@ -310,7 +293,7 @@ document.addEventListener('click', (e) => {
   if (corpo && painelEl && !painelEl.hidden && corpo.querySelector('#grid-favoritos')) mostrarFavoritos();
 });
 
-/* ---------- Painel (Favoritos / Sacola / Perfil) ---------- */
+/* ---------- Painel (Favoritos / Perfil) ---------- */
 function abrirPainel(titulo, html) {
   const painel = document.getElementById('painel');
   if (!painel) return false;
@@ -339,39 +322,18 @@ function mostrarFavoritos() {
   abrirPainel('Favoritos', '<div class="grid grid-compact" id="grid-favoritos"></div>');
   renderGrid(document.getElementById('grid-favoritos'), favs, { compact: true });
 }
-function mostrarSacola() {
-  const itens = produtosPorIds(lerSacola());
-  if (!itens.length) {
-    abrirPainel('Sacola', '<p class="empty">Sua sacola está vazia.<br>Quando você clicar em “Quero esse achadinho”, o produto fica guardado aqui.</p>');
-    return;
-  }
-  const linhas = itens.map(p => {
-    const img = imagemDoProduto(p);
-    const thumb = img
-      ? `<img class="sacola-thumb" src="${escapeHtml(img)}" alt="" loading="lazy">`
-      : '<span class="sacola-thumb sacola-thumb-vazio">A</span>';
-    return `<div class="sacola-item">
-      ${thumb}
-      <div class="sacola-info"><p class="sacola-nome">${escapeHtml(p.nome)}</p><p class="sacola-preco">${BRL.format(p.preco)}</p></div>
-      <a class="btn btn-small" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Ver na Shopee</a>
-    </div>`;
-  }).join('');
-  abrirPainel('Sacola', `<p class="painel-nota">A compra é finalizada na Shopee, com pagamento seguro por lá.</p>${linhas}<button type="button" class="btn btn-ghost btn-block" id="limpar-sacola">Limpar sacola</button>`);
-  const limpar = document.getElementById('limpar-sacola');
-  if (limpar) limpar.addEventListener('click', () => { salvarLista('acharia_sacola', []); mostrarSacola(); });
-}
 function mostrarPerfil() {
   abrirPainel('Perfil', `
     <h3 class="painel-sub">Acharia.</h3>
-    <p>Acharia é uma curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados antes de entrar aqui — vestidos, blusas, calças, conjuntos, saias, bolsas, calçados e acessórios, a maioria por até R$ 50.</p>
+    <p>Acharia é uma curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados — vestidos, blusas, calças, conjuntos, saias, bolsas, calçados e acessórios.</p>
     <h3 class="painel-sub">Como funciona</h3>
     <ol class="painel-lista">
       <li>Você escolhe o achadinho aqui — a gente já filtrou: avaliação real, muitas vendas e preço justo.</li>
-      <li>Clica em “Quero esse achadinho” e vai para a página do produto na Shopee.</li>
+      <li>Clica em “Comprar na Shopee” e vai para a página do produto na Shopee.</li>
       <li>A compra acontece por lá, com segurança. A gente pode receber uma comissão, sem custo extra para você.</li>
     </ol>
     <h3 class="painel-sub">Aviso de afiliado</h3>
-    <p>A Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Quero esse achadinho” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>`);
+    <p>A Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>`);
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-fechar-painel]')) fecharPainel();
