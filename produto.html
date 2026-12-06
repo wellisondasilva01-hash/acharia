@@ -47,12 +47,12 @@
     <section id="secao-look" aria-labelledby="titulo-look" class="hidden">
       <div class="section-head">
         <span class="eyebrow">Complete o look</span>
-        <h2 id="titulo-look">Combina com</h2>
+        <h2 id="titulo-look">Combina com você</h2>
       </div>
       <div class="grid" id="grid-look"></div>
     </section>
     <section aria-labelledby="titulo-relacionados">
-      <div class="section-head"><h2 id="titulo-relacionados">Você também pode gostar</h2></div>
+      <div class="section-head"><h2 id="titulo-relacionados">Você também vai amar</h2></div>
       <div class="grid" id="grid-relacionados"></div>
     </section>
   </main>
@@ -109,7 +109,7 @@
 
       if (!p) {
         document.title = 'Produto não encontrado — Acharia';
-        box.innerHTML = '<p class="empty">Produto não encontrado ou indisponível.</p><p style="text-align:center"><a class="btn" href="index.html">Voltar para a loja</a></p>';
+        box.innerHTML = '<p class="empty">Ops! Esse achadinho não foi encontrado.</p><p style="text-align:center"><a class="btn" href="index.html">Voltar para a loja</a></p>';
         document.getElementById('grid-relacionados').innerHTML = '';
         return;
       }
@@ -189,13 +189,13 @@
         if (pecas.length) {
           document.getElementById('secao-look').classList.remove('hidden');
           document.getElementById('titulo-look').textContent = 'Combina com — ' + look.nome;
-          renderGrid(document.getElementById('grid-look'), pecas);
+          renderGrid(document.getElementById('grid-look'), pecas, { compact: true });
         }
       }
 
       const mesma = cat.produtos.filter(x => x.id !== p.id && x.visivel !== false && x.categoria === p.categoria);
       const outros = cat.produtos.filter(x => x.id !== p.id && x.visivel !== false && x.categoria !== p.categoria);
-      renderGrid(document.getElementById('grid-relacionados'), [...mesma, ...outros].slice(0, 4));
+      renderGrid(document.getElementById('grid-relacionados'), [...mesma, ...outros].slice(0, 4), { compact: true });
     })();
   </script>
 </body>

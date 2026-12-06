@@ -245,6 +245,234 @@
     {
       "source": "/assets/img/vestido-midi-laco-vista.jpg",
       "destination": "/vestido-midi-laco-vista.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-azul-claro.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-azul-claro.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-branco.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-lilas.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-lilas.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-marrom.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-nude.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-nude.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-preto.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-canelado-baby-look-branca-cor-verde-militar.jpg",
+      "destination": "/blusa-canelado-baby-look-branca-cor-verde-militar.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-branco.jpg",
+      "destination": "/blusa-suplex-fivela-dourada-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg",
+      "destination": "/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-nude.jpg",
+      "destination": "/blusa-suplex-fivela-dourada-cor-nude.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-off-white.jpg",
+      "destination": "/blusa-suplex-fivela-dourada-cor-off-white.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-preto.jpg",
+      "destination": "/blusa-suplex-fivela-dourada-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-suplex-fivela-dourada-cor-vermelho.jpg",
+      "destination": "/blusa-suplex-fivela-dourada-cor-vermelho.jpg"
+    },
+    {
+      "source": "/assets/img/bolsa-transversal-pequena-cor-bege-claro.jpg",
+      "destination": "/bolsa-transversal-pequena-cor-bege-claro.jpg"
+    },
+    {
+      "source": "/assets/img/bolsa-transversal-pequena-cor-bege.jpg",
+      "destination": "/bolsa-transversal-pequena-cor-bege.jpg"
+    },
+    {
+      "source": "/assets/img/bolsa-transversal-pequena-cor-branco.jpg",
+      "destination": "/bolsa-transversal-pequena-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/bolsa-transversal-pequena-cor-marrom.jpg",
+      "destination": "/bolsa-transversal-pequena-cor-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/bolsa-transversal-pequena-cor-preto.jpg",
+      "destination": "/bolsa-transversal-pequena-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/brinco-ear-cuff-gota-cor-dourado.jpg",
+      "destination": "/brinco-ear-cuff-gota-cor-dourado.jpg"
+    },
+    {
+      "source": "/assets/img/brinco-ear-cuff-gota-cor-prata.jpg",
+      "destination": "/brinco-ear-cuff-gota-cor-prata.jpg"
+    },
+    {
+      "source": "/assets/img/brinco-ondulado-dourado-cor-dourado.jpg",
+      "destination": "/brinco-ondulado-dourado-cor-dourado.jpg"
+    },
+    {
+      "source": "/assets/img/brinco-ondulado-dourado-cor-prata.jpg",
+      "destination": "/brinco-ondulado-dourado-cor-prata.jpg"
+    },
+    {
+      "source": "/assets/img/cinto-dourado-corrente-cor-dourado.jpg",
+      "destination": "/cinto-dourado-corrente-cor-dourado.jpg"
+    },
+    {
+      "source": "/assets/img/cinto-dourado-corrente-cor-prata.jpg",
+      "destination": "/cinto-dourado-corrente-cor-prata.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-azul-escuro.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-azul-escuro.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-lilas.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-lilas.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-marrom.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-nude.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-nude.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-preto.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-rosa.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-rosa.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-verde-militar.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-verde-militar.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-vermelho.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-vermelho.jpg"
+    },
+    {
+      "source": "/assets/img/conjunto-calca-blusa-verao-cor-vinho.jpg",
+      "destination": "/conjunto-calca-blusa-verao-cor-vinho.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha-cor-azul.jpg",
+      "destination": "/kit-bolsa-praia-palha-cor-azul.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha-cor-bege.jpg",
+      "destination": "/kit-bolsa-praia-palha-cor-bege.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha-cor-branco.jpg",
+      "destination": "/kit-bolsa-praia-palha-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha-cor-caqui.jpg",
+      "destination": "/kit-bolsa-praia-palha-cor-caqui.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha-cor-preto.jpg",
+      "destination": "/kit-bolsa-praia-palha-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/kit-bolsa-praia-palha-cor-rosa.jpg",
+      "destination": "/kit-bolsa-praia-palha-cor-rosa.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-azul-royal.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-azul-royal.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-branco.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-cinza.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-cinza.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-marrom.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-preto.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-verde-militar.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-verde-militar.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-verde-oliva.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-verde-oliva.jpg"
+    },
+    {
+      "source": "/assets/img/saia-midi-fenda-bolso-cor-vermelho.jpg",
+      "destination": "/saia-midi-fenda-bolso-cor-vermelho.jpg"
+    },
+    {
+      "source": "/assets/img/saia-tule-praia-cor-branco.jpg",
+      "destination": "/saia-tule-praia-cor-branco.jpg"
+    },
+    {
+      "source": "/assets/img/saia-tule-praia-cor-preto.jpg",
+      "destination": "/saia-tule-praia-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/sandalia-rasteirinha-percata-cor-azul-bebe.jpg",
+      "destination": "/sandalia-rasteirinha-percata-cor-azul-bebe.jpg"
+    },
+    {
+      "source": "/assets/img/sandalia-rasteirinha-percata-cor-nude.jpg",
+      "destination": "/sandalia-rasteirinha-percata-cor-nude.jpg"
+    },
+    {
+      "source": "/assets/img/sandalia-rasteirinha-percata-cor-preto.jpg",
+      "destination": "/sandalia-rasteirinha-percata-cor-preto.jpg"
+    },
+    {
+      "source": "/assets/img/sandalia-rasteirinha-percata-cor-vermelho.jpg",
+      "destination": "/sandalia-rasteirinha-percata-cor-vermelho.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-branco-reveillon-cor-amarelo.jpg",
+      "destination": "/vestido-branco-reveillon-cor-amarelo.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-branco-reveillon-cor-branco.jpg",
+      "destination": "/vestido-branco-reveillon-cor-branco.jpg"
     }
   ]
 }

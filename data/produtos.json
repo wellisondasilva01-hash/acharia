@@ -63,9 +63,9 @@
   {
    "id": "banner-1",
    "ativo": true,
-   "titulo": "Bonito, bom e com preço justo. A gente já garimpou para você.",
-   "subtitulo": "Vestidos, blusas, calçados e acessórios femininos na Shopee — só entra aqui o que tem avaliação real, muitas vendas e aquele preço que cabe no dia a dia.",
-   "cta": "Comprar na Shopee",
+   "titulo": "O look que você merece, sem pagar caro.",
+   "subtitulo": "Peças com avaliação real de quem comprou. A gente garimpou — você só escolhe.",
+   "cta": "Ver coleção",
    "link": "?categoria=ate-50"
   }
  ],
@@ -477,11 +477,13 @@
    "cores": [
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/vestido-branco-reveillon-cor-branco.jpg"
     },
     {
      "nome": "Amarelo",
-     "hex": "#F5D90A"
+     "hex": "#F5D90A",
+     "imagem": "assets/img/vestido-branco-reveillon-cor-amarelo.jpg"
     }
    ]
   },
@@ -533,39 +535,48 @@
    "cores": [
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-preto.jpg"
     },
     {
      "nome": "Verde Militar",
-     "hex": "#4B5320"
+     "hex": "#4B5320",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-verde-militar.jpg"
     },
     {
      "nome": "Nude",
-     "hex": "#E3C9A8"
+     "hex": "#E3C9A8",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-nude.jpg"
     },
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-branco.jpg"
     },
     {
      "nome": "Azul Claro",
-     "hex": "#A8C8E0"
+     "hex": "#A8C8E0",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-azul-claro.jpg"
     },
     {
      "nome": "Rosa Bebê",
-     "hex": "#F5C6D6"
+     "hex": "#F5C6D6",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-rosa-bebe.jpg"
     },
     {
      "nome": "Amarelo Claro",
-     "hex": "#F5E6A8"
+     "hex": "#F5E6A8",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-amarelo-claro.jpg"
     },
     {
      "nome": "Marrom",
-     "hex": "#7A4A2B"
+     "hex": "#7A4A2B",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-marrom.jpg"
     },
     {
      "nome": "Lilás",
-     "hex": "#C8A2C8"
+     "hex": "#C8A2C8",
+     "imagem": "assets/img/blusa-canelado-baby-look-branca-cor-lilas.jpg"
     }
    ]
   },
@@ -591,27 +602,33 @@
    "cores": [
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/blusa-suplex-fivela-dourada-cor-branco.jpg"
     },
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/blusa-suplex-fivela-dourada-cor-preto.jpg"
     },
     {
      "nome": "Off-white",
-     "hex": "#FAF6EF"
+     "hex": "#FAF6EF",
+     "imagem": "assets/img/blusa-suplex-fivela-dourada-cor-off-white.jpg"
     },
     {
      "nome": "Nude",
-     "hex": "#E3C9A8"
+     "hex": "#E3C9A8",
+     "imagem": "assets/img/blusa-suplex-fivela-dourada-cor-nude.jpg"
     },
     {
      "nome": "Vermelho",
-     "hex": "#C0392B"
+     "hex": "#C0392B",
+     "imagem": "assets/img/blusa-suplex-fivela-dourada-cor-vermelho.jpg"
     },
     {
      "nome": "Marrom Café",
-     "hex": "#5C3A21"
+     "hex": "#5C3A21",
+     "imagem": "assets/img/blusa-suplex-fivela-dourada-cor-marrom-cafe.jpg"
     }
    ]
   },
@@ -637,11 +654,13 @@
    "cores": [
     {
      "nome": "Dourado",
-     "hex": "#C9A86A"
+     "hex": "#C9A86A",
+     "imagem": "assets/img/brinco-ondulado-dourado-cor-dourado.jpg"
     },
     {
      "nome": "Prata",
-     "hex": "#C0C0C0"
+     "hex": "#C0C0C0",
+     "imagem": "assets/img/brinco-ondulado-dourado-cor-prata.jpg"
     }
    ]
   },
@@ -667,11 +686,13 @@
    "cores": [
     {
      "nome": "Dourado",
-     "hex": "#C9A86A"
+     "hex": "#C9A86A",
+     "imagem": "assets/img/brinco-ear-cuff-gota-cor-dourado.jpg"
     },
     {
      "nome": "Prata",
-     "hex": "#C0C0C0"
+     "hex": "#C0C0C0",
+     "imagem": "assets/img/brinco-ear-cuff-gota-cor-prata.jpg"
     }
    ]
   },
@@ -697,11 +718,13 @@
    "cores": [
     {
      "nome": "Dourado",
-     "hex": "#C9A86A"
+     "hex": "#C9A86A",
+     "imagem": "assets/img/cinto-dourado-corrente-cor-dourado.jpg"
     },
     {
      "nome": "Prata",
-     "hex": "#C0C0C0"
+     "hex": "#C0C0C0",
+     "imagem": "assets/img/cinto-dourado-corrente-cor-prata.jpg"
     }
    ]
   },
@@ -773,11 +796,13 @@
    "cores": [
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/saia-tule-praia-cor-preto.jpg"
     },
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/saia-tule-praia-cor-branco.jpg"
     }
    ]
   },
@@ -803,19 +828,23 @@
    "cores": [
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/sandalia-rasteirinha-percata-cor-preto.jpg"
     },
     {
      "nome": "Vermelho",
-     "hex": "#C0392B"
+     "hex": "#C0392B",
+     "imagem": "assets/img/sandalia-rasteirinha-percata-cor-vermelho.jpg"
     },
     {
      "nome": "Azul Bebê",
-     "hex": "#A8C8E0"
+     "hex": "#A8C8E0",
+     "imagem": "assets/img/sandalia-rasteirinha-percata-cor-azul-bebe.jpg"
     },
     {
      "nome": "Nude",
-     "hex": "#E3C9A8"
+     "hex": "#E3C9A8",
+     "imagem": "assets/img/sandalia-rasteirinha-percata-cor-nude.jpg"
     }
    ]
   },
@@ -841,39 +870,48 @@
    "cores": [
     {
      "nome": "Vermelho",
-     "hex": "#C0392B"
+     "hex": "#C0392B",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-vermelho.jpg"
     },
     {
      "nome": "Verde Militar",
-     "hex": "#4B5320"
+     "hex": "#4B5320",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-verde-militar.jpg"
     },
     {
      "nome": "Lilás",
-     "hex": "#C8A2C8"
+     "hex": "#C8A2C8",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-lilas.jpg"
     },
     {
      "nome": "Azul Escuro",
-     "hex": "#1F3A5F"
+     "hex": "#1F3A5F",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-azul-escuro.jpg"
     },
     {
      "nome": "Vinho",
-     "hex": "#722F37"
+     "hex": "#722F37",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-vinho.jpg"
     },
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-preto.jpg"
     },
     {
      "nome": "Rosa",
-     "hex": "#F2A0B5"
+     "hex": "#F2A0B5",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-rosa.jpg"
     },
     {
      "nome": "Nude",
-     "hex": "#E3C9A8"
+     "hex": "#E3C9A8",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-nude.jpg"
     },
     {
      "nome": "Marrom",
-     "hex": "#7A4A2B"
+     "hex": "#7A4A2B",
+     "imagem": "assets/img/conjunto-calca-blusa-verao-cor-marrom.jpg"
     }
    ]
   },
@@ -899,35 +937,43 @@
    "cores": [
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-branco.jpg"
     },
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-preto.jpg"
     },
     {
      "nome": "Cinza",
-     "hex": "#9A9A9A"
+     "hex": "#9A9A9A",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-cinza.jpg"
     },
     {
      "nome": "Verde Oliva",
-     "hex": "#6B7C3F"
+     "hex": "#6B7C3F",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-verde-oliva.jpg"
     },
     {
      "nome": "Azul Royal",
-     "hex": "#2B4ACB"
+     "hex": "#2B4ACB",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-azul-royal.jpg"
     },
     {
      "nome": "Vermelho",
-     "hex": "#C0392B"
+     "hex": "#C0392B",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-vermelho.jpg"
     },
     {
      "nome": "Marrom",
-     "hex": "#7A4A2B"
+     "hex": "#7A4A2B",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-marrom.jpg"
     },
     {
      "nome": "Verde Militar",
-     "hex": "#4B5320"
+     "hex": "#4B5320",
+     "imagem": "assets/img/saia-midi-fenda-bolso-cor-verde-militar.jpg"
     }
    ]
   },
@@ -953,23 +999,28 @@
    "cores": [
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/bolsa-transversal-pequena-cor-branco.jpg"
     },
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/bolsa-transversal-pequena-cor-preto.jpg"
     },
     {
      "nome": "Bege",
-     "hex": "#E6DCC3"
+     "hex": "#E6DCC3",
+     "imagem": "assets/img/bolsa-transversal-pequena-cor-bege.jpg"
     },
     {
      "nome": "Marrom",
-     "hex": "#7A4A2B"
+     "hex": "#7A4A2B",
+     "imagem": "assets/img/bolsa-transversal-pequena-cor-marrom.jpg"
     },
     {
      "nome": "Bege Claro",
-     "hex": "#F0E6D2"
+     "hex": "#F0E6D2",
+     "imagem": "assets/img/bolsa-transversal-pequena-cor-bege-claro.jpg"
     }
    ]
   },
@@ -995,27 +1046,33 @@
    "cores": [
     {
      "nome": "Rosa",
-     "hex": "#F2A0B5"
+     "hex": "#F2A0B5",
+     "imagem": "assets/img/kit-bolsa-praia-palha-cor-rosa.jpg"
     },
     {
      "nome": "Preto",
-     "hex": "#1A1A1A"
+     "hex": "#1A1A1A",
+     "imagem": "assets/img/kit-bolsa-praia-palha-cor-preto.jpg"
     },
     {
      "nome": "Branco",
-     "hex": "#FFFFFF"
+     "hex": "#FFFFFF",
+     "imagem": "assets/img/kit-bolsa-praia-palha-cor-branco.jpg"
     },
     {
      "nome": "Cáqui",
-     "hex": "#C3B091"
+     "hex": "#C3B091",
+     "imagem": "assets/img/kit-bolsa-praia-palha-cor-caqui.jpg"
     },
     {
      "nome": "Bege",
-     "hex": "#E6DCC3"
+     "hex": "#E6DCC3",
+     "imagem": "assets/img/kit-bolsa-praia-palha-cor-bege.jpg"
     },
     {
      "nome": "Azul",
-     "hex": "#5B8DEF"
+     "hex": "#5B8DEF",
+     "imagem": "assets/img/kit-bolsa-praia-palha-cor-azul.jpg"
     }
    ]
   }

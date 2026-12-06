@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 body {
   font-family: var(--font-body);
   font-size: 15px;
@@ -152,7 +152,6 @@ section { margin-bottom: var(--section-gap); }
   font-weight: 600; font-size: 14px;
 }
 .pill.active { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
-.pills-ver-tudo { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--gold); }
 
 /* ---------- Feed denso: cards compactos ----------
    Cards pequenos, como na referência: foto 4/5, nome, preço e avaliação,
@@ -160,14 +159,24 @@ section { margin-bottom: var(--section-gap); }
    .card-compact), não por grade — valem no grid do catálogo e nas linhas. */
 .grid-compact { gap: 8px; }
 .card-compact .card-media { aspect-ratio: 4 / 5; }
-.card-compact .card-body { padding: 8px 10px 10px; gap: 2px; }
+/* Conteúdo do card flui de cima para baixo, sem empurrar o preço para o
+   final: nada de margin-top:auto nem flex:1 no corpo — o espaço vazio
+   ficava no MEIO do card (entre título e preço). Gaps fixos de 6px. */
+.card-compact .card-body { padding: 8px 8px 10px; gap: 6px; flex: none; }
 .card-compact .card-title { font-size: 13px; line-height: 1.3; }
-.card-compact .card-price { font-size: 15px; }
+/* Título sempre com 2 linhas (com clamp): altura uniforme, sem corte
+   em 1 linha com reticências. */
+.card-compact .card-title a { min-height: calc(2 * 13px * 1.3); }
+.card-compact .card-price { font-size: 15px; margin-top: 0; padding-top: 0; }
 .card-compact .card-price small { display: none; }
 .card-compact .card-cat { display: none; }
 .card-compact .card-rating { font-size: 12px; }
-/* Botão menor do card compacto: 38px de altura. */
-.card.card-compact .btn-mini { min-height: 38px; padding: 8px 10px; font-size: 13px; width: 100%; margin-top: 8px; }
+/* Nos cards estreitos as cores mostram SÓ as bolinhas (sem a lista de
+   nomes, que era cortada com reticências). */
+.card-compact .cores-mini-nomes { display: none; }
+/* Botão menor do card compacto: 36px de altura, texto numa linha só
+   ("Comprar na Shopee" não pode quebrar em 2 linhas). */
+.card.card-compact .btn-mini { min-height: 36px; padding: 8px 6px; font-size: 12px; width: 100%; margin-top: 6px; white-space: nowrap; }
 
 /* ---------- Botões ---------- */
 .btn {
@@ -256,8 +265,8 @@ section { margin-bottom: var(--section-gap); }
 .trust-strip small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 
 /* ---------- Cards de produto ---------- */
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.card { background: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.card { background: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; }
 .card-media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--sand); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .card:hover .card-media img { transform: scale(1.02); }
@@ -270,17 +279,17 @@ section { margin-bottom: var(--section-gap); }
   display: flex; align-items: center; justify-content: center;
 }
 .fav-btn.ativo { color: var(--error); }
-.card-body { padding: 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.card-body { padding: 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
 .card-cat { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .card-title { font-size: 15px; }
-.card-title a { color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-title a { color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card-rating { font-size: 13px; color: var(--muted); }
 .card-rating b { color: var(--ink); }
 .card-rating .star { color: var(--gold); }
 .card-price { font-size: 17px; font-weight: 700; color: var(--navy); margin-top: auto; padding-top: 4px; }
 .card-price small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .card-sales { font-size: 12px; color: var(--success); font-weight: 500; }
-.card .btn { margin-top: 8px; min-height: 46px; padding: 10px 12px; font-size: 14px; width: 100%; }
+.card .btn { margin-top: 8px; min-height: 46px; padding: 10px 12px; font-size: 14px; width: 100%; white-space: nowrap; }
 .ph {
   width: 100%; height: 100%; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 6px;
@@ -311,7 +320,7 @@ section { margin-bottom: var(--section-gap); }
 }
 .carousel::-webkit-scrollbar { height: 4px; }
 .carousel::-webkit-scrollbar-thumb { background: var(--gold-light); }
-.carousel .card { flex: 0 0 78%; max-width: 300px; scroll-snap-align: start; }
+.carousel .card { flex: 0 0 44%; max-width: 200px; scroll-snap-align: start; }
 .car-btn {
   display: none; position: absolute; top: 38%; z-index: 3;
   width: 44px; height: 44px; border: 1px solid var(--border); background: var(--white);
@@ -333,7 +342,7 @@ section { margin-bottom: var(--section-gap); }
 }
 .vitrine-linha::-webkit-scrollbar { height: 4px; }
 .vitrine-linha::-webkit-scrollbar-thumb { background: var(--gold-light); }
-.vitrine-linha .card { flex: 0 0 168px; scroll-snap-align: start; }
+.vitrine-linha .card { flex: 0 0 44%; max-width: 200px; scroll-snap-align: start; }
 .vitrine-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .vitrine-hint { font-size: 12px; color: var(--muted); }
 .vitrine-setas { display: flex; gap: 8px; flex: 0 0 auto; }
@@ -343,10 +352,10 @@ section { margin-bottom: var(--section-gap); }
   border-radius: 50%;
 }
 @media (min-width: 768px) {
-  .vitrine-linha .card { flex-basis: 220px; }
+  .vitrine-linha .card { flex-basis: 220px; max-width: 220px; }
 }
 @media (min-width: 1024px) {
-  .vitrine-linha .card { flex-basis: 240px; }
+  .vitrine-linha .card { flex-basis: 240px; max-width: 240px; }
 }
 
 /* ---------- Looks completos ---------- */
@@ -443,6 +452,7 @@ body.has-sticky-cta { padding-bottom: 84px; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   background: var(--white); border-top: 1px solid var(--border);
   display: grid; grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .bottom-nav button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -458,8 +468,14 @@ body.has-sticky-cta { padding-bottom: 84px; }
 }
 .bottom-nav a .ico { font-size: 19px; line-height: 1; }
 .bottom-nav a.active { color: var(--navy); }
-body.has-bottom-nav { padding-bottom: 64px; }
-body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
+/* A barra inferior fixa nunca pode esconder conteúdo: o respiro no fim
+   da página é a altura da barra (57px) + folga + safe-area (notch /
+   gesto de início do celular). O mesmo vale para o CTA fixo da página
+   de produto, que fica ACIMA da barra. */
+body.has-bottom-nav { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.has-bottom-nav.has-sticky-cta { padding-bottom: calc(141px + env(safe-area-inset-bottom, 0px)); }
+body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: calc(57px + env(safe-area-inset-bottom, 0px)); }
+#secao-catalogo { scroll-margin-top: 130px; }
 
 /* ---------- Painel inferior: Favoritos / Perfil ---------- */
 .painel { position: fixed; inset: 0; z-index: 80; }
@@ -504,8 +520,8 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
   body { font-size: 16px; }
   h1 { font-size: 44px; }
   h2 { font-size: 32px; }
-  .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .carousel .card { flex-basis: 42%; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .carousel .card { flex-basis: 42%; max-width: 300px; }
   .car-btn { display: flex; }
   .hero { margin: 0; border-radius: 0; grid-template-columns: 42% 58%; }
   .hero-media { height: 420px; }
@@ -545,9 +561,22 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
   .hero-media { height: 520px; }
   .hero-content h1 { font-size: 40px; }
   .cats-round-grid { grid-template-columns: repeat(9, 1fr); }
-  .carousel .card { flex-basis: 30%; }
+  .carousel .card { flex-basis: 30%; max-width: 320px; }
   .search-form { max-width: 480px; margin-left: auto; }
 }
+
+/* ---------- "Ver tudo" das linhas horizontais ----------
+   Link ao lado do título da seção: filtra a grade "Todos os produtos"
+   e rola até ela. Toque de 44px no mobile. */
+.section-head-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section-head-linha h2 { margin-bottom: 0; }
+.ver-tudo {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 6px 4px; flex: 0 0 auto;
+  font-size: 14px; font-weight: 700; color: var(--gold);
+  background: none; border: 0; white-space: nowrap;
+}
+.ver-tudo:hover, .ver-tudo:active { color: var(--navy); }
 
 /* ---------- Variações de cores (estilo Zara) ---------- */
 .cores { margin: 4px 0 14px; }

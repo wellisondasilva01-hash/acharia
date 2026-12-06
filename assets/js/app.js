@@ -81,10 +81,18 @@ function comModeloPrimeiro(lista) {
    Usada no feed "Mais para você" e na ordem padrão "Relevância" do
    catálogo; as ordenações manuais (menor/maior preço, avaliação)
    continuam como estão. */
+/* Ordenação da vitrine: os MAIS BONITOS ficam no topo e, em cada par
+   (cada linha é formada por pares), o mais caro fica à direita.
+   "Bonito" = foto em modelo primeiro; depois ROUPA antes de acessório
+   (vestido/blusa/calça em modelo vende o look; cinto e bolsa ficam
+   para depois, mesmo com nota alta); depois avaliação, depois vendas. */
+const ROUPAS = new Set(['vestidos', 'blusas', 'calcas', 'conjuntos', 'saias']);
 function ordenarVitrine(lista) {
   const bonitos = [...lista].sort((a, b) => {
     const modelo = (temFotoModelo(b) ? 1 : 0) - (temFotoModelo(a) ? 1 : 0);
     if (modelo) return modelo;
+    const roupa = ((ROUPAS.has(b.categoria) ? 1 : 0) - (ROUPAS.has(a.categoria) ? 1 : 0));
+    if (roupa) return roupa;
     const av = (b.avaliacao ?? 0) - (a.avaliacao ?? 0);
     if (av) return av;
     return vendasNumero(b) - vendasNumero(a);
@@ -114,14 +122,18 @@ function coresMiniHTML(p) {
   return `<span class="cores-mini" aria-label="Disponível em ${cores.length} ${cores.length === 1 ? 'cor' : 'cores'}: ${escapeHtml(cores.map(c => c.nome).join(', '))}">${dots}<span class="cores-mini-nomes">${escapeHtml(cores.map(c => c.nome).join(' · '))}</span></span>`;
 }
 
-/* Bloco de cores da página do produto: swatches clicáveis + nome da cor selecionada. */
+/* Bloco de cores da página do produto: swatches clicáveis + nome da cor selecionada.
+   Só aparece quando há 2+ cores (com 1 cor só não há o que escolher).
+   A cor ativa inicial é a da foto principal (imagem_local), não a primeira da lista. */
 function coresHTML(p) {
   const cores = coresDoProduto(p);
-  if (!cores.length) return '';
+  if (cores.length < 2) return '';
+  const fotoPrincipal = imagemDoProduto(p);
+  const idxInicial = Math.max(0, cores.findIndex(c => c.imagem && fotoPrincipal && c.imagem === fotoPrincipal));
   const botoes = cores.map((c, i) =>
-    `<button type="button" class="swatch${i === 0 ? ' ativo' : ''}" style="--cor:${escapeHtml(c.hex)}" data-imagem="${escapeHtml(c.imagem || '')}" data-nome="${escapeHtml(c.nome)}" role="radio" aria-checked="${i === 0}" aria-label="Cor ${escapeHtml(c.nome)}" title="${escapeHtml(c.nome)}"></button>`).join('');
+    `<button type="button" class="swatch${i === idxInicial ? ' ativo' : ''}" style="--cor:${escapeHtml(c.hex)}" data-imagem="${escapeHtml(c.imagem || '')}" data-nome="${escapeHtml(c.nome)}" role="radio" aria-checked="${i === idxInicial}" aria-label="Cor ${escapeHtml(c.nome)}" title="${escapeHtml(c.nome)}"></button>`).join('');
   return `<div class="cores" id="secao-cores">
-    <p class="cores-label">Cor: <b id="cor-selecionada">${escapeHtml(cores[0].nome)}</b></p>
+    <p class="cores-label">Cor: <b id="cor-selecionada">${escapeHtml(cores[idxInicial].nome)}</b></p>
     <div class="swatches" role="radiogroup" aria-label="Escolha a cor">${botoes}</div>
   </div>`;
 }
@@ -185,14 +197,18 @@ function cardHTML(p, opts = {}) {
 function renderGrid(el, produtos, opts) {
   if (!el) return;
   if (!produtos.length) {
-    el.innerHTML = '<p class="empty">Nenhum produto encontrado com esses filtros. Tente outra busca.</p>';
+    el.innerHTML = '<p class="empty">Nenhum achadinho com esses filtros. Tente outra busca.</p>';
     return;
   }
   el.innerHTML = produtos.map(p => cardHTML(p, opts)).join('');
 }
 
-function aplicarFiltros(produtos, { q = '', categoria = '', precoMax = null, ocasiao = '', ordenar = 'relevancia' } = {}) {
+function aplicarFiltros(produtos, { q = '', categoria = '', precoMax = null, ocasiao = '', ordenar = 'relevancia', colecao = null } = {}) {
   let lista = produtos.filter(p => p.visivel !== false);
+  if (Array.isArray(colecao) && colecao.length) {
+    const ids = new Set(colecao);
+    lista = lista.filter(p => ids.has(p.id));
+  }
   if (categoria === 'ate-50') lista = lista.filter(p => p.preco <= 50);
   else if (categoria) lista = lista.filter(p => p.categoria === categoria);
   if (ocasiao) lista = lista.filter(p => (p.ocasiao || '') === ocasiao);
@@ -342,7 +358,7 @@ function produtosPorIds(ids) {
 function mostrarFavoritos() {
   const favs = produtosPorIds(lerFavoritos());
   if (!favs.length) {
-    abrirPainel('Favoritos', '<p class="empty">Você ainda não favoritou nada.<br>Toque no coração de um produto para guardá-lo aqui.</p>');
+    abrirPainel('Favoritos', '<p class="empty">Você ainda não favoritou nada.<br>Toque no ♥ de um achadinho para guardá-lo aqui.</p>');
     return;
   }
   abrirPainel('Favoritos', '<div class="grid grid-compact" id="grid-favoritos"></div>');
@@ -351,12 +367,12 @@ function mostrarFavoritos() {
 function mostrarPerfil() {
   abrirPainel('Perfil', `
     <h3 class="painel-sub">Acharia.</h3>
-    <p>Acharia é uma curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados — vestidos, blusas, calças, conjuntos, saias, bolsas, calçados e acessórios.</p>
+    <p>Acharia é uma curadoria de achadinhos femininos na Shopee — para você se sentir linda sem pagar caro. Vestidos, blusas, calças, conjuntos, saias, bolsas, calçados e acessórios, todos com preço e avaliação verificados.</p>
     <h3 class="painel-sub">Como funciona</h3>
     <ol class="painel-lista">
-      <li>Você escolhe o achadinho aqui — a gente já filtrou: avaliação real, muitas vendas e preço justo.</li>
-      <li>Clica em “Comprar na Shopee” e vai para a página do produto na Shopee.</li>
-      <li>A compra acontece por lá, com segurança. A gente pode receber uma comissão, sem custo extra para você.</li>
+      <li>Escolha sem erro — só entra aqui o que tem avaliação real e preço justo.</li>
+      <li>Um clique e é seu — você vai direto para o produto na Shopee.</li>
+      <li>Compre tranquila — pagamento e entrega pela Shopee, com total segurança.</li>
     </ol>
     <h3 class="painel-sub">Aviso de afiliado</h3>
     <p>A Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>`);

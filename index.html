@@ -26,7 +26,7 @@
   </script>
 </head>
 <body class="has-bottom-nav">
-  <div class="announce">Compra finalizada na Shopee — pagamento seguro por lá</div>
+  <div class="announce">Achadinhos verificados · Compra segura na Shopee</div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -60,11 +60,11 @@
         </picture>
       </div>
       <div class="hero-content">
-        <span class="eyebrow">Achadinhos escolhidos a dedo</span>
-        <h1 id="hero-titulo">Bonito, bom e com preço justo. A gente já garimpou para você.</h1>
-        <p id="hero-subtitulo">Vestidos, blusas, calçados e acessórios femininos na Shopee — só entra aqui o que tem avaliação real, muitas vendas e aquele preço que cabe no dia a dia.</p>
+        <span class="eyebrow">Escolhidos a dedo, só para você</span>
+        <h1 id="hero-titulo">O look que você merece, sem pagar caro.</h1>
+        <p id="hero-subtitulo">Peças com avaliação real de quem comprou. A gente garimpou — você só escolhe.</p>
         <a class="hero-link" href="?categoria=ate-50" id="hero-cta">Ver coleção →</a>
-        <p class="trust-micro">Compra segura na Shopee · Avaliação real de quem comprou</p>
+        <p class="trust-micro">★ Avaliação real de quem comprou · Compra segura na Shopee</p>
       </div>
     </section>
 
@@ -72,18 +72,18 @@
     <a class="banner-tendencia" href="?ocasiao=reveillon" aria-label="Ver looks brancos de Réveillon até R$ 50">
       <img src="assets/img/banner-reveillon.jpg" alt="Mulher de vestido branco e dourado na praia ao entardecer, festa de Réveillon" loading="lazy">
       <span class="banner-tendencia-texto">
-        <span class="eyebrow">Tendência · Réveillon 31 de dezembro</span>
-        <span class="banner-tendencia-titulo">Réveillon: looks brancos até R$ 50</span>
+        <span class="eyebrow">Réveillon · 31 de dezembro</span>
+        <span class="banner-tendencia-titulo">Looks brancos até R$ 50 para brilhar na virada</span>
         <span class="banner-tendencia-cta">Ver os looks →</span>
       </span>
     </a>
 
     <!-- Faixa de confiança -->
     <div class="trust-strip" role="list">
-      <div role="listitem"><span class="ico">✓</span><p>Compra segura na Shopee</p><small>o pagamento acontece por lá</small></div>
-      <div role="listitem"><span class="ico">★</span><p>Avaliação real de quem comprou</p><small>nota e vendas da Shopee</small></div>
-      <div role="listitem"><span class="ico">R$</span><p>Preço conferido na Shopee</p><small>sem desconto inventado</small></div>
-      <div role="listitem"><span class="ico">♥</span><p>Escolhido a dedo, não é catálogo</p><small>só entra o que vale o clique</small></div>
+      <div role="listitem"><span class="ico">✓</span><p>Compra segura</p><small>pagamento direto na Shopee</small></div>
+      <div role="listitem"><span class="ico">★</span><p>Avaliação real de quem comprou</p><small>nota de quem já comprou</small></div>
+      <div role="listitem"><span class="ico">R$</span><p>Preço justo, conferido</p><small>sem desconto inventado</small></div>
+      <div role="listitem"><span class="ico">♥</span><p>Escolhido a dedo</p><small>não é catálogo — só o que vale a pena</small></div>
     </div>
 
     <div class="wrap" style="padding-top:48px">
@@ -91,14 +91,16 @@
       <section id="secao-destaques" aria-labelledby="titulo-destaques">
         <div class="section-head">
           <span class="eyebrow">A curadoria da semana</span>
-          <h2 id="titulo-destaques">Destaques</h2>
-          <p>Escolhidos a dedo, não é catálogo. Arraste para o lado e descubra.</p>
+          <div class="section-head-linha">
+            <h2 id="titulo-destaques">Destaques</h2>
+            <button type="button" class="ver-tudo" data-ver-tudo="destaques" aria-label="Ver todos os destaques">Ver tudo →</button>
+          </div>
+          <p>A seleção da semana. Arraste e descubra.</p>
         </div>
         <div class="pills" id="pills-destaques" role="group" aria-label="Filtrar destaques">
           <button type="button" class="pill active" data-pilula="novidades">✦ Novidades</button>
           <button type="button" class="pill" data-pilula="vendidos">Mais Vendidos</button>
           <button type="button" class="pill" data-pilula="tendencias">Tendências Outono</button>
-          <a class="pills-ver-tudo" href="#secao-catalogo">Ver tudo →</a>
         </div>
         <div class="carousel-wrap">
           <button class="car-btn prev" id="car-prev" aria-label="Ver destaques anteriores">‹</button>
@@ -111,8 +113,11 @@
       <!-- Mais para você: feed denso com todos os produtos (layout E) -->
       <section id="secao-para-voce" aria-labelledby="titulo-para-voce">
         <div class="section-head">
-          <h2 id="titulo-para-voce">Mais para você</h2>
-          <p>Recomendados para você</p>
+          <div class="section-head-linha">
+            <h2 id="titulo-para-voce">Mais para você</h2>
+            <button type="button" class="ver-tudo" data-ver-tudo="voce" aria-label="Ver todos os produtos recomendados">Ver tudo →</button>
+          </div>
+          <p>Escolhidos para o seu estilo.</p>
         </div>
         <div class="vitrine-nav">
           <span class="vitrine-hint">← Arraste para o lado →</span>
@@ -128,8 +133,11 @@
       <section id="secao-ate-50" aria-labelledby="titulo-ate-50">
         <div class="section-head">
           <span class="eyebrow">Até R$ 50</span>
-          <h2 id="titulo-ate-50">Achadinhos até R$ 50 que parecem muito mais caros</h2>
-          <p>Preço pequeno, look grande. Tudo conferido na Shopee.</p>
+          <div class="section-head-linha">
+            <h2 id="titulo-ate-50">Achadinhos até R$ 50 que parecem muito mais caros</h2>
+            <button type="button" class="ver-tudo" data-ver-tudo="ate-50" aria-label="Ver todos os achadinhos até R$ 50">Ver tudo →</button>
+          </div>
+          <p>Preço pequeno, look de milhões — tudo conferido.</p>
         </div>
         <div class="vitrine-nav">
           <span class="vitrine-hint">← Arraste para o lado →</span>
@@ -147,7 +155,7 @@
           <div class="section-head">
             <span class="eyebrow">Shop the look</span>
             <h2 id="titulo-looks">O look inteiro, pronto para você</h2>
-            <p>As peças combinando — é só escolher as que você quer.</p>
+            <p>Tudo combinando. É só escolher e arrasar.</p>
           </div>
           <div class="looks" id="lista-looks"></div>
         </div>
@@ -158,7 +166,7 @@
         <div class="section-head">
           <span class="eyebrow">Para cada momento</span>
           <h2 id="titulo-ocasiao">Por ocasião</h2>
-          <p>Você pensa no momento, a gente já separou o look.</p>
+          <p>Para cada momento, um look pronto.</p>
         </div>
         <div class="ocasiao-grid" id="grade-ocasiao"></div>
       </section>
@@ -208,8 +216,11 @@
       <!-- Novidades -->
       <section id="secao-novidades" aria-labelledby="titulo-novidades">
         <div class="section-head">
-          <span class="eyebrow">Chegaram agora</span>
-          <h2 id="titulo-novidades">Novidades</h2>
+          <span class="eyebrow">Acabaram de chegar</span>
+          <div class="section-head-linha">
+            <h2 id="titulo-novidades">Novidades</h2>
+            <button type="button" class="ver-tudo" data-ver-tudo="novidades" aria-label="Ver todas as novidades">Ver tudo →</button>
+          </div>
         </div>
         <div class="vitrine-nav">
           <span class="vitrine-hint">← Arraste para o lado →</span>
@@ -228,9 +239,9 @@
           <h2 id="titulo-como-funciona">Como funciona</h2>
         </div>
         <div class="steps">
-          <div class="step"><span class="num">1</span><h3>Você escolhe o achadinho aqui</h3><p>A gente já filtrou: avaliação real, muitas vendas e preço justo.</p></div>
-          <div class="step"><span class="num">2</span><h3>Clica e vai para a Shopee</h3><p>O botão leva direto para a página do produto na Shopee.</p></div>
-          <div class="step"><span class="num">3</span><h3>Compra por lá, com segurança</h3><p>Pagamento e entrega são da Shopee. A gente pode receber uma comissão, sem custo extra para você.</p></div>
+          <div class="step"><span class="num">1</span><h3>Escolha sem erro</h3><p>Só entra aqui o que tem avaliação real e preço justo.</p></div>
+          <div class="step"><span class="num">2</span><h3>Um clique e é seu</h3><p>Você vai direto para o produto na Shopee.</p></div>
+          <div class="step"><span class="num">3</span><h3>Compre tranquila</h3><p>Pagamento e entrega pela Shopee, com total segurança.</p></div>
         </div>
       </section>
     </div>
@@ -241,7 +252,7 @@
       <div class="footer-grid">
         <div>
           <h3>Acharia.</h3>
-          <p>Curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados.</p>
+          <p>Achadinhos femininos escolhidos a dedo na Shopee — para você se sentir linda sem pagar caro.</p>
         </div>
         <div>
           <h3>Categorias</h3>
@@ -250,9 +261,9 @@
         <div>
           <h3>Como funciona</h3>
           <ul>
-            <li>Você escolhe o produto aqui</li>
-            <li>Clica em “Comprar na Shopee”</li>
-            <li>A compra acontece na Shopee, com segurança</li>
+            <li>Escolha o seu favorito</li>
+            <li>Clique em “Comprar na Shopee”</li>
+            <li>Compre com segurança por lá</li>
           </ul>
         </div>
       </div>
@@ -288,6 +299,7 @@
       const qInicial = params.get('q') || '';
       const catInicial = params.get('categoria') || '';
       const ocInicial = params.get('ocasiao') || '';
+      const colecaoInicial = params.get('colecao') || '';
 
       const menu = document.getElementById('menu-categorias');
       menu.innerHTML = '<a href="index.html" data-cat="">Todas</a>' + cat.categorias.map(c =>
@@ -327,13 +339,17 @@
         return `<a class="cat-round" href="?categoria=${c.slug}"><span class="cat-foto">${foto}</span><span class="cat-nome">${escapeHtml(c.nome)}</span></a>`;
       }).join('');
 
-      // Destaques com pílulas funcionais (layout E)
+      // Destaques com pílulas funcionais (layout E) — ordenação de beleza
+      // (foto em modelo primeiro, roupa antes de acessório) em TODOS os modos:
+      // os primeiros cards de cada vitrine são os mais bonitos.
+      let modoDestaques = 'novidades';
       function listaDestaques(modo) {
-        if (modo === 'vendidos') return [...visiveis].sort((a, b) => vendasNumero(b) - vendasNumero(a)).slice(0, 8);
-        if (modo === 'tendencias') return visiveis.filter(p => ['reveillon', 'festa/sair'].includes(p.ocasiao || '')).slice(0, 8);
-        return [...visiveis].reverse().slice(0, 8); // novidades = mais recentes
+        if (modo === 'vendidos') return ordenarVitrine([...visiveis].sort((a, b) => vendasNumero(b) - vendasNumero(a)).slice(0, 12)).slice(0, 8);
+        if (modo === 'tendencias') return ordenarVitrine(visiveis.filter(p => ['reveillon', 'festa/sair'].includes(p.ocasiao || ''))).slice(0, 8);
+        return ordenarVitrine([...visiveis].reverse().slice(0, 8)); // novidades = 8 mais recentes, mais bonitos primeiro
       }
       function renderDestaques(modo) {
+        modoDestaques = modo;
         renderGrid(document.getElementById('carrossel-destaques'), listaDestaques(modo), { compact: true });
         document.querySelectorAll('#pills-destaques .pill').forEach(b =>
           b.classList.toggle('active', b.dataset.pilula === modo));
@@ -387,9 +403,28 @@
       const ordenar = document.getElementById('ordenar');
       busca.value = qInicial; selCat.value = catInicial; ocasiao.value = ocInicial;
 
+      // "Ver tudo" das linhas: filtra a grade "Todos os produtos" com a
+      // mesma seleção da linha e rola até ela. Reaproveita aplicarFiltros.
+      let colecaoAtual = null; // array de ids ou null
+      let colecaoChave = '';  // 'destaques' | 'novidades' | '' (vai para a URL)
+      let colecaoNome = '';
+      function idsNovidades() { return ordenarVitrine([...visiveis].reverse().slice(0, 8)).map(p => p.id); }
+      function verTudo(tipo, rolar = true) {
+        busca.value = ''; selCat.value = ''; ocasiao.value = ''; preco.value = ''; ordenar.value = 'relevancia';
+        if (tipo === 'destaques') { colecaoAtual = listaDestaques(modoDestaques).map(p => p.id); colecaoChave = 'destaques'; colecaoNome = 'Destaques'; }
+        else if (tipo === 'novidades') { colecaoAtual = idsNovidades(); colecaoChave = 'novidades'; colecaoNome = 'Novidades'; }
+        else if (tipo === 'ate-50') { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; selCat.value = 'ate-50'; }
+        else { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; } // 'voce' = todos, na ordem da vitrine
+        aplicar();
+        if (rolar) document.getElementById('secao-catalogo').scrollIntoView({ behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-ver-tudo]').forEach(b =>
+        b.addEventListener('click', () => verTudo(b.dataset.verTudo)));
+
       function estadoAtual() {
         return { q: busca.value, categoria: selCat.value, ocasiao: ocasiao.value,
-          precoMax: preco.value ? parseFloat(preco.value) : null, ordenar: ordenar.value };
+          precoMax: preco.value ? parseFloat(preco.value) : null, ordenar: ordenar.value,
+          colecao: colecaoAtual };
       }
       function aplicar() {
         const estado = estadoAtual();
@@ -400,22 +435,26 @@
         menu.querySelectorAll('a').forEach(a =>
           a.classList.toggle('active', a.dataset.cat === estado.categoria));
         document.getElementById('titulo-catalogo').textContent =
-          estado.categoria ? (CATEGORIAS[estado.categoria] || 'Produtos')
+          estado.colecao ? (colecaoNome || 'Produtos')
+          : estado.categoria ? (CATEGORIAS[estado.categoria] || 'Produtos')
           : estado.ocasiao ? (OCASIOES[estado.ocasiao] || 'Produtos') : 'Todos os produtos';
-        const filtrando = estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null;
+        const filtrando = estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null || estado.colecao;
         ['secao-destaques', 'secao-para-voce', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
           document.getElementById(id).classList.toggle('hidden', !!filtrando));
         const p = new URLSearchParams();
         if (estado.q) p.set('q', estado.q);
         if (estado.categoria) p.set('categoria', estado.categoria);
         if (estado.ocasiao) p.set('ocasiao', estado.ocasiao);
+        if (colecaoChave) p.set('colecao', colecaoChave);
         history.replaceState(null, '', p.toString() ? '?' + p.toString() : location.pathname);
       }
+      // Mudar um filtro manual limpa a coleção do "Ver tudo".
+      function limparColecao() { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; }
       ['input', 'change'].forEach(ev => {
-        busca.addEventListener(ev, aplicar);
-        preco.addEventListener(ev, aplicar);
-        selCat.addEventListener('change', aplicar);
-        ocasiao.addEventListener('change', aplicar);
+        busca.addEventListener(ev, () => { limparColecao(); aplicar(); });
+        preco.addEventListener(ev, () => { limparColecao(); aplicar(); });
+        selCat.addEventListener('change', () => { limparColecao(); aplicar(); });
+        ocasiao.addEventListener('change', () => { limparColecao(); aplicar(); });
         ordenar.addEventListener('change', aplicar);
       });
       document.getElementById('busca-form').addEventListener('submit', e => { e.preventDefault(); aplicar(); });
@@ -450,7 +489,9 @@
       else if (hash === 'favoritos') mostrarFavoritos();
       else if (hash === 'perfil') mostrarPerfil();
 
-      aplicar();
+      // Link direto para uma coleção: ?colecao=destaques|novidades|ate-50
+      if (colecaoInicial === 'destaques' || colecaoInicial === 'novidades' || colecaoInicial === 'ate-50') verTudo(colecaoInicial, false);
+      else aplicar();
     })();
   </script>
 </body>
