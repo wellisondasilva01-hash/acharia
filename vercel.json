@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json.schemastore.org/vercel",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/data/produtos.json",
+      "destination": "/produtos.json"
+    },
+    {
+      "source": "/assets/js/app.js",
+      "destination": "/app.js"
+    },
+    {
+      "source": "/assets/css/style.css",
+      "destination": "/style.css"
+    },
+    {
+      "source": "/assets/video/hero-banner.mp4",
+      "destination": "/hero-banner.mp4"
+    },
+    {
+      "source": "/assets/img/banner-reveillon.jpg",
+      "destination": "/banner-reveillon.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-regata-cut-out-marrom.jpg",
+      "destination": "/blusa-regata-cut-out-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/calca-legging-canelada-vinho.jpg",
+      "destination": "/calca-legging-canelada-vinho.jpg"
+    },
+    {
+      "source": "/assets/img/calca-pantalona-duna.jpg",
+      "destination": "/calca-pantalona-duna.jpg"
+    },
+    {
+      "source": "/assets/img/hero-poster.jpg",
+      "destination": "/hero-poster.jpg"
+    },
+    {
+      "source": "/assets/img/short-fitness-canelado-marrom.jpg",
+      "destination": "/short-fitness-canelado-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/short-saia-academia-branco.jpg",
+      "destination": "/short-saia-academia-branco.jpg"
+    },
+    {
+      "source": "/assets/img/top-cropped-frente-unica-branco.jpg",
+      "destination": "/top-cropped-frente-unica-branco.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-canelado-rosa-pink.jpg",
+      "destination": "/vestido-canelado-rosa-pink.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-curto-camponesa-vermelho.jpg",
+      "destination": "/vestido-curto-camponesa-vermelho.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-curto-estampado-floral.jpg",
+      "destination": "/vestido-curto-estampado-floral.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-curto-marrom.jpg",
+      "destination": "/vestido-curto-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-curto-preto-basico.jpg",
+      "destination": "/vestido-curto-preto-basico.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-longo-canelado-preto.jpg",
+      "destination": "/vestido-longo-canelado-preto.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-manga-princesa-tubinho-marrom.jpg",
+      "destination": "/vestido-manga-princesa-tubinho-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-canelado-marrom.jpg",
+      "destination": "/vestido-midi-canelado-marrom.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-canelado-preto.jpg",
+      "destination": "/vestido-midi-canelado-preto.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-floral-preto-bolso.jpg",
+      "destination": "/vestido-midi-floral-preto-bolso.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-laco.jpg",
+      "destination": "/vestido-midi-laco.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-midi-suplex-preto-floral.jpg",
+      "destination": "/vestido-midi-suplex-preto-floral.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-nina-gola-alta.jpg",
+      "destination": "/vestido-nina-gola-alta.jpg"
+    },
+    {
+      "source": "/assets/img/vestido-regata-azul-floral.jpg",
+      "destination": "/vestido-regata-azul-floral.jpg"
+    },
+    {
+      "source": "/assets/img/short-fitness-canelado-marrom-modelo.jpg",
+      "destination": "/short-fitness-canelado-marrom-modelo.jpg"
+    },
+    {
+      "source": "/assets/img/calca-legging-canelada-vinho-modelo.jpg",
+      "destination": "/calca-legging-canelada-vinho-modelo.jpg"
+    },
+    {
+      "source": "/assets/img/short-saia-academia-branco-modelo.jpg",
+      "destination": "/short-saia-academia-branco-modelo.jpg"
+    },
+    {
+      "source": "/assets/img/blusa-regata-cut-out-marrom-modelo.jpg",
+      "destination": "/blusa-regata-cut-out-marrom-modelo.jpg"
+    },
+    {
+      "source": "/assets/img/top-cropped-frente-unica-branco-modelo.jpg",
+      "destination": "/top-cropped-frente-unica-branco-modelo.jpg"
+    },
+    {
+      "source": "/assets/img/categoria-conjuntos.jpg",
+      "destination": "/categoria-conjuntos.jpg"
+    },
+    {
+      "source": "/assets/img/categoria-saias.jpg",
+      "destination": "/categoria-saias.jpg"
+    },
+    {
+      "source": "/assets/img/categoria-bolsas.jpg",
+      "destination": "/categoria-bolsas.jpg"
+    },
+    {
+      "source": "/assets/img/categoria-calcados.jpg",
+      "destination": "/categoria-calcados.jpg"
+    },
+    {
+      "source": "/assets/img/categoria-acessorios.jpg",
+      "destination": "/categoria-acessorios.jpg"
+    }
+  ]
+}

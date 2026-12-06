@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Acharia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">Acharia<span class="dot">.</span><small>achadinhos escolhidos a dedo</small></a>
+      <span class="count">Painel administrativo</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="admin-box" id="tela-login">
+      <h1>Área administrativa</h1>
+      <p class="count">Acesso restrito. A senha é definida por você na primeira configuração e guardada apenas como hash (SHA-256) neste navegador — ela nunca aparece no código do site.</p>
+      <div class="notice warn" id="aviso-primeiro-acesso" hidden>
+        <b>Primeiro acesso:</b> crie sua senha de administradora. Guarde-a bem — se esquecer, será preciso apagar a chave <code>acharia_admin_hash</code> no armazenamento do navegador.
+      </div>
+      <form id="form-login">
+        <label id="rotulo-senha">Senha
+          <input type="password" id="senha" required minlength="6" autocomplete="current-password" placeholder="Digite sua senha">
+        </label>
+        <label id="rotulo-confirmar" hidden>Confirmar senha
+          <input type="password" id="senha-confirmar" minlength="6" autocomplete="new-password" placeholder="Repita a senha">
+        </label>
+        <button class="btn" type="submit" id="botao-login">Entrar</button>
+        <p class="notice error hidden" id="erro-login"></p>
+      </form>
+    </div>
+
+    <div class="admin-box hidden" id="tela-painel" style="max-width: 960px;">
+      <h1>Painel — Acharia</h1>
+      <p class="count">Alterações salvas neste navegador e aplicadas na vitrine imediatamente. Para publicar as mudanças, exporte o JSON e substitua <code>data/produtos.json</code> no deploy.</p>
+      <div class="notice warn">
+        <b>Importante:</b> esta autenticação é local (hash SHA-256 em localStorage) e serve para o painel estático. Em produção, migre a autenticação para o <b>Supabase Auth</b> (ver <code>schema.sql</code> e README) — nunca confie apenas em verificação no navegador para proteger dados no servidor.
+      </div>
+      <p>
+        <button class="btn btn-small" id="btn-exportar">Exportar JSON</button>
+        <label class="btn btn-small btn-ghost" style="cursor:pointer">Importar JSON
+          <input type="file" id="input-importar" accept="application/json" hidden>
+        </label>
+        <button class="btn btn-small btn-danger" id="btn-sair">Sair</button>
+        <button class="btn btn-small btn-ghost" id="btn-restaurar">Restaurar catálogo original</button>
+      </p>
+      <p class="notice ok hidden" id="msg-ok"></p>
+      <p class="notice error hidden" id="msg-erro"></p>
+
+      <h2 style="margin: 24px 0 12px;">Banner principal</h2>
+      <form id="form-banner">
+        <label>Título <input id="banner-titulo" required></label>
+        <label>Subtítulo <input id="banner-subtitulo" required></label>
+        <label>Texto do botão <input id="banner-cta" required></label>
+        <label>Link do botão <input id="banner-link" required></label>
+        <button class="btn" type="submit">Salvar banner</button>
+      </form>
+
+      <h2 style="margin: 24px 0 12px;">Produtos (<span id="total-produtos"></span>)</h2>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>Produto</th><th>Preço</th><th>Categoria</th><th>Destaque</th><th>Visível</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-produtos"></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin: 24px 0 12px;" id="titulo-form-produto">Adicionar produto</h2>
+      <form id="form-produto">
+        <input type="hidden" id="prod-id">
+        <label>Nome <input id="prod-nome" required></label>
+        <label>Preço (R$) <input id="prod-preco" type="number" min="0" step="0.01" required></label>
+        <label>Categoria
+          <select id="prod-categoria" required>
+            <option value="vestidos">Vestidos</option><option value="blusas">Blusas</option>
+            <option value="calcas">Calças</option><option value="conjuntos">Conjuntos</option>
+            <option value="saias">Saias</option><option value="bolsas">Bolsas</option>
+            <option value="calcados">Calçados</option><option value="acessorios">Acessórios</option>
+          </select>
+        </label>
+        <label>Link de afiliado Shopee <input id="prod-link" type="url" required placeholder="https://s.shopee.com.br/..."></label>
+        <label>Imagem (URL ou caminho em assets/img/) <input id="prod-imagem" placeholder="assets/img/foto.jpg ou https://..."></label>
+        <label>Avaliação (0–5, opcional) <input id="prod-avaliacao" type="number" min="0" max="5" step="0.1"></label>
+        <label>Vendas (texto, opcional) <input id="prod-vendas" placeholder="Ex.: 10 mil+ vendas"></label>
+        <label>Descrição <textarea id="prod-descricao" rows="3"></textarea></label>
+        <label><span><input type="checkbox" id="prod-destaque"> Produto em destaque</span></label>
+        <label><span><input type="checkbox" id="prod-visivel" checked> Visível na vitrine</span></label>
+        <div>
+          <button class="btn" type="submit">Salvar produto</button>
+          <button class="btn btn-ghost" type="button" id="btn-limpar-form">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const CHAVE_HASH = 'acharia_admin_hash';
+    const CHAVE_SESSAO = 'acharia_admin_sessao';
+
+    async function sha256(texto) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function mostrar(el, ok, msg) { el.textContent = msg; el.classList.toggle('hidden', !ok); }
+
+    // --- Login ---
+    const primeiroAcesso = !localStorage.getItem(CHAVE_HASH);
+    if (primeiroAcesso) {
+      document.getElementById('aviso-primeiro-acesso').hidden = false;
+      document.getElementById('rotulo-confirmar').hidden = false;
+      document.getElementById('botao-login').textContent = 'Criar senha e entrar';
+      document.getElementById('senha').autocomplete = 'new-password';
+    }
+    if (sessionStorage.getItem(CHAVE_SESSAO) === 'ok') abrirPainel();
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const senha = document.getElementById('senha').value;
+      const erro = document.getElementById('erro-login');
+      if (primeiroAcesso) {
+        const conf = document.getElementById('senha-confirmar').value;
+        if (senha.length < 6) return mostrar(erro, true, 'A senha precisa ter ao menos 6 caracteres.');
+        if (senha !== conf) return mostrar(erro, true, 'As senhas não conferem.');
+        localStorage.setItem(CHAVE_HASH, await sha256(senha));
+        sessionStorage.setItem(CHAVE_SESSAO, 'ok');
+        abrirPainel();
+      } else {
+        if (await sha256(senha) === localStorage.getItem(CHAVE_HASH)) {
+          sessionStorage.setItem(CHAVE_SESSAO, 'ok');
+          abrirPainel();
+        } else {
+          mostrar(erro, true, 'Senha incorreta.');
+        }
+      }
+    });
+
+    // --- Painel ---
+    let catalogo = null;
+    async function abrirPainel() {
+      document.getElementById('tela-login').classList.add('hidden');
+      document.getElementById('tela-painel').classList.remove('hidden');
+      catalogo = await carregarCatalogo();
+      renderPainel();
+    }
+    function salvar() {
+      localStorage.setItem('acharia_catalogo', JSON.stringify(catalogo));
+      CATALOGO = catalogo;
+      renderPainel();
+    }
+    function renderPainel() {
+      const banner = catalogo.banners[0];
+      document.getElementById('banner-titulo').value = banner.titulo;
+      document.getElementById('banner-subtitulo').value = banner.subtitulo;
+      document.getElementById('banner-cta').value = banner.cta;
+      document.getElementById('banner-link').value = banner.link;
+      document.getElementById('total-produtos').textContent = catalogo.produtos.length;
+      document.getElementById('tabela-produtos').innerHTML = catalogo.produtos.map(p => `
+        <tr>
+          <td>${escapeHtml(p.nome)}</td>
+          <td>${BRL.format(p.preco)}</td>
+          <td>${escapeHtml(CATEGORIAS[p.categoria] || p.categoria)}</td>
+          <td>${p.destaque ? '★' : '—'}</td>
+          <td>${p.visivel !== false ? 'Sim' : 'Não'}</td>
+          <td>
+            <button class="btn btn-small" data-editar="${p.id}">Editar</button>
+            <button class="btn btn-small btn-danger" data-excluir="${p.id}">Excluir</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('tabela-produtos').addEventListener('click', (e) => {
+      const idEditar = e.target.dataset.editar;
+      const idExcluir = e.target.dataset.excluir;
+      if (idEditar) {
+        const p = catalogo.produtos.find(x => x.id === idEditar);
+        document.getElementById('titulo-form-produto').textContent = 'Editar produto';
+        document.getElementById('prod-id').value = p.id;
+        document.getElementById('prod-nome').value = p.nome;
+        document.getElementById('prod-preco').value = p.preco;
+        document.getElementById('prod-categoria').value = p.categoria;
+        document.getElementById('prod-link').value = p.link_afiliado;
+        document.getElementById('prod-imagem').value = p.imagem_local || p.imagem || '';
+        document.getElementById('prod-avaliacao').value = p.avaliacao ?? '';
+        document.getElementById('prod-vendas').value = p.vendas ?? '';
+        document.getElementById('prod-descricao').value = p.descricao ?? '';
+        document.getElementById('prod-destaque').checked = !!p.destaque;
+        document.getElementById('prod-visivel').checked = p.visivel !== false;
+        document.getElementById('form-produto').scrollIntoView({ behavior: 'smooth' });
+      }
+      if (idExcluir) {
+        const p = catalogo.produtos.find(x => x.id === idExcluir);
+        if (confirm('Excluir "' + p.nome + '"?')) {
+          catalogo.produtos = catalogo.produtos.filter(x => x.id !== idExcluir);
+          salvar();
+          mostrar(document.getElementById('msg-ok'), true, 'Produto excluído.');
+        }
+      }
+    });
+
+    document.getElementById('form-produto').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value ||
+        document.getElementById('prod-nome').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const imagem = document.getElementById('prod-imagem').value.trim();
+      const dados = {
+        id,
+        nome: document.getElementById('prod-nome').value.trim(),
+        preco: parseFloat(document.getElementById('prod-preco').value),
+        categoria: document.getElementById('prod-categoria').value,
+        link_afiliado: document.getElementById('prod-link').value.trim(),
+        imagem: imagem.startsWith('http') ? imagem : null,
+        imagem_local: imagem && !imagem.startsWith('http') ? imagem : null,
+        avaliacao: document.getElementById('prod-avaliacao').value ? parseFloat(document.getElementById('prod-avaliacao').value) : null,
+        vendas: document.getElementById('prod-vendas').value.trim() || null,
+        descricao: document.getElementById('prod-descricao').value.trim(),
+        destaque: document.getElementById('prod-destaque').checked,
+        visivel: document.getElementById('prod-visivel').checked
+      };
+      const i = catalogo.produtos.findIndex(x => x.id === id);
+      if (i >= 0) catalogo.produtos[i] = { ...catalogo.produtos[i], ...dados };
+      else catalogo.produtos.push(dados);
+      salvar();
+      mostrar(document.getElementById('msg-ok'), true, 'Produto salvo.');
+      e.target.reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('prod-visivel').checked = true;
+      document.getElementById('titulo-form-produto').textContent = 'Adicionar produto';
+    });
+    document.getElementById('btn-limpar-form').addEventListener('click', () => {
+      document.getElementById('form-produto').reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('prod-visivel').checked = true;
+      document.getElementById('titulo-form-produto').textContent = 'Adicionar produto';
+    });
+
+    document.getElementById('form-banner').addEventListener('submit', (e) => {
+      e.preventDefault();
+      catalogo.banners[0] = {
+        id: 'banner-1', ativo: true,
+        titulo: document.getElementById('banner-titulo').value.trim(),
+        subtitulo: document.getElementById('banner-subtitulo').value.trim(),
+        cta: document.getElementById('banner-cta').value.trim(),
+        link: document.getElementById('banner-link').value.trim()
+      };
+      salvar();
+      mostrar(document.getElementById('msg-ok'), true, 'Banner salvo.');
+    });
+
+    document.getElementById('btn-exportar').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(catalogo, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'produtos.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.getElementById('input-importar').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dados = JSON.parse(await file.text());
+        if (!Array.isArray(dados.produtos)) throw new Error('JSON sem lista de produtos.');
+        catalogo = dados;
+        salvar();
+        mostrar(document.getElementById('msg-ok'), true, 'Catálogo importado: ' + dados.produtos.length + ' produtos.');
+      } catch (err) {
+        mostrar(document.getElementById('msg-erro'), true, 'Importação falhou: ' + err.message);
+      }
+      e.target.value = '';
+    });
+    document.getElementById('btn-restaurar').addEventListener('click', async () => {
+      if (!confirm('Descartar as edições locais e voltar ao catálogo original (data/produtos.json)?')) return;
+      localStorage.removeItem('acharia_catalogo');
+      CATALOGO = null;
+      catalogo = await carregarCatalogo();
+      renderPainel();
+      mostrar(document.getElementById('msg-ok'), true, 'Catálogo original restaurado.');
+    });
+    document.getElementById('btn-sair').addEventListener('click', () => {
+      sessionStorage.removeItem(CHAVE_SESSAO);
+      location.reload();
+    });
+  </script>
+</body>
+</html>

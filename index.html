@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acharia — Achadinhos escolhidos a dedo, para você | Moda feminina na Shopee</title>
+  <meta name="description" content="Acharia: curadoria de moda feminina na Shopee — vestidos, calças, blusas e achadinhos até R$ 50, todos com avaliação real e preço verificado. Compra segura na Shopee.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Acharia — Achadinhos escolhidos a dedo, para você">
+  <meta property="og:description" content="Vestidos, calças e achadinhos até R$ 50, escolhidos a dedo e verificados na Shopee.">
+  <meta property="og:image" content="assets/img/hero-poster.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#0F2A43">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Acharia",
+    "inLanguage": "pt-BR",
+    "description": "Curadoria de moda feminina na Shopee: vestidos, calças, blusas e achadinhos até R$ 50, escolhidos a dedo."
+  }
+  </script>
+</head>
+<body class="has-bottom-nav">
+  <div class="announce">Compra finalizada na Shopee — pagamento seguro por lá</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu de categorias" aria-expanded="false" aria-controls="menu-categorias">☰</button>
+      <a class="logo" href="index.html">ACHARIA<small>achadinhos escolhidos a dedo</small></a>
+      <div class="header-icons">
+        <button class="icon-btn" id="header-busca-btn" aria-label="Buscar produtos">⌕</button>
+        <button class="icon-btn" id="header-sacola-btn" aria-label="Ver sacola">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <span class="sacola-count" data-contador-sacola hidden>0</span>
+        </button>
+      </div>
+      <form class="search-form" id="busca-form" role="search">
+        <input type="search" id="busca" name="q" placeholder="Buscar vestido, calça, cor…" aria-label="Buscar produtos" autocomplete="off">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+    <nav class="nav-cats" id="menu-categorias" aria-label="Categorias"></nav>
+  </header>
+
+  <main>
+    <!-- Categorias: ícones redondos com foto real (layout E) -->
+    <section class="cats-round" id="secao-categorias" aria-labelledby="titulo-categorias">
+      <h2 id="titulo-categorias">Categorias</h2>
+      <div class="cats-round-grid" id="categorias-redondas"></div>
+    </section>
+
+    <!-- HERO com banner profissional -->
+    <section class="hero" id="hero" style="margin-bottom:0">
+      <div class="hero-media">
+        <img src="assets/img/hero-poster.jpg" alt="Vestido floral em rua ensolarada">
+      </div>
+      <div class="hero-content">
+        <span class="eyebrow">Achadinhos escolhidos a dedo</span>
+        <h1 id="hero-titulo">Bonito, bom e com preço justo. A gente já garimpou para você.</h1>
+        <p id="hero-subtitulo">Vestidos, blusas, calçados e acessórios femininos na Shopee — só entra aqui o que tem avaliação real, muitas vendas e aquele preço que cabe no dia a dia.</p>
+        <a class="hero-link" href="?categoria=ate-50" id="hero-cta">Ver coleção →</a>
+        <p class="trust-micro">Compra segura na Shopee · Avaliação real de quem comprou</p>
+      </div>
+    </section>
+
+    <!-- Banner tendência: Réveillon (clicável) -->
+    <a class="banner-tendencia" href="?ocasiao=reveillon" aria-label="Ver looks brancos de Réveillon até R$ 50">
+      <img src="assets/img/banner-reveillon.jpg" alt="Mulher de vestido branco e dourado na praia ao entardecer, festa de Réveillon" loading="lazy">
+      <span class="banner-tendencia-texto">
+        <span class="eyebrow">Tendência · Réveillon 31 de dezembro</span>
+        <span class="banner-tendencia-titulo">Réveillon: looks brancos até R$ 50</span>
+        <span class="banner-tendencia-cta">Ver os looks →</span>
+      </span>
+    </a>
+
+    <!-- Faixa de confiança -->
+    <div class="trust-strip" role="list">
+      <div role="listitem"><span class="ico">✓</span><p>Compra segura na Shopee</p><small>o pagamento acontece por lá</small></div>
+      <div role="listitem"><span class="ico">★</span><p>Avaliação real de quem comprou</p><small>nota e vendas da Shopee</small></div>
+      <div role="listitem"><span class="ico">R$</span><p>Preço conferido na Shopee</p><small>sem desconto inventado</small></div>
+      <div role="listitem"><span class="ico">♥</span><p>Escolhido a dedo, não é catálogo</p><small>só entra o que vale o clique</small></div>
+    </div>
+
+    <div class="wrap" style="padding-top:48px">
+      <!-- Destaques da semana: rolagem lateral -->
+      <section id="secao-destaques" aria-labelledby="titulo-destaques">
+        <div class="section-head">
+          <span class="eyebrow">A curadoria da semana</span>
+          <h2 id="titulo-destaques">Destaques</h2>
+          <p>Escolhidos a dedo, não é catálogo. Arraste para o lado e descubra.</p>
+        </div>
+        <div class="pills" id="pills-destaques" role="group" aria-label="Filtrar destaques">
+          <button type="button" class="pill active" data-pilula="novidades">✦ Novidades</button>
+          <button type="button" class="pill" data-pilula="vendidos">Mais Vendidos</button>
+          <button type="button" class="pill" data-pilula="tendencias">Tendências Outono</button>
+          <a class="pills-ver-tudo" href="#secao-catalogo">Ver tudo →</a>
+        </div>
+        <div class="carousel-wrap">
+          <button class="car-btn prev" id="car-prev" aria-label="Ver destaques anteriores">‹</button>
+          <div class="carousel" id="carrossel-destaques"></div>
+          <button class="car-btn next" id="car-next" aria-label="Ver mais destaques">›</button>
+        </div>
+        <p class="car-hint">← Arraste para o lado ou use as setas →</p>
+      </section>
+
+      <!-- Mais para você: feed denso com todos os produtos (layout E) -->
+      <section id="secao-para-voce" aria-labelledby="titulo-para-voce">
+        <div class="section-head">
+          <h2 id="titulo-para-voce">Mais para você</h2>
+          <p>Recomendados para você</p>
+        </div>
+        <div class="grid grid-compact" id="grid-para-voce"></div>
+      </section>
+
+      <!-- Achadinhos até R$50 -->
+      <section id="secao-ate-50" aria-labelledby="titulo-ate-50">
+        <div class="section-head">
+          <span class="eyebrow">Até R$ 50</span>
+          <h2 id="titulo-ate-50">Achadinhos até R$ 50 que parecem muito mais caros</h2>
+          <p>Preço pequeno, look grande. Tudo conferido na Shopee.</p>
+        </div>
+        <div class="grid" id="grid-ate-50"></div>
+      </section>
+
+      <!-- Looks completos -->
+      <section id="secao-looks" aria-labelledby="titulo-looks">
+        <div class="band">
+          <div class="section-head">
+            <span class="eyebrow">Shop the look</span>
+            <h2 id="titulo-looks">O look inteiro, pronto para você</h2>
+            <p>As peças combinando — é só escolher as que você quer.</p>
+          </div>
+          <div class="looks" id="lista-looks"></div>
+        </div>
+      </section>
+
+      <!-- Por ocasião -->
+      <section id="secao-ocasiao" aria-labelledby="titulo-ocasiao">
+        <div class="section-head">
+          <span class="eyebrow">Para cada momento</span>
+          <h2 id="titulo-ocasiao">Por ocasião</h2>
+          <p>Você pensa no momento, a gente já separou o look.</p>
+        </div>
+        <div class="ocasiao-grid" id="grade-ocasiao"></div>
+      </section>
+
+      <!-- Catálogo completo -->
+      <section id="secao-catalogo" aria-labelledby="titulo-catalogo">
+        <div class="section-head">
+          <span class="eyebrow">Catálogo</span>
+          <h2 id="titulo-catalogo">Todos os produtos</h2>
+        </div>
+        <div class="toolbar">
+          <div>
+            <label for="filtro-categoria">Categoria</label>
+            <select id="filtro-categoria"><option value="">Todas</option></select>
+          </div>
+          <div>
+            <label for="filtro-ocasiao">Ocasião</label>
+            <select id="filtro-ocasiao">
+              <option value="">Todas</option>
+              <option value="dia a dia">Dia a dia</option>
+              <option value="trabalho">Trabalho</option>
+              <option value="festa/sair">Festa</option>
+              <option value="praia/verão">Praia</option>
+              <option value="treino">Treino</option>
+              <option value="reveillon">Réveillon</option>
+            </select>
+          </div>
+          <div>
+            <label for="filtro-preco">Até R$</label>
+            <input type="number" id="filtro-preco" min="0" max="50" step="0.01" placeholder="50" inputmode="decimal">
+          </div>
+          <div>
+            <label for="ordenar">Ordenar</label>
+            <select id="ordenar">
+              <option value="relevancia">Relevância</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="avaliacao">Maior avaliação</option>
+            </select>
+          </div>
+          <span class="spacer"></span>
+          <span class="count" id="contador"></span>
+        </div>
+        <div class="grid" id="grid-catalogo"></div>
+      </section>
+
+      <!-- Novidades -->
+      <section id="secao-novidades" aria-labelledby="titulo-novidades">
+        <div class="section-head">
+          <span class="eyebrow">Chegaram agora</span>
+          <h2 id="titulo-novidades">Novidades</h2>
+        </div>
+        <div class="grid" id="grid-novidades"></div>
+      </section>
+
+      <!-- Como funciona -->
+      <section id="secao-como-funciona" aria-labelledby="titulo-como-funciona">
+        <div class="section-head">
+          <span class="eyebrow">Sem mistério</span>
+          <h2 id="titulo-como-funciona">Como funciona</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Você escolhe o achadinho aqui</h3><p>A gente já filtrou: avaliação real, muitas vendas e preço justo.</p></div>
+          <div class="step"><span class="num">2</span><h3>Clica e vai para a Shopee</h3><p>O botão leva direto para a página do produto na Shopee.</p></div>
+          <div class="step"><span class="num">3</span><h3>Compra por lá, com segurança</h3><p>Pagamento e entrega são da Shopee. A gente pode receber uma comissão, sem custo extra para você.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Acharia.</h3>
+          <p>Curadoria de achadinhos femininos na Shopee. Peças escolhidas a dedo, com preço e avaliação verificados antes de entrar aqui.</p>
+        </div>
+        <div>
+          <h3>Categorias</h3>
+          <ul id="footer-categorias"></ul>
+        </div>
+        <div>
+          <h3>Como funciona</h3>
+          <ul>
+            <li>Você escolhe o produto aqui</li>
+            <li>Clica em “Quero esse achadinho”</li>
+            <li>A compra acontece na Shopee, com segurança</li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">Aviso de afiliado: a Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Quero esse achadinho” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso. As fotos dos produtos são as da Shopee; 5 fotos foram geradas para representar fielmente o produto anunciado.</p>
+      <p class="copy">© 2026 Acharia — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" id="nav-home" class="ativo"><span class="ico">⌂</span>Home</button>
+    <button type="button" id="nav-buscar"><span class="ico">⌕</span>Buscar</button>
+    <button type="button" id="nav-favoritos"><span class="ico">♥</span>Favoritos</button>
+    <button type="button" id="nav-sacola"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>Sacola</button>
+    <button type="button" id="nav-perfil"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>Perfil</button>
+  </nav>
+
+  <!-- Painel inferior: Favoritos / Sacola / Perfil -->
+  <div class="painel" id="painel" hidden>
+    <div class="painel-backdrop" data-fechar-painel></div>
+    <section class="painel-conteudo" role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
+      <div class="painel-topo">
+        <h2 id="painel-titulo"></h2>
+        <button type="button" class="painel-fechar" data-fechar-painel aria-label="Fechar">✕</button>
+      </div>
+      <div id="painel-corpo"></div>
+    </section>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (async function () {
+      const cat = await carregarCatalogo();
+      const params = new URLSearchParams(location.search);
+      const qInicial = params.get('q') || '';
+      const catInicial = params.get('categoria') || '';
+      const ocInicial = params.get('ocasiao') || '';
+
+      const menu = document.getElementById('menu-categorias');
+      menu.innerHTML = '<a href="index.html" data-cat="">Todas</a>' + cat.categorias.map(c =>
+        `<a href="?categoria=${c.slug}" data-cat="${c.slug}">${escapeHtml(c.nome)}</a>`).join('');
+      document.getElementById('footer-categorias').innerHTML = cat.categorias.map(c =>
+        `<li><a href="?categoria=${c.slug}">${escapeHtml(c.nome)}</a></li>`).join('');
+
+      const banner = (cat.banners || []).find(b => b.ativo);
+      if (banner) {
+        document.getElementById('hero-titulo').textContent = banner.titulo;
+        document.getElementById('hero-subtitulo').textContent = banner.subtitulo;
+        // Texto fixo "Ver coleção →", como na referência; só o destino vem do banner.
+        document.getElementById('hero-cta').href = banner.link;
+      }
+
+      const visiveis = cat.produtos.filter(p => p.visivel !== false);
+
+      // Categorias redondas (layout E): TODOS os círculos têm foto.
+      // Foto em modelo do produto da categoria, ou imagem decorativa da
+      // categoria (só para o ícone — não é produto, não entra no catálogo).
+      const ICONE_CATEGORIA = {
+        conjuntos: 'assets/img/categoria-conjuntos.jpg',
+        saias: 'assets/img/categoria-saias.jpg',
+        bolsas: 'assets/img/categoria-bolsas.jpg',
+        calcados: 'assets/img/categoria-calcados.jpg',
+        acessorios: 'assets/img/categoria-acessorios.jpg'
+      };
+      document.getElementById('categorias-redondas').innerHTML = cat.categorias.map(c => {
+        const p = c.slug === 'ate-50'
+          ? visiveis.find(x => x.preco <= 50 && temFotoModelo(x) && imagemDoProduto(x))
+          : visiveis.find(x => x.categoria === c.slug && temFotoModelo(x) && imagemDoProduto(x));
+        const fotoSrc = ICONE_CATEGORIA[c.slug] || (p ? imagemDoProduto(p) : null);
+        const foto = fotoSrc
+          ? `<img src="${escapeHtml(fotoSrc)}" alt="" loading="lazy">`
+          : `<span class="cat-inicial">${escapeHtml(c.nome.trim().charAt(0).toUpperCase())}</span>`;
+        return `<a class="cat-round" href="?categoria=${c.slug}"><span class="cat-foto">${foto}</span><span class="cat-nome">${escapeHtml(c.nome)}</span></a>`;
+      }).join('');
+
+      // Destaques com pílulas funcionais (layout E)
+      function listaDestaques(modo) {
+        if (modo === 'vendidos') return [...visiveis].sort((a, b) => vendasNumero(b) - vendasNumero(a)).slice(0, 8);
+        if (modo === 'tendencias') return visiveis.filter(p => ['reveillon', 'festa/sair'].includes(p.ocasiao || '')).slice(0, 8);
+        return [...visiveis].reverse().slice(0, 8); // novidades = mais recentes
+      }
+      function renderDestaques(modo) {
+        renderGrid(document.getElementById('carrossel-destaques'), listaDestaques(modo));
+        document.querySelectorAll('#pills-destaques .pill').forEach(b =>
+          b.classList.toggle('active', b.dataset.pilula === modo));
+      }
+      document.querySelectorAll('#pills-destaques .pill').forEach(b =>
+        b.addEventListener('click', () => renderDestaques(b.dataset.pilula)));
+      renderDestaques('novidades');
+      ligarCarrossel('carrossel-destaques', 'car-prev', 'car-next');
+
+      // Mais para você: feed denso com todos os produtos, cards compactos,
+      // fotos em modelo primeiro (produtos sem foto em modelo ficam por último)
+      renderGrid(document.getElementById('grid-para-voce'), comModeloPrimeiro(visiveis), { compact: true });
+
+      // Achadinhos até R$50 (8 mais bem avaliados)
+      const ate50 = [...visiveis].filter(p => p.preco <= 50)
+        .sort((a, b) => (b.avaliacao ?? 0) - (a.avaliacao ?? 0)).slice(0, 8);
+      renderGrid(document.getElementById('grid-ate-50'), ate50, { badge: 'Até R$ 50', badgeClass: 'badge-gold' });
+
+      // Looks completos
+      renderLooks(document.getElementById('lista-looks'), cat);
+
+      // Por ocasião — usa a primeira foto real de cada ocasião como capa do tile
+      const ocasioes = [
+        { slug: 'dia a dia', nome: 'Dia a dia', linha: 'Conforto e estilo para todos os dias.' },
+        { slug: 'trabalho', nome: 'Trabalho', linha: 'Elegante sem esforço, para o dia inteiro.' },
+        { slug: 'festa/sair', nome: 'Festa', linha: 'Para brilhar na noite.' },
+        { slug: 'praia/verão', nome: 'Praia', linha: 'Leve, fresco e colorido.' },
+        { slug: 'treino', nome: 'Treino', linha: 'Conforto para se mexer.' },
+        { slug: 'reveillon', nome: 'Réveillon', linha: 'Branco e dourado para virar o ano.' }
+      ];
+      document.getElementById('grade-ocasiao').innerHTML = ocasioes.map((o, i) => {
+        const p = visiveis.find(x => x.ocasiao === o.slug && imagemDoProduto(x));
+        const img = p ? `<img src="${escapeHtml(imagemDoProduto(p))}" alt="" loading="lazy">` : '';
+        return `<a class="ocasiao-tile${i === 0 ? ' wide' : ''}" href="?ocasiao=${encodeURIComponent(o.slug)}">${img}<span>${escapeHtml(o.nome)}<small>${escapeHtml(o.linha)}</small></span></a>`;
+      }).join('');
+
+      // Novidades
+      renderGrid(document.getElementById('grid-novidades'), [...visiveis].reverse().slice(0, 4));
+
+      // Catálogo + filtros
+      const selCat = document.getElementById('filtro-categoria');
+      cat.categorias.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.slug; opt.textContent = c.nome; selCat.appendChild(opt);
+      });
+      const busca = document.getElementById('busca');
+      const preco = document.getElementById('filtro-preco');
+      const ocasiao = document.getElementById('filtro-ocasiao');
+      const ordenar = document.getElementById('ordenar');
+      busca.value = qInicial; selCat.value = catInicial; ocasiao.value = ocInicial;
+
+      function estadoAtual() {
+        return { q: busca.value, categoria: selCat.value, ocasiao: ocasiao.value,
+          precoMax: preco.value ? parseFloat(preco.value) : null, ordenar: ordenar.value };
+      }
+      function aplicar() {
+        const estado = estadoAtual();
+        const filtrados = aplicarFiltros(visiveis, estado);
+        renderGrid(document.getElementById('grid-catalogo'), filtrados);
+        document.getElementById('contador').textContent =
+          filtrados.length + (filtrados.length === 1 ? ' produto' : ' produtos');
+        menu.querySelectorAll('a').forEach(a =>
+          a.classList.toggle('active', a.dataset.cat === estado.categoria));
+        document.getElementById('titulo-catalogo').textContent =
+          estado.categoria ? (CATEGORIAS[estado.categoria] || 'Produtos')
+          : estado.ocasiao ? (OCASIOES[estado.ocasiao] || 'Produtos') : 'Todos os produtos';
+        const filtrando = estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null;
+        ['secao-destaques', 'secao-para-voce', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
+          document.getElementById(id).classList.toggle('hidden', !!filtrando));
+        const p = new URLSearchParams();
+        if (estado.q) p.set('q', estado.q);
+        if (estado.categoria) p.set('categoria', estado.categoria);
+        if (estado.ocasiao) p.set('ocasiao', estado.ocasiao);
+        history.replaceState(null, '', p.toString() ? '?' + p.toString() : location.pathname);
+      }
+      ['input', 'change'].forEach(ev => {
+        busca.addEventListener(ev, aplicar);
+        preco.addEventListener(ev, aplicar);
+        selCat.addEventListener('change', aplicar);
+        ocasiao.addEventListener('change', aplicar);
+        ordenar.addEventListener('change', aplicar);
+      });
+      document.getElementById('busca-form').addEventListener('submit', e => { e.preventDefault(); aplicar(); });
+
+      // Header mobile (layout E): menu abre/fecha a barra de categorias
+      const menuBtn = document.getElementById('menu-btn');
+      const menuCats = document.getElementById('menu-categorias');
+      menuBtn.addEventListener('click', () => {
+        const aberto = menuCats.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(aberto));
+      });
+
+      // Focar a busca: ícone do header e item "Buscar" da navegação inferior
+      function focarBusca() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('busca').focus({ preventScroll: true });
+      }
+      document.getElementById('header-busca-btn').addEventListener('click', focarBusca);
+      document.getElementById('nav-buscar').addEventListener('click', focarBusca);
+
+      // Navegação inferior (layout E): Home, Buscar, Favoritos, Sacola, Perfil
+      document.getElementById('nav-home').addEventListener('click', () => {
+        fecharPainel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('nav-favoritos').addEventListener('click', mostrarFavoritos);
+      document.getElementById('nav-sacola').addEventListener('click', mostrarSacola);
+      document.getElementById('nav-perfil').addEventListener('click', mostrarPerfil);
+      document.getElementById('header-sacola-btn').addEventListener('click', mostrarSacola);
+      atualizarContadorSacola();
+
+      // Links diretos: index.html#buscar | #favoritos | #sacola | #perfil
+      const hash = location.hash.replace('#', '');
+      if (hash === 'buscar') focarBusca();
+      else if (hash === 'favoritos') mostrarFavoritos();
+      else if (hash === 'sacola') mostrarSacola();
+      else if (hash === 'perfil') mostrarPerfil();
+
+      aplicar();
+    })();
+  </script>
+</body>
+</html>
