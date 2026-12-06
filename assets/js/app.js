@@ -100,7 +100,7 @@ function comModeloPrimeiro(lista) {
    2º) Dentro de cada par (2 produtos lado a lado), o mais barato fica à
        esquerda e o mais caro à direita — vale no grid de 2 colunas do
        celular e nas linhas do desktop (cada linha é formada por pares).
-   Usada no feed "Mais para você" e na ordem padrão "Relevância" do
+   Usada na linha "Acessórios" e na ordem padrão "Relevância" do
    catálogo; as ordenações manuais (menor/maior preço, avaliação)
    continuam como estão. */
 /* Ordenação da vitrine: os MAIS BONITOS ficam no topo e, em cada par

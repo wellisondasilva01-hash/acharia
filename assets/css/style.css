@@ -306,7 +306,7 @@ section { margin-bottom: var(--section-gap); }
 .car-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
 /* ---------- Vitrines em linha horizontal com rolagem ----------
-   "Mais para você", "Achadinhos até R$ 50" e "Novidades": cards compactos
+   "Acessórios", "Achadinhos até R$ 50" e "Novidades": cards compactos
    lado a lado, com scroll-snap + arrastar + setas (44px, visíveis também
    no mobile). A rolagem acontece SÓ dentro da linha — a página não tem
    overflow horizontal. */

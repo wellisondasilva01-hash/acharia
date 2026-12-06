@@ -97,25 +97,6 @@
         <p class="car-hint">← Arraste para o lado ou use as setas →</p>
       </section>
 
-      <!-- Mais para você: feed denso com todos os produtos (layout E) -->
-      <section id="secao-para-voce" aria-labelledby="titulo-para-voce">
-        <div class="section-head">
-          <div class="section-head-linha">
-            <h2 id="titulo-para-voce">Mais para você</h2>
-            <button type="button" class="ver-tudo" data-ver-tudo="voce" aria-label="Ver todos os produtos recomendados">Ver tudo →</button>
-          </div>
-          <p>Escolhidos para o seu estilo.</p>
-        </div>
-        <div class="vitrine-nav">
-          <span class="vitrine-hint">← Arraste para o lado →</span>
-          <span class="vitrine-setas">
-            <button type="button" class="car-btn prev" id="row-voce-prev" aria-label="Ver produtos anteriores"><span aria-hidden="true">‹</span></button>
-            <button type="button" class="car-btn next" id="row-voce-next" aria-label="Ver mais produtos"><span aria-hidden="true">›</span></button>
-          </span>
-        </div>
-        <div class="vitrine-linha" id="grid-para-voce" tabindex="0" role="region" aria-label="Mais para você — role para o lado"></div>
-      </section>
-
       <!-- Achadinhos até R$50 -->
       <section id="secao-ate-50" aria-labelledby="titulo-ate-50">
         <div class="section-head">
@@ -217,6 +198,25 @@
           </span>
         </div>
         <div class="vitrine-linha" id="grid-novidades" tabindex="0" role="region" aria-label="Novidades — role para o lado"></div>
+      </section>
+
+      <!-- Acessórios: linha horizontal só com a categoria Acessórios -->
+      <section id="secao-acessorios" aria-labelledby="titulo-acessorios">
+        <div class="section-head">
+          <div class="section-head-linha">
+            <h2 id="titulo-acessorios">Acessórios</h2>
+            <button type="button" class="ver-tudo" data-ver-tudo="acessorios" aria-label="Ver todos os acessórios">Ver tudo →</button>
+          </div>
+          <p>O detalhe que fecha o look.</p>
+        </div>
+        <div class="vitrine-nav">
+          <span class="vitrine-hint">← Arraste para o lado →</span>
+          <span class="vitrine-setas">
+            <button type="button" class="car-btn prev" id="row-acessorios-prev" aria-label="Ver acessórios anteriores"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="car-btn next" id="row-acessorios-next" aria-label="Ver mais acessórios"><span aria-hidden="true">›</span></button>
+          </span>
+        </div>
+        <div class="vitrine-linha" id="grid-acessorios" tabindex="0" role="region" aria-label="Acessórios — role para o lado"></div>
       </section>
 
       <!-- Como funciona -->
@@ -341,10 +341,10 @@
       renderDestaques('novidades');
       ligarCarrossel('carrossel-destaques', 'car-prev', 'car-next');
 
-      // Mais para você: linha horizontal — ordenação da vitrine
-      // (mais bonitos no topo; em cada par, o mais caro à direita)
-      renderGrid(document.getElementById('grid-para-voce'), ordenarVitrine(visiveis), { compact: true });
-      ligarCarrossel('grid-para-voce', 'row-voce-prev', 'row-voce-next');
+      // Acessórios: linha horizontal só com a categoria Acessórios
+      // (os 26, na ordenação da vitrine)
+      renderGrid(document.getElementById('grid-acessorios'), ordenarVitrine(visiveis.filter(p => p.categoria === 'acessorios')), { compact: true });
+      ligarCarrossel('grid-acessorios', 'row-acessorios-prev', 'row-acessorios-next');
 
       // Achadinhos até R$50: linha horizontal com os 8 primeiros da vitrine
       const ate50 = ordenarVitrine(visiveis.filter(p => p.preco <= 50)).slice(0, 8);
@@ -408,7 +408,8 @@
         if (tipo === 'destaques') { colecaoAtual = listaDestaques(modoDestaques).map(p => p.id); colecaoChave = 'destaques'; colecaoNome = 'Destaques'; }
         else if (tipo === 'novidades') { colecaoAtual = idsNovidades(); colecaoChave = 'novidades'; colecaoNome = 'Novidades'; }
         else if (tipo === 'ate-50') { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; selCat.value = 'ate-50'; }
-        else { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; } // 'voce' = todos, na ordem da vitrine
+        else if (tipo === 'acessorios') { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; selCat.value = 'acessorios'; }
+        else { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; } // fallback: sem filtro
         aplicar();
         if (rolar) document.getElementById('secao-catalogo').scrollIntoView({ behavior: 'smooth' });
       }
@@ -439,7 +440,7 @@
         // hero e frases ficam só na home, e a página filtrada vai
         // direto a título + filtros + produtos.
         const filtrando = (estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null || estado.colecao) && !verTudoAtivo;
-        ['hero', 'secao-destaques', 'secao-para-voce', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
+        ['hero', 'secao-destaques', 'secao-acessorios', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
           document.getElementById(id).classList.toggle('hidden', !!filtrando));
         const p = new URLSearchParams();
         if (estado.q) p.set('q', estado.q);
