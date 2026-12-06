@@ -13,9 +13,12 @@ const OCASIOES = {
 };
 
 let CATALOGO = null;
+let CATALOGO_PROMESSA = null; // busca em andamento (evita requisições simultâneas)
 
 async function carregarCatalogo() {
   if (CATALOGO) return CATALOGO;
+  if (CATALOGO_PROMESSA) return CATALOGO_PROMESSA;
+  CATALOGO_PROMESSA = (async () => {
   // Nunca usar catálogo salvo no navegador: versões antigas ficavam
   // desatualizadas e quebravam a grade. Sempre buscar o JSON do servidor.
   try {
@@ -27,16 +30,25 @@ async function carregarCatalogo() {
     if (d && Array.isArray(d.produtos)) return { produtos: d.produtos, categorias: d.categorias || [], looks: d.looks || [], banners: d.banners || [] };
     return null;
   };
+  const esperar = (ms) => new Promise(r => setTimeout(r, ms));
   for (const url of ['data/produtos.json', '/produtos.json', '/data/produtos.json']) {
-    try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) continue;
-      const obj = normalizar(await res.json());
-      if (obj && obj.produtos.length) { CATALOGO = obj; return CATALOGO; }
-    } catch (e) { /* tenta o próximo */ }
+    // Retry: até 2 tentativas por URL antes de passar para a próxima.
+    for (let tentativa = 1; tentativa <= 2; tentativa++) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const obj = normalizar(await res.json());
+        if (obj && obj.produtos.length) { CATALOGO = obj; return CATALOGO; }
+        break; // JSON inválido/vazio: não adianta repetir a mesma URL
+      } catch (e) {
+        if (tentativa < 2) await esperar(400); // tenta de novo antes de desistir
+      }
+    }
   }
   CATALOGO = { produtos: [], categorias: [], looks: [], banners: [] };
   return CATALOGO;
+  })();
+  return CATALOGO_PROMESSA;
 }
 
 function imagemDoProduto(p) {
@@ -53,8 +65,16 @@ function escapeHtml(s) {
 }
 
 function estrelas(av) {
-  if (av == null) return '';
-  return `<span class="card-rating"><span class="star">★</span> <b>${Number(av).toFixed(1).replace('.', ',')}</b> de 5</span>`;
+  const n = Number(av);
+  if (av == null || !Number.isFinite(n)) return '';
+  return `<span class="card-rating"><span class="star">★</span> <b>${n.toFixed(1).replace('.', ',')}</b> de 5</span>`;
+}
+
+/* Preço numérico válido ou null (nunca NaN): ordenação e filtros não
+   podem assumir que o preço é número. */
+function precoNum(p) {
+  const n = Number(p && p.preco);
+  return Number.isFinite(n) ? n : null;
 }
 
 function vendasNumero(p) {
@@ -99,7 +119,7 @@ function ordenarVitrine(lista) {
   });
   const ordenados = [];
   for (let i = 0; i < bonitos.length; i += 2) {
-    ordenados.push(...bonitos.slice(i, i + 2).sort((a, b) => a.preco - b.preco));
+    ordenados.push(...bonitos.slice(i, i + 2).sort((a, b) => (precoNum(a) ?? Infinity) - (precoNum(b) ?? Infinity)));
   }
   return ordenados;
 }
@@ -124,22 +144,35 @@ function coresMiniHTML(p) {
 
 /* Bloco de cores da página do produto: swatches clicáveis + nome da cor selecionada.
    Só aparece quando há 2+ cores (com 1 cor só não há o que escolher).
-   A cor ativa inicial é a da foto principal (imagem_local), não a primeira da lista. */
+   Cor ativa inicial, nesta ordem:
+   1º) "cor_inicial" do produto (a cor da foto principal, registrada no JSON);
+   2º) a cor cuja imagem é a foto principal (imagem_local);
+   3º) NENHUMA marcada (nunca a primeira da lista por acaso) — a cliente
+       escolhe e a foto só troca quando ela clicar numa cor. */
 function coresHTML(p) {
   const cores = coresDoProduto(p);
   if (cores.length < 2) return '';
   const fotoPrincipal = imagemDoProduto(p);
-  const idxInicial = Math.max(0, cores.findIndex(c => c.imagem && fotoPrincipal && c.imagem === fotoPrincipal));
+  let idxInicial = -1;
+  if (typeof p.cor_inicial === 'string' && p.cor_inicial.trim()) {
+    idxInicial = cores.findIndex(c => c.nome === p.cor_inicial.trim());
+  }
+  if (idxInicial < 0) {
+    idxInicial = cores.findIndex(c => c.imagem && fotoPrincipal && c.imagem === fotoPrincipal);
+  }
+  const rotulo = idxInicial >= 0 ? escapeHtml(cores[idxInicial].nome) : 'Escolha uma cor';
   const botoes = cores.map((c, i) =>
     `<button type="button" class="swatch${i === idxInicial ? ' ativo' : ''}" style="--cor:${escapeHtml(c.hex)}" data-imagem="${escapeHtml(c.imagem || '')}" data-nome="${escapeHtml(c.nome)}" role="radio" aria-checked="${i === idxInicial}" aria-label="Cor ${escapeHtml(c.nome)}" title="${escapeHtml(c.nome)}"></button>`).join('');
   return `<div class="cores" id="secao-cores">
-    <p class="cores-label">Cor: <b id="cor-selecionada">${escapeHtml(cores[idxInicial].nome)}</b></p>
+    <p class="cores-label">Cor: <b id="cor-selecionada">${rotulo}</b></p>
     <div class="swatches" role="radiogroup" aria-label="Escolha a cor">${botoes}</div>
   </div>`;
 }
 
 /* Liga os cliques dos swatches na página do produto: atualiza a cor
-   selecionada e, se a cor tiver imagem própria, troca a foto principal. */
+   selecionada e, se a cor tiver imagem própria, troca a foto principal.
+   Se a foto da variante falhar, volta para a foto original do produto
+   (nunca fica sem foto nem com placeholder). */
 function ligarCoresProduto(p) {
   const box = document.getElementById('secao-cores');
   if (!box) return;
@@ -157,6 +190,9 @@ function ligarCoresProduto(p) {
       if (!media) return;
       const imgAtual = media.querySelector('img');
       if (imgAtual) {
+        // Guarda a foto original para voltar a ela se a variante falhar.
+        if (!imgAtual.dataset.srcOriginal) imgAtual.dataset.srcOriginal = imgAtual.src;
+        imgAtual.dataset.corFallback = '1';
         imgAtual.src = novaImg;
         imgAtual.alt = p.nome + ' — cor ' + (btn.dataset.nome || '');
       } else {
@@ -173,9 +209,13 @@ function cardHTML(p, opts = {}) {
     : placeholderHTML(p);
   const fav = ehFavorito(p.id);
   const favBtn = `<button type="button" class="fav-btn${fav ? ' ativo' : ''}" data-fav="${escapeHtml(p.id)}" aria-pressed="${fav}" aria-label="Favoritar ${escapeHtml(p.nome)}">♥</button>`;
-  const cta = opts.compact
-    ? `<a class="btn btn-mini" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`
-    : `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`;
+  // CTA só com link de afiliado válido — sem href="null" nem botão morto.
+  const cta = (p.link_afiliado && /^https?:\/\//.test(p.link_afiliado))
+    ? (opts.compact
+      ? `<a class="btn btn-mini" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`
+      : `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`)
+    : '';
+  const preco = precoNum(p);
   const vendas = (opts.compact || !p.vendas) ? '' : `<span class="card-sales">${escapeHtml(p.vendas)}</span>`;
   return `<article class="card${opts.compact ? ' card-compact' : ''}">
     <div class="card-media">
@@ -186,7 +226,7 @@ function cardHTML(p, opts = {}) {
       <span class="card-cat">${escapeHtml(CATEGORIAS[p.categoria] || p.categoria)}</span>
       <h3 class="card-title"><a href="produto.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.nome)}</a></h3>
       ${estrelas(p.avaliacao)}
-      <span class="card-price">${BRL.format(p.preco)}<small>na Shopee</small></span>
+      ${preco != null ? `<span class="card-price">${BRL.format(preco)}<small>na Shopee</small></span>` : ''}
       ${coresMiniHTML(p)}
       ${vendas}
       ${cta}
@@ -196,24 +236,27 @@ function cardHTML(p, opts = {}) {
 
 function renderGrid(el, produtos, opts) {
   if (!el) return;
-  if (!produtos.length) {
+  // Nada de card vazio: só entram produtos com id, nome e link de afiliado.
+  const validos = (produtos || []).filter(p => p && p.id && p.nome && p.link_afiliado);
+  if (!validos.length) {
     el.innerHTML = '<p class="empty">Nenhum achadinho com esses filtros. Tente outra busca.</p>';
     return;
   }
-  el.innerHTML = produtos.map(p => cardHTML(p, opts)).join('');
+  el.innerHTML = validos.map(p => cardHTML(p, opts)).join('');
 }
 
 function aplicarFiltros(produtos, { q = '', categoria = '', precoMax = null, ocasiao = '', ordenar = 'relevancia', colecao = null } = {}) {
-  let lista = produtos.filter(p => p.visivel !== false);
+  let lista = (produtos || []).filter(p => p && p.visivel !== false && p.id && p.nome);
   if (Array.isArray(colecao) && colecao.length) {
     const ids = new Set(colecao);
     lista = lista.filter(p => ids.has(p.id));
   }
-  if (categoria === 'ate-50') lista = lista.filter(p => p.preco <= 50);
-  else if (categoria) lista = lista.filter(p => p.categoria === categoria);
-  if (ocasiao) lista = lista.filter(p => (p.ocasiao || '') === ocasiao);
-  if (precoMax != null && !isNaN(precoMax)) lista = lista.filter(p => p.preco <= precoMax);
-  const termo = q.trim().toLowerCase();
+  // Parâmetros inválidos são ignorados (nunca quebram a grade).
+  if (categoria === 'ate-50') lista = lista.filter(p => (precoNum(p) ?? Infinity) <= 50);
+  else if (categoria && CATEGORIAS[categoria]) lista = lista.filter(p => p.categoria === categoria);
+  if (ocasiao && OCASIOES[ocasiao]) lista = lista.filter(p => (p.ocasiao || '') === ocasiao);
+  if (precoMax != null && Number.isFinite(precoMax)) lista = lista.filter(p => (precoNum(p) ?? Infinity) <= precoMax);
+  const termo = String(q || '').trim().toLowerCase();
   if (termo) {
     lista = lista.filter(p => {
       const alvo = [p.nome, p.descricao, p.marca, CATEGORIAS[p.categoria] || p.categoria, p.categoria, p.ocasiao]
@@ -221,8 +264,8 @@ function aplicarFiltros(produtos, { q = '', categoria = '', precoMax = null, oca
       return termo.split(/\s+/).every(palavra => alvo.includes(palavra));
     });
   }
-  if (ordenar === 'menor-preco') lista = [...lista].sort((a, b) => a.preco - b.preco);
-  else if (ordenar === 'maior-preco') lista = [...lista].sort((a, b) => b.preco - a.preco);
+  if (ordenar === 'menor-preco') lista = [...lista].sort((a, b) => (precoNum(a) ?? Infinity) - (precoNum(b) ?? Infinity));
+  else if (ordenar === 'maior-preco') lista = [...lista].sort((a, b) => (precoNum(b) ?? -Infinity) - (precoNum(a) ?? -Infinity));
   else if (ordenar === 'avaliacao') lista = [...lista].sort((a, b) => (b.avaliacao ?? 0) - (a.avaliacao ?? 0));
   else lista = ordenarVitrine(lista); // Relevância (padrão): mais bonitos no topo, mais caros à direita do par
   return lista;
@@ -231,8 +274,9 @@ function aplicarFiltros(produtos, { q = '', categoria = '', precoMax = null, oca
 function renderLooks(el, cat) {
   if (!el || !cat.looks) return;
   el.innerHTML = cat.looks.map(look => {
-    const pecas = look.pecas.map(id => cat.produtos.find(p => p.id === id)).filter(Boolean);
-    const total = pecas.reduce((s, p) => s + p.preco, 0);
+    const pecas = (look.pecas || []).map(id => cat.produtos.find(p => p.id === id)).filter(Boolean);
+    if (!pecas.length) return ''; // look sem peças válidas não quebra a página
+    const total = pecas.reduce((s, p) => s + (precoNum(p) ?? 0), 0);
     return `<article class="look">
       <span class="look-ocasiao">${escapeHtml(OCASIOES[look.ocasiao] || look.ocasiao || 'Look')}</span>
       <h3>${escapeHtml(look.nome)}</h3>
@@ -243,7 +287,7 @@ function renderLooks(el, cat) {
           return `<div class="look-piece">
             ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(p.nome)}" loading="lazy" data-fallback-nome="${escapeHtml(p.nome)}">` : placeholderHTML(p)}
             <p>${escapeHtml(p.nome)}</p>
-            <p class="lp-price">${BRL.format(p.preco)}</p>
+            ${precoNum(p) != null ? `<p class="lp-price">${BRL.format(precoNum(p))}</p>` : ''}
             <p><a href="produto.html?id=${encodeURIComponent(p.id)}">Ver peça →</a></p>
           </div>`;
         }).join('')}
@@ -279,9 +323,16 @@ function cuidarVideoHero() {
 }
 
 // Se uma imagem falhar (ex.: URL remota fora do ar), mostra o placeholder elegante.
+// Exceção: foto trocada por uma variante de cor — aí volta para a foto
+// original do produto (data-src-original), nunca para o placeholder.
 document.addEventListener('error', (e) => {
   const img = e.target;
   if (img.tagName === 'IMG' && img.dataset.fallbackNome) {
+    if (img.dataset.corFallback && img.dataset.srcOriginal && img.src !== img.dataset.srcOriginal) {
+      delete img.dataset.corFallback;
+      img.src = img.dataset.srcOriginal;
+      return;
+    }
     const tmp = document.createElement('div');
     tmp.innerHTML = placeholderHTML({ nome: img.dataset.fallbackNome });
     img.replaceWith(tmp.firstChild);
@@ -336,13 +387,18 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- Painel (Favoritos / Perfil) ---------- */
+/* Foco preso no modal: Tab circula só dentro do painel; Escape fecha. */
+let ultimoFocoPainel = null;
 function abrirPainel(titulo, html) {
   const painel = document.getElementById('painel');
   if (!painel) return false;
+  ultimoFocoPainel = document.activeElement;
   document.getElementById('painel-titulo').textContent = titulo;
   document.getElementById('painel-corpo').innerHTML = html;
   painel.hidden = false;
   document.body.style.overflow = 'hidden';
+  const fechar = painel.querySelector('.painel-fechar');
+  if (fechar) fechar.focus();
   return true;
 }
 function fecharPainel() {
@@ -350,7 +406,20 @@ function fecharPainel() {
   if (!painel) return;
   painel.hidden = true;
   document.body.style.overflow = '';
+  if (ultimoFocoPainel && ultimoFocoPainel.focus) ultimoFocoPainel.focus();
+  ultimoFocoPainel = null;
 }
+document.addEventListener('keydown', (e) => {
+  const painel = document.getElementById('painel');
+  if (!painel || painel.hidden || e.key !== 'Tab') return;
+  const focos = [...painel.querySelectorAll('button, a[href], input, select, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!focos.length) return;
+  const primeiro = focos[0];
+  const ultimo = focos[focos.length - 1];
+  if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+});
 function produtosPorIds(ids) {
   const prods = (CATALOGO && CATALOGO.produtos) || [];
   return ids.map(id => prods.find(p => p.id === id)).filter(Boolean);

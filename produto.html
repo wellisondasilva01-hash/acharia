@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="has-bottom-nav">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
   <div class="announce">Compra finalizada na Shopee — pagamento seguro por lá</div>
   <header class="site-header">
     <div class="header-inner">
@@ -28,7 +29,13 @@
   </header>
 
   <main class="wrap">
-    <p class="breadcrumb"><a href="index.html">Início</a> <span id="migalha-categoria"></span></p>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Início</a></li>
+        <li id="migalha-categoria"></li>
+        <li id="migalha-produto" aria-current="page"></li>
+      </ol>
+    </nav>
     <div id="conteudo">
       <!-- Estado de carregamento: aparece antes do JS montar o produto. -->
       <div class="product skeleton" aria-hidden="true">
@@ -42,7 +49,7 @@
           <span class="skeleton-linha"></span>
         </div>
       </div>
-      <p class="carregando">Carregando o achadinho…</p>
+      <p class="carregando" aria-live="polite">Carregando o achadinho…</p>
     </div>
     <section id="secao-look" aria-labelledby="titulo-look" class="hidden">
       <div class="section-head">
@@ -70,9 +77,9 @@
   </footer>
 
   <nav class="bottom-nav" aria-label="Navegação principal">
-    <a href="index.html"><span class="ico">⌂</span>Home</a>
-    <button type="button" id="nav-buscar"><span class="ico">⌕</span>Buscar</button>
-    <button type="button" id="nav-favoritos"><span class="ico">♥</span>Favoritos</button>
+    <a href="index.html"><span class="ico" aria-hidden="true">⌂</span>Home</a>
+    <button type="button" id="nav-buscar"><span class="ico" aria-hidden="true">⌕</span>Buscar</button>
+    <button type="button" id="nav-favoritos"><span class="ico" aria-hidden="true">♥</span>Favoritos</button>
     <button type="button" id="nav-perfil"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>Perfil</button>
   </nav>
 
@@ -82,7 +89,7 @@
     <section class="painel-conteudo" role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
       <div class="painel-topo">
         <h2 id="painel-titulo"></h2>
-        <button type="button" class="painel-fechar" data-fechar-painel aria-label="Fechar">✕</button>
+        <button type="button" class="painel-fechar" data-fechar-painel aria-label="Fechar"><span aria-hidden="true">✕</span></button>
       </div>
       <div id="painel-corpo"></div>
     </section>
@@ -115,15 +122,30 @@
       }
 
       document.title = p.nome + ' — Acharia';
+      const precoTxt = precoNum(p) != null ? BRL.format(precoNum(p)) : 'preço na Shopee';
       document.querySelector('meta[name="description"]').setAttribute('content',
-        p.nome + ' por ' + BRL.format(p.preco) + ' na Shopee. ' + (p.descricao || ''));
+        p.nome + ' por ' + precoTxt + ' na Shopee. ' + (p.descricao || ''));
       const img = imagemDoProduto(p);
       document.getElementById('migalha-categoria').innerHTML =
-        ' / <a href="index.html?categoria=' + p.categoria + '">' + escapeHtml(CATEGORIAS[p.categoria] || p.categoria) + '</a> / ' + escapeHtml(p.nome);
+        '<a href="index.html?categoria=' + encodeURIComponent(p.categoria) + '">' + escapeHtml(CATEGORIAS[p.categoria] || p.categoria) + '</a>';
+      document.getElementById('migalha-produto').textContent = p.nome;
 
-      const micro = (p.avaliacao && p.vendas)
+      // SEO: canonical + og:image absolutos da página do produto.
+      let canon = document.querySelector('link[rel="canonical"]');
+      if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+      canon.href = location.origin + location.pathname + '?id=' + encodeURIComponent(p.id);
+      if (img) {
+        let og = document.querySelector('meta[property="og:image"]');
+        if (!og) { og = document.createElement('meta'); og.setAttribute('property', 'og:image'); document.head.appendChild(og); }
+        og.setAttribute('content', new URL(img, location.href).href);
+      }
+
+      // "Avaliação real" só aparece quando o produto TEM avaliação —
+      // sem nota, não há o que afirmar (nada de dado inventado).
+      const temAv = p.avaliacao != null && Number.isFinite(Number(p.avaliacao));
+      const micro = (temAv && p.vendas)
         ? `Avaliação real de quem comprou: ★ ${Number(p.avaliacao).toFixed(1).replace('.', ',')} · ${escapeHtml(p.vendas)}`
-        : 'Avaliação real de quem comprou na Shopee';
+        : '';
 
       box.innerHTML = `
       <div class="product">
@@ -133,49 +155,55 @@
         <div class="product-info">
           <span class="card-cat">${escapeHtml(CATEGORIAS[p.categoria] || p.categoria)}${p.ocasiao ? ' · ' + escapeHtml(OCASIOES[p.ocasiao] || p.ocasiao) : ''}</span>
           <h1>${escapeHtml(p.nome)}</h1>
-          ${p.avaliacao ? `<p class="card-rating"><span class="star">★</span> <b>${Number(p.avaliacao).toFixed(1).replace('.', ',')}</b> de 5 — avaliação de quem comprou na Shopee</p>` : ''}
+          ${temAv ? `<p class="card-rating"><span class="star">★</span> <b>${Number(p.avaliacao).toFixed(1).replace('.', ',')}</b> de 5 — avaliação de quem comprou na Shopee</p>` : ''}
           ${p.vendas ? `<p class="card-sales">${escapeHtml(p.vendas)}</p>` : ''}
           ${p.marca ? `<p>Marca: <b>${escapeHtml(p.marca)}</b></p>` : ''}
-          <p class="price">${BRL.format(p.preco)}<small>na Shopee</small></p>
+          <p class="price">${precoNum(p) != null ? BRL.format(precoNum(p)) : 'Ver preço na Shopee'}<small>na Shopee</small></p>
           ${coresHTML(p)}
           <p class="desc">${escapeHtml(p.descricao || '')}</p>
           <a class="btn btn-block" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>
-          <p class="trust-micro">🔒 Compra segura na Shopee · pagamento por lá<br><span class="star">★</span> ${micro}</p>
+          <p class="trust-micro">🔒 Compra segura na Shopee · pagamento por lá${micro ? `<br><span class="star">★</span> ${micro}` : ''}</p>
           <div class="affiliate-note">
             <b>Compra segura na Shopee:</b> ao clicar no botão, você será levada para a página do produto na Shopee, onde a compra acontece. A Acharia é uma vitrine de afiliados e pode receber uma comissão pela indicação, sem custo extra para você. Preço e frete conferidos na Shopee — podem variar por lá.
           </div>
           <ul class="meta-list">
             <li><b>Categoria:</b> ${escapeHtml(CATEGORIAS[p.categoria] || p.categoria)}</li>
             ${p.ocasiao ? `<li><b>Ocasião:</b> ${escapeHtml(OCASIOES[p.ocasiao] || p.ocasiao)}</li>` : ''}
-            <li><b>Preço verificado:</b> ${BRL.format(p.preco)}</li>
+            <li><b>Preço verificado:</b> ${precoNum(p) != null ? BRL.format(precoNum(p)) : 'ver na Shopee'}</li>
             <li><b>Vendido por:</b> Shopee (loja do vendedor na plataforma)</li>
           </ul>
         </div>
-      </div>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": ${JSON.stringify(p.nome)},
-        "description": ${JSON.stringify(p.descricao || p.nome)},
-        "category": ${JSON.stringify(CATEGORIAS[p.categoria] || p.categoria)},
-        ${img ? `"image": ${JSON.stringify(img)},` : ''}
-        ${p.avaliacao ? `"aggregateRating": {"@type": "AggregateRating", "ratingValue": ${p.avaliacao}, "bestRating": 5},` : ''}
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "BRL",
-          "price": ${p.preco},
-          "availability": "https://schema.org/InStock",
-          "url": ${JSON.stringify(p.link_afiliado)}
+      </div>`;
+
+      // JSON-LD via DOM (script dentro de innerHTML não executa e pode
+      // romper o parser — criado com createElement + JSON.stringify).
+      const ld = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: p.nome,
+        description: p.descricao || p.nome,
+        category: CATEGORIAS[p.categoria] || p.categoria,
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'BRL',
+          availability: 'https://schema.org/InStock',
+          url: p.link_afiliado
         }
-      }
-      <\/script>`;
+      };
+      if (img) ld.image = new URL(img, location.href).href;
+      if (temAv) ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: Number(p.avaliacao), bestRating: 5 };
+      if (precoNum(p) != null) ld.offers.price = precoNum(p);
+      const ldScript = document.createElement('script');
+      ldScript.type = 'application/ld+json';
+      ldScript.textContent = JSON.stringify(ld);
+      document.head.appendChild(ldScript);
 
       // Variações de cor (só aparece se o produto tiver "cores" verificadas)
       ligarCoresProduto(p);
 
       // CTA fixo no mobile
-      const sticky = document.getElementById('sticky-cta');      document.getElementById('sticky-preco').innerHTML = BRL.format(p.preco) + '<small>na Shopee</small>';
+      const sticky = document.getElementById('sticky-cta');
+      document.getElementById('sticky-preco').innerHTML = (precoNum(p) != null ? BRL.format(precoNum(p)) : 'Ver preço') + '<small>na Shopee</small>';
       const sb = document.getElementById('sticky-botao');
       sb.href = p.link_afiliado; sb.dataset.afiliado = p.id;
       sticky.classList.remove('hidden');

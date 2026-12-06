@@ -8,8 +8,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Acharia — Achadinhos escolhidos a dedo, para você">
   <meta property="og:description" content="Vestidos, calças e achadinhos até R$ 50, escolhidos a dedo e verificados na Shopee.">
-  <meta property="og:image" content="assets/img/hero-poster.jpg">
+  <meta property="og:image" content="https://vynel-shop.vercel.app/assets/img/hero-poster.jpg">
   <meta property="og:locale" content="pt_BR">
+  <link rel="canonical" href="https://vynel-shop.vercel.app/">
   <meta name="theme-color" content="#0F2A43">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,14 +27,15 @@
   </script>
 </head>
 <body class="has-bottom-nav">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
   <div class="announce">Achadinhos verificados · Compra segura na Shopee</div>
 
   <header class="site-header">
     <div class="header-inner">
-      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu de categorias" aria-expanded="false" aria-controls="menu-categorias">☰</button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu de categorias" aria-expanded="false" aria-controls="menu-categorias"><span aria-hidden="true">☰</span></button>
       <a class="logo" href="index.html">ACHARIA<small>achadinhos escolhidos a dedo</small></a>
       <div class="header-icons">
-        <button class="icon-btn" id="header-busca-btn" aria-label="Buscar produtos">⌕</button>
+        <button type="button" class="icon-btn" id="header-busca-btn" aria-label="Buscar produtos"><span aria-hidden="true">⌕</span></button>
       </div>
       <form class="search-form" id="busca-form" role="search">
         <input type="search" id="busca" name="q" placeholder="Buscar vestido, calça, cor…" aria-label="Buscar produtos" autocomplete="off">
@@ -43,10 +45,12 @@
     <nav class="nav-cats" id="menu-categorias" aria-label="Categorias"></nav>
   </header>
 
-  <main>
-    <!-- Categorias: ícones redondos com foto real (layout E) -->
+  <main id="conteudo">
+    <!-- Categorias: ícones redondos com foto real (layout E).
+         O título aqui é um <p> estilizado (não h2) para o h1 do hero
+         continuar sendo o primeiro título da página. -->
     <section class="cats-round" id="secao-categorias" aria-labelledby="titulo-categorias">
-      <h2 id="titulo-categorias">Categorias</h2>
+      <p class="titulo-secao" id="titulo-categorias">Categorias</p>
       <div class="cats-round-grid" id="categorias-redondas"></div>
     </section>
 
@@ -56,7 +60,7 @@
       <div class="hero-media">
         <picture>
           <source media="(max-width: 767px)" srcset="assets/img/hero-poster-mobile.jpg">
-          <img src="assets/img/hero-poster.jpg" alt="Modelo com vestido midi creme em parede clara — coleção Acharia" fetchpriority="high">
+          <img src="assets/img/hero-poster.jpg" width="1600" height="1067" alt="Modelo com vestido midi creme em parede clara — coleção Acharia" fetchpriority="high">
         </picture>
       </div>
       <div class="hero-content">
@@ -70,7 +74,7 @@
 
     <!-- Banner tendência: Réveillon (clicável) -->
     <a class="banner-tendencia" href="?ocasiao=reveillon" aria-label="Ver looks brancos de Réveillon até R$ 50">
-      <img src="assets/img/banner-reveillon.jpg" alt="Mulher de vestido branco e dourado na praia ao entardecer, festa de Réveillon" loading="lazy">
+      <img src="assets/img/banner-reveillon.jpg" width="900" height="300" alt="Mulher de vestido branco e dourado na praia ao entardecer, festa de Réveillon" loading="lazy">
       <span class="banner-tendencia-texto">
         <span class="eyebrow">Réveillon · 31 de dezembro</span>
         <span class="banner-tendencia-titulo">Looks brancos até R$ 50 para brilhar na virada</span>
@@ -98,14 +102,14 @@
           <p>A seleção da semana. Arraste e descubra.</p>
         </div>
         <div class="pills" id="pills-destaques" role="group" aria-label="Filtrar destaques">
-          <button type="button" class="pill active" data-pilula="novidades">✦ Novidades</button>
-          <button type="button" class="pill" data-pilula="vendidos">Mais Vendidos</button>
-          <button type="button" class="pill" data-pilula="tendencias">Tendências Outono</button>
+          <button type="button" class="pill active" data-pilula="novidades" aria-pressed="true">✦ Novidades</button>
+          <button type="button" class="pill" data-pilula="vendidos" aria-pressed="false">Mais Vendidos</button>
+          <button type="button" class="pill" data-pilula="tendencias" aria-pressed="false">Tendências Outono</button>
         </div>
         <div class="carousel-wrap">
-          <button class="car-btn prev" id="car-prev" aria-label="Ver destaques anteriores">‹</button>
-          <div class="carousel" id="carrossel-destaques"></div>
-          <button class="car-btn next" id="car-next" aria-label="Ver mais destaques">›</button>
+          <button type="button" class="car-btn prev" id="car-prev" aria-label="Ver destaques anteriores"><span aria-hidden="true">‹</span></button>
+          <div class="carousel" id="carrossel-destaques" tabindex="0" role="region" aria-label="Destaques — role para o lado"></div>
+          <button type="button" class="car-btn next" id="car-next" aria-label="Ver mais destaques"><span aria-hidden="true">›</span></button>
         </div>
         <p class="car-hint">← Arraste para o lado ou use as setas →</p>
       </section>
@@ -122,11 +126,11 @@
         <div class="vitrine-nav">
           <span class="vitrine-hint">← Arraste para o lado →</span>
           <span class="vitrine-setas">
-            <button type="button" class="car-btn prev" id="row-voce-prev" aria-label="Ver produtos anteriores">‹</button>
-            <button type="button" class="car-btn next" id="row-voce-next" aria-label="Ver mais produtos">›</button>
+            <button type="button" class="car-btn prev" id="row-voce-prev" aria-label="Ver produtos anteriores"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="car-btn next" id="row-voce-next" aria-label="Ver mais produtos"><span aria-hidden="true">›</span></button>
           </span>
         </div>
-        <div class="vitrine-linha" id="grid-para-voce"></div>
+        <div class="vitrine-linha" id="grid-para-voce" tabindex="0" role="region" aria-label="Mais para você — role para o lado"></div>
       </section>
 
       <!-- Achadinhos até R$50 -->
@@ -142,11 +146,11 @@
         <div class="vitrine-nav">
           <span class="vitrine-hint">← Arraste para o lado →</span>
           <span class="vitrine-setas">
-            <button type="button" class="car-btn prev" id="row-ate50-prev" aria-label="Ver produtos anteriores">‹</button>
-            <button type="button" class="car-btn next" id="row-ate50-next" aria-label="Ver mais produtos">›</button>
+            <button type="button" class="car-btn prev" id="row-ate50-prev" aria-label="Ver produtos anteriores"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="car-btn next" id="row-ate50-next" aria-label="Ver mais produtos"><span aria-hidden="true">›</span></button>
           </span>
         </div>
-        <div class="vitrine-linha" id="grid-ate-50"></div>
+        <div class="vitrine-linha" id="grid-ate-50" tabindex="0" role="region" aria-label="Achadinhos até R$ 50 — role para o lado"></div>
       </section>
 
       <!-- Looks completos -->
@@ -208,7 +212,7 @@
             </select>
           </div>
           <span class="spacer"></span>
-          <span class="count" id="contador"></span>
+          <span class="count" id="contador" aria-live="polite"></span>
         </div>
         <div class="grid" id="grid-catalogo"></div>
       </section>
@@ -225,11 +229,11 @@
         <div class="vitrine-nav">
           <span class="vitrine-hint">← Arraste para o lado →</span>
           <span class="vitrine-setas">
-            <button type="button" class="car-btn prev" id="row-novidades-prev" aria-label="Ver produtos anteriores">‹</button>
-            <button type="button" class="car-btn next" id="row-novidades-next" aria-label="Ver mais produtos">›</button>
+            <button type="button" class="car-btn prev" id="row-novidades-prev" aria-label="Ver produtos anteriores"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="car-btn next" id="row-novidades-next" aria-label="Ver mais produtos"><span aria-hidden="true">›</span></button>
           </span>
         </div>
-        <div class="vitrine-linha" id="grid-novidades"></div>
+        <div class="vitrine-linha" id="grid-novidades" tabindex="0" role="region" aria-label="Novidades — role para o lado"></div>
       </section>
 
       <!-- Como funciona -->
@@ -273,9 +277,9 @@
   </footer>
 
   <nav class="bottom-nav" aria-label="Navegação principal">
-    <button type="button" id="nav-home" class="ativo"><span class="ico">⌂</span>Home</button>
-    <button type="button" id="nav-buscar"><span class="ico">⌕</span>Buscar</button>
-    <button type="button" id="nav-favoritos"><span class="ico">♥</span>Favoritos</button>
+    <button type="button" id="nav-home" class="ativo"><span class="ico" aria-hidden="true">⌂</span>Home</button>
+    <button type="button" id="nav-buscar"><span class="ico" aria-hidden="true">⌕</span>Buscar</button>
+    <button type="button" id="nav-favoritos"><span class="ico" aria-hidden="true">♥</span>Favoritos</button>
     <button type="button" id="nav-perfil"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>Perfil</button>
   </nav>
 
@@ -285,7 +289,7 @@
     <section class="painel-conteudo" role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
       <div class="painel-topo">
         <h2 id="painel-titulo"></h2>
-        <button type="button" class="painel-fechar" data-fechar-painel aria-label="Fechar">✕</button>
+        <button type="button" class="painel-fechar" data-fechar-painel aria-label="Fechar"><span aria-hidden="true">✕</span></button>
       </div>
       <div id="painel-corpo"></div>
     </section>
@@ -351,8 +355,10 @@
       function renderDestaques(modo) {
         modoDestaques = modo;
         renderGrid(document.getElementById('carrossel-destaques'), listaDestaques(modo), { compact: true });
-        document.querySelectorAll('#pills-destaques .pill').forEach(b =>
-          b.classList.toggle('active', b.dataset.pilula === modo));
+        document.querySelectorAll('#pills-destaques .pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.pilula === modo);
+          b.setAttribute('aria-pressed', String(b.dataset.pilula === modo));
+        });
       }
       document.querySelectorAll('#pills-destaques .pill').forEach(b =>
         b.addEventListener('click', () => renderDestaques(b.dataset.pilula)));
@@ -404,12 +410,24 @@
       busca.value = qInicial; selCat.value = catInicial; ocasiao.value = ocInicial;
 
       // "Ver tudo" das linhas: filtra a grade "Todos os produtos" com a
-      // mesma seleção da linha e rola até ela. Reaproveita aplicarFiltros.
+      // mesma seleção da linha e rola até ela, NA MESMA página inicial
+      // (as seções da home continuam visíveis — não é uma visão de
+      // catálogo separada). Reaproveita aplicarFiltros.
       let colecaoAtual = null; // array de ids ou null
       let colecaoChave = '';  // 'destaques' | 'novidades' | '' (vai para a URL)
       let colecaoNome = '';
+      let verTudoAtivo = false; // true só quando o filtro veio do "Ver tudo"
       function idsNovidades() { return ordenarVitrine([...visiveis].reverse().slice(0, 8)).map(p => p.id); }
+      /* ligarVerTudo(): o "Ver tudo" de cada linha carrega o catálogo
+         (já carregado), aplica a coleção/categoria, atualiza a grade
+         ORIGINAL "Todos os produtos" (#grid-catalogo, na mesma página)
+         e rola suavemente até ela — nunca abre uma visão separada. */
+      function ligarVerTudo() {
+        document.querySelectorAll('[data-ver-tudo]').forEach(b =>
+          b.addEventListener('click', () => verTudo(b.dataset.verTudo)));
+      }
       function verTudo(tipo, rolar = true) {
+        verTudoAtivo = true;
         busca.value = ''; selCat.value = ''; ocasiao.value = ''; preco.value = ''; ordenar.value = 'relevancia';
         if (tipo === 'destaques') { colecaoAtual = listaDestaques(modoDestaques).map(p => p.id); colecaoChave = 'destaques'; colecaoNome = 'Destaques'; }
         else if (tipo === 'novidades') { colecaoAtual = idsNovidades(); colecaoChave = 'novidades'; colecaoNome = 'Novidades'; }
@@ -418,8 +436,7 @@
         aplicar();
         if (rolar) document.getElementById('secao-catalogo').scrollIntoView({ behavior: 'smooth' });
       }
-      document.querySelectorAll('[data-ver-tudo]').forEach(b =>
-        b.addEventListener('click', () => verTudo(b.dataset.verTudo)));
+      ligarVerTudo();
 
       function estadoAtual() {
         return { q: busca.value, categoria: selCat.value, ocasiao: ocasiao.value,
@@ -438,7 +455,11 @@
           estado.colecao ? (colecaoNome || 'Produtos')
           : estado.categoria ? (CATEGORIAS[estado.categoria] || 'Produtos')
           : estado.ocasiao ? (OCASIOES[estado.ocasiao] || 'Produtos') : 'Todos os produtos';
-        const filtrando = estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null || estado.colecao;
+        // Com o "Ver tudo" ativo, a home continua inteira visível e só a
+        // grade "Todos os produtos" mostra o filtro (é ela que o usuário
+        // vê ao rolar até lá). Filtro manual ou link direto (?categoria=,
+        // ?ocasiao=, busca) esconde as seções e mostra só o catálogo.
+        const filtrando = (estado.q || estado.categoria || estado.ocasiao || estado.precoMax != null || estado.colecao) && !verTudoAtivo;
         ['secao-destaques', 'secao-para-voce', 'secao-ate-50', 'secao-looks', 'secao-ocasiao', 'secao-novidades'].forEach(id =>
           document.getElementById(id).classList.toggle('hidden', !!filtrando));
         const p = new URLSearchParams();
@@ -448,8 +469,9 @@
         if (colecaoChave) p.set('colecao', colecaoChave);
         history.replaceState(null, '', p.toString() ? '?' + p.toString() : location.pathname);
       }
-      // Mudar um filtro manual limpa a coleção do "Ver tudo".
-      function limparColecao() { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; }
+      // Mudar um filtro manual limpa a coleção do "Ver tudo" (e volta a
+      // esconder as seções da home, como no filtro normal).
+      function limparColecao() { colecaoAtual = null; colecaoChave = ''; colecaoNome = ''; verTudoAtivo = false; }
       ['input', 'change'].forEach(ev => {
         busca.addEventListener(ev, () => { limparColecao(); aplicar(); });
         preco.addEventListener(ev, () => { limparColecao(); aplicar(); });
