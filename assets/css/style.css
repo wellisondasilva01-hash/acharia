@@ -154,16 +154,20 @@ section { margin-bottom: var(--section-gap); }
 .pill.active { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
 .pills-ver-tudo { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--gold); }
 
-/* ---------- Feed denso "Mais para você": cards compactos (layout E) ----------
-   Cards pequenos, como na referência: só foto, nome, preço e avaliação. */
+/* ---------- Feed denso: cards compactos ----------
+   Cards pequenos, como na referência: foto 4/5, nome, preço e avaliação,
+   botão "Comprar na Shopee" menor (38px). Regras por CARD (classe
+   .card-compact), não por grade — valem no grid do catálogo e nas linhas. */
 .grid-compact { gap: 8px; }
-.grid-compact .card-media { aspect-ratio: 4 / 5; }
-.grid-compact .card-body { padding: 8px 10px 10px; gap: 2px; }
-.grid-compact .card-title { font-size: 13px; line-height: 1.3; }
-.grid-compact .card-price { font-size: 15px; }
-.grid-compact .card-price small { display: none; }
-.grid-compact .card-cat { display: none; }
-.grid-compact .card-rating { font-size: 12px; }
+.card-compact .card-media { aspect-ratio: 4 / 5; }
+.card-compact .card-body { padding: 8px 10px 10px; gap: 2px; }
+.card-compact .card-title { font-size: 13px; line-height: 1.3; }
+.card-compact .card-price { font-size: 15px; }
+.card-compact .card-price small { display: none; }
+.card-compact .card-cat { display: none; }
+.card-compact .card-rating { font-size: 12px; }
+/* Botão menor do card compacto: 38px de altura. */
+.card.card-compact .btn-mini { min-height: 38px; padding: 8px 10px; font-size: 13px; width: 100%; margin-top: 8px; }
 
 /* ---------- Botões ---------- */
 .btn {
@@ -182,18 +186,19 @@ section { margin-bottom: var(--section-gap); }
 .trust-micro { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .trust-micro .star { color: var(--gold); }
 
-/* ---------- Hero: caixa navy no canto inferior esquerdo (referência E) ----------
-   Desktop: altura fixa em vez de aspect-ratio + max-height, para a foto cobrir
-   100% da largura sem sobrar faixa navy vazia à direita. */
-.hero { position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; margin: 12px 12px 0; border-radius: 18px; }
-.hero-media { position: relative; aspect-ratio: 4 / 5; max-height: 78vh; }
-.hero-media video, .hero-media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+/* ---------- Hero refeito: nada cobre a modelo ----------
+   Mobile: foto em cima (modelo inteira, sem corte) e texto ABAIXO num
+   bloco navy — nunca sobreposto à foto.
+   Tablet/Desktop: duas colunas — texto navy à esquerda, foto à direita. */
+.hero { display: grid; grid-template-columns: 1fr; background: var(--navy-deep); color: #fff; overflow: hidden; margin: 12px 12px 0; border-radius: 18px; }
+.hero-media { position: relative; height: 380px; background: #cfc0ac; }
+.hero-media picture { display: block; width: 100%; height: 100%; }
+.hero-media img {
+  width: 100%; height: 100%; display: block;
+  object-fit: contain; object-position: center;
 }
 .hero-content {
-  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
-  background: var(--navy); border-radius: 14px; padding: 18px 18px 14px;
-  max-width: 520px;
+  background: var(--navy); padding: 20px 20px 22px;
 }
 .hero-content .eyebrow { color: var(--gold); margin-bottom: 8px; }
 .hero-content h1 { color: #fff; font-size: 26px; max-width: none; margin-bottom: 8px; }
@@ -209,7 +214,7 @@ section { margin-bottom: var(--section-gap); }
   position: relative; display: block; overflow: hidden;
   margin: 0; line-height: 0;
 }
-.banner-tendencia img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 1; object-fit: cover; }
+.banner-tendencia img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 1; object-fit: cover; max-height: 160px; }
 .banner-tendencia::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(10, 30, 50, .72) 0%, rgba(10, 30, 50, .38) 55%, rgba(10, 30, 50, .08) 100%);
@@ -229,7 +234,13 @@ section { margin-bottom: var(--section-gap); }
   letter-spacing: .04em; padding: 9px 16px; border-radius: 999px;
 }
 .banner-tendencia:hover .banner-tendencia-cta, .banner-tendencia:active .banner-tendencia-cta { background: var(--gold-light); }
+@media (max-width: 767px) {
+  .banner-tendencia-texto { left: 16px; gap: 4px; max-width: 42ch; }
+  .banner-tendencia-titulo { font-size: 19px; }
+  .banner-tendencia-cta { font-size: 12px; padding: 8px 14px; margin-top: 4px; min-height: 36px; display: inline-flex; align-items: center; }
+}
 @media (min-width: 768px) {
+  .banner-tendencia img { max-height: 280px; }
   .banner-tendencia-texto { left: 48px; }
   .banner-tendencia-titulo { font-size: 36px; }
 }
@@ -309,6 +320,34 @@ section { margin-bottom: var(--section-gap); }
 .car-btn.prev { left: -8px; }
 .car-btn.next { right: -8px; }
 .car-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- Vitrines em linha horizontal com rolagem ----------
+   "Mais para você", "Achadinhos até R$ 50" e "Novidades": cards compactos
+   lado a lado, com scroll-snap + arrastar + setas (44px, visíveis também
+   no mobile). A rolagem acontece SÓ dentro da linha — a página não tem
+   overflow horizontal. */
+.vitrine-linha {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: var(--gold-light) transparent;
+  -webkit-overflow-scrolling: touch; scroll-behavior: smooth; overscroll-behavior-x: contain;
+}
+.vitrine-linha::-webkit-scrollbar { height: 4px; }
+.vitrine-linha::-webkit-scrollbar-thumb { background: var(--gold-light); }
+.vitrine-linha .card { flex: 0 0 168px; scroll-snap-align: start; }
+.vitrine-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.vitrine-hint { font-size: 12px; color: var(--muted); }
+.vitrine-setas { display: flex; gap: 8px; flex: 0 0 auto; }
+/* Setas da linha: sempre visíveis (inclusive no mobile), 44px de toque. */
+.vitrine-setas .car-btn {
+  display: inline-flex; position: static; width: 44px; height: 44px;
+  border-radius: 50%;
+}
+@media (min-width: 768px) {
+  .vitrine-linha .card { flex-basis: 220px; }
+}
+@media (min-width: 1024px) {
+  .vitrine-linha .card { flex-basis: 240px; }
+}
 
 /* ---------- Looks completos ---------- */
 .looks { display: grid; gap: 16px; }
@@ -468,10 +507,11 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .carousel .card { flex-basis: 42%; }
   .car-btn { display: flex; }
-  .hero { margin: 0; border-radius: 0; }
-  .hero-media { aspect-ratio: auto; height: 420px; max-height: none; }
-  .hero-content { left: 32px; right: auto; bottom: 32px; padding: 28px; }
-  .hero-content h1 { font-size: 36px; }
+  .hero { margin: 0; border-radius: 0; grid-template-columns: 42% 58%; }
+  .hero-media { height: 420px; }
+  .hero-media img { object-fit: cover; object-position: right center; }
+  .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 28px 32px; }
+  .hero-content h1 { font-size: 32px; }
   .header-inner { flex-wrap: nowrap; padding: 0 var(--pad); }
   .menu-btn, .header-icons { display: none; }
   .site-header .logo { order: 0; flex: 0 0 auto; text-align: left; color: var(--gold); font-size: 26px; letter-spacing: .04em; }
@@ -499,9 +539,11 @@ body.has-bottom-nav.has-sticky-cta .sticky-cta { bottom: 58px; }
   :root { --section-gap: 80px; }
   h1 { font-size: 56px; }
   h2 { font-size: 36px; }
-  .grid { grid-template-columns: repeat(4, 1fr); }
+  .grid { grid-template-columns: repeat(4, minmax(0, 280px)); justify-content: center; }
   .grid-compact { grid-template-columns: repeat(4, 1fr); }
+  .hero { max-width: 1440px; margin: 0 auto; }
   .hero-media { height: 520px; }
+  .hero-content h1 { font-size: 40px; }
   .cats-round-grid { grid-template-columns: repeat(9, 1fr); }
   .carousel .card { flex-basis: 30%; }
   .search-form { max-width: 480px; margin-left: auto; }

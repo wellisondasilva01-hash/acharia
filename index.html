@@ -50,10 +50,14 @@
       <div class="cats-round-grid" id="categorias-redondas"></div>
     </section>
 
-    <!-- HERO com banner profissional -->
+    <!-- HERO refeito: foto da modelo sem nada por cima; texto abaixo (mobile)
+         ou ao lado, em painel navy (tablet/desktop) -->
     <section class="hero" id="hero" style="margin-bottom:0">
       <div class="hero-media">
-        <img src="assets/img/hero-poster.jpg" alt="Vestido floral em rua ensolarada">
+        <picture>
+          <source media="(max-width: 767px)" srcset="assets/img/hero-poster-mobile.jpg">
+          <img src="assets/img/hero-poster.jpg" alt="Modelo com vestido midi creme em parede clara — coleção Acharia" fetchpriority="high">
+        </picture>
       </div>
       <div class="hero-content">
         <span class="eyebrow">Achadinhos escolhidos a dedo</span>
@@ -110,7 +114,14 @@
           <h2 id="titulo-para-voce">Mais para você</h2>
           <p>Recomendados para você</p>
         </div>
-        <div class="grid grid-compact" id="grid-para-voce"></div>
+        <div class="vitrine-nav">
+          <span class="vitrine-hint">← Arraste para o lado →</span>
+          <span class="vitrine-setas">
+            <button type="button" class="car-btn prev" id="row-voce-prev" aria-label="Ver produtos anteriores">‹</button>
+            <button type="button" class="car-btn next" id="row-voce-next" aria-label="Ver mais produtos">›</button>
+          </span>
+        </div>
+        <div class="vitrine-linha" id="grid-para-voce"></div>
       </section>
 
       <!-- Achadinhos até R$50 -->
@@ -120,7 +131,14 @@
           <h2 id="titulo-ate-50">Achadinhos até R$ 50 que parecem muito mais caros</h2>
           <p>Preço pequeno, look grande. Tudo conferido na Shopee.</p>
         </div>
-        <div class="grid" id="grid-ate-50"></div>
+        <div class="vitrine-nav">
+          <span class="vitrine-hint">← Arraste para o lado →</span>
+          <span class="vitrine-setas">
+            <button type="button" class="car-btn prev" id="row-ate50-prev" aria-label="Ver produtos anteriores">‹</button>
+            <button type="button" class="car-btn next" id="row-ate50-next" aria-label="Ver mais produtos">›</button>
+          </span>
+        </div>
+        <div class="vitrine-linha" id="grid-ate-50"></div>
       </section>
 
       <!-- Looks completos -->
@@ -193,7 +211,14 @@
           <span class="eyebrow">Chegaram agora</span>
           <h2 id="titulo-novidades">Novidades</h2>
         </div>
-        <div class="grid" id="grid-novidades"></div>
+        <div class="vitrine-nav">
+          <span class="vitrine-hint">← Arraste para o lado →</span>
+          <span class="vitrine-setas">
+            <button type="button" class="car-btn prev" id="row-novidades-prev" aria-label="Ver produtos anteriores">‹</button>
+            <button type="button" class="car-btn next" id="row-novidades-next" aria-label="Ver mais produtos">›</button>
+          </span>
+        </div>
+        <div class="vitrine-linha" id="grid-novidades"></div>
       </section>
 
       <!-- Como funciona -->
@@ -309,7 +334,7 @@
         return [...visiveis].reverse().slice(0, 8); // novidades = mais recentes
       }
       function renderDestaques(modo) {
-        renderGrid(document.getElementById('carrossel-destaques'), listaDestaques(modo));
+        renderGrid(document.getElementById('carrossel-destaques'), listaDestaques(modo), { compact: true });
         document.querySelectorAll('#pills-destaques .pill').forEach(b =>
           b.classList.toggle('active', b.dataset.pilula === modo));
       }
@@ -318,14 +343,15 @@
       renderDestaques('novidades');
       ligarCarrossel('carrossel-destaques', 'car-prev', 'car-next');
 
-      // Mais para você: feed denso com todos os produtos, cards compactos,
-      // fotos em modelo primeiro (produtos sem foto em modelo ficam por último)
-      renderGrid(document.getElementById('grid-para-voce'), comModeloPrimeiro(visiveis), { compact: true });
+      // Mais para você: linha horizontal — ordenação da vitrine
+      // (mais bonitos no topo; em cada par, o mais caro à direita)
+      renderGrid(document.getElementById('grid-para-voce'), ordenarVitrine(visiveis), { compact: true });
+      ligarCarrossel('grid-para-voce', 'row-voce-prev', 'row-voce-next');
 
-      // Achadinhos até R$50 (8 mais bem avaliados)
-      const ate50 = [...visiveis].filter(p => p.preco <= 50)
-        .sort((a, b) => (b.avaliacao ?? 0) - (a.avaliacao ?? 0)).slice(0, 8);
-      renderGrid(document.getElementById('grid-ate-50'), ate50);
+      // Achadinhos até R$50: linha horizontal com os 8 primeiros da vitrine
+      const ate50 = ordenarVitrine(visiveis.filter(p => p.preco <= 50)).slice(0, 8);
+      renderGrid(document.getElementById('grid-ate-50'), ate50, { compact: true });
+      ligarCarrossel('grid-ate-50', 'row-ate50-prev', 'row-ate50-next');
 
       // Looks completos
       renderLooks(document.getElementById('lista-looks'), cat);
@@ -345,8 +371,9 @@
         return `<a class="ocasiao-tile${i === 0 ? ' wide' : ''}" href="?ocasiao=${encodeURIComponent(o.slug)}">${img}<span>${escapeHtml(o.nome)}<small>${escapeHtml(o.linha)}</small></span></a>`;
       }).join('');
 
-      // Novidades
-      renderGrid(document.getElementById('grid-novidades'), [...visiveis].reverse().slice(0, 4));
+      // Novidades: linha horizontal com as 8 mais recentes, na ordem da vitrine
+      renderGrid(document.getElementById('grid-novidades'), ordenarVitrine([...visiveis].reverse().slice(0, 8)), { compact: true });
+      ligarCarrossel('grid-novidades', 'row-novidades-prev', 'row-novidades-next');
 
       // Catálogo + filtros
       const selCat = document.getElementById('filtro-categoria');
@@ -367,7 +394,7 @@
       function aplicar() {
         const estado = estadoAtual();
         const filtrados = aplicarFiltros(visiveis, estado);
-        renderGrid(document.getElementById('grid-catalogo'), filtrados);
+        renderGrid(document.getElementById('grid-catalogo'), filtrados, { compact: true });
         document.getElementById('contador').textContent =
           filtrados.length + (filtrados.length === 1 ? ' produto' : ' produtos');
         menu.querySelectorAll('a').forEach(a =>

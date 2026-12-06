@@ -63,6 +63,10 @@
       "destination": "/hero-poster.jpg"
     },
     {
+      "source": "/assets/img/hero-poster-mobile.jpg",
+      "destination": "/hero-poster-mobile.jpg"
+    },
+    {
       "source": "/assets/img/short-fitness-canelado-marrom.jpg",
       "destination": "/short-fitness-canelado-marrom.jpg"
     },

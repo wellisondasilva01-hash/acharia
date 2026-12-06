@@ -72,6 +72,30 @@ function comModeloPrimeiro(lista) {
   return [...lista].sort((a, b) => (temFotoModelo(b) ? 1 : 0) - (temFotoModelo(a) ? 1 : 0));
 }
 
+/* ---------- Ordenação da vitrine ----------
+   1º) Mais bonitos no topo: foto em modelo, depois maior avaliação,
+       depois mais vendas.
+   2º) Dentro de cada par (2 produtos lado a lado), o mais barato fica à
+       esquerda e o mais caro à direita — vale no grid de 2 colunas do
+       celular e nas linhas do desktop (cada linha é formada por pares).
+   Usada no feed "Mais para você" e na ordem padrão "Relevância" do
+   catálogo; as ordenações manuais (menor/maior preço, avaliação)
+   continuam como estão. */
+function ordenarVitrine(lista) {
+  const bonitos = [...lista].sort((a, b) => {
+    const modelo = (temFotoModelo(b) ? 1 : 0) - (temFotoModelo(a) ? 1 : 0);
+    if (modelo) return modelo;
+    const av = (b.avaliacao ?? 0) - (a.avaliacao ?? 0);
+    if (av) return av;
+    return vendasNumero(b) - vendasNumero(a);
+  });
+  const ordenados = [];
+  for (let i = 0; i < bonitos.length; i += 2) {
+    ordenados.push(...bonitos.slice(i, i + 2).sort((a, b) => a.preco - b.preco));
+  }
+  return ordenados;
+}
+
 /* ---------- Variações de cores (estilo Zara) ----------
    Formato por produto (opcional): "cores": [{ nome, hex, imagem? }]
    Só preencher com cores VERIFICADAS na Shopee — nunca inventar.
@@ -137,8 +161,9 @@ function cardHTML(p, opts = {}) {
     : placeholderHTML(p);
   const fav = ehFavorito(p.id);
   const favBtn = `<button type="button" class="fav-btn${fav ? ' ativo' : ''}" data-fav="${escapeHtml(p.id)}" aria-pressed="${fav}" aria-label="Favoritar ${escapeHtml(p.nome)}">♥</button>`;
-  const cta = opts.compact ? '' :
-    `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`;
+  const cta = opts.compact
+    ? `<a class="btn btn-mini" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`
+    : `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`;
   const vendas = (opts.compact || !p.vendas) ? '' : `<span class="card-sales">${escapeHtml(p.vendas)}</span>`;
   return `<article class="card${opts.compact ? ' card-compact' : ''}">
     <div class="card-media">
@@ -183,6 +208,7 @@ function aplicarFiltros(produtos, { q = '', categoria = '', precoMax = null, oca
   if (ordenar === 'menor-preco') lista = [...lista].sort((a, b) => a.preco - b.preco);
   else if (ordenar === 'maior-preco') lista = [...lista].sort((a, b) => b.preco - a.preco);
   else if (ordenar === 'avaliacao') lista = [...lista].sort((a, b) => (b.avaliacao ?? 0) - (a.avaliacao ?? 0));
+  else lista = ordenarVitrine(lista); // Relevância (padrão): mais bonitos no topo, mais caros à direita do par
   return lista;
 }
 
