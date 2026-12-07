@@ -611,34 +611,6 @@
    "destination": "/vestido-midi-laco-vista.jpg"
   },
   {
-   "source": "/assets/img/vestido-midi-metalizado-verao-cor-azul.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-azul.jpg"
-  },
-  {
-   "source": "/assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg"
-  },
-  {
-   "source": "/assets/img/vestido-midi-metalizado-verao-cor-prata.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-prata.jpg"
-  },
-  {
-   "source": "/assets/img/vestido-midi-metalizado-verao-cor-preto.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-preto.jpg"
-  },
-  {
-   "source": "/assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg"
-  },
-  {
-   "source": "/assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg"
-  },
-  {
-   "source": "/assets/img/vestido-midi-metalizado-verao.jpg",
-   "destination": "/assets/img/vestido-midi-metalizado-verao.jpg"
-  },
-  {
    "source": "/assets/img/vestido-midi-suplex-preto-floral.jpg",
    "destination": "/vestido-midi-suplex-preto-floral.jpg"
   },
@@ -1009,6 +981,10 @@
   {
    "source": "/assets/img/kit-3-bolsa-feminina-sacola-shopper-transversal-de-ombro-peq.jpg",
    "destination": "/kit-3-bolsa-feminina-sacola-shopper-transversal-de-ombro-peq.jpg"
+  },
+  {
+   "source": "/assets/img/vestido-metalizado-holografico-real.jpg",
+   "destination": "/assets/img/vestido-metalizado-holografico-real.jpg"
   }
  ]
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produto — Acharia</title>
-  <meta name="description" content="Veja o produto na Acharia e compre com segurança na Shopee.">
+  <title>Produto — Garimpos da Mi</title>
+  <meta name="description" content="Veja o produto na Garimpos da Mi e compre com segurança na Shopee.">
   <meta property="og:type" content="product">
   <meta name="theme-color" content="#0F2A43">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="index.html">ACHARIA<small>achadinhos escolhidos a dedo</small></a>
+      <a class="logo" href="index.html">GARIMPOS DA MI<small>achadinhos escolhidos a dedo</small></a>
       <div class="header-icons">
       </div>
       <form class="search-form" action="index.html" role="search">
@@ -74,8 +74,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="disclaimer">Aviso de afiliado: a Acharia participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>
-      <p class="copy">© 2026 Acharia — Todos os direitos reservados.</p>
+      <p class="disclaimer">Aviso de afiliado: a Garimpos da Mi participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>
+      <p class="copy">© 2026 Garimpos da Mi — Todos os direitos reservados.</p>
     </div>
   </footer>
 
@@ -118,13 +118,13 @@
       const box = document.getElementById('conteudo');
 
       if (!p) {
-        document.title = 'Produto não encontrado — Acharia';
+        document.title = 'Produto não encontrado — Garimpos da Mi';
         box.innerHTML = '<p class="empty">Ops! Esse achadinho não foi encontrado.</p><p style="text-align:center"><a class="btn" href="index.html">Voltar para a loja</a></p>';
         document.getElementById('grid-relacionados').innerHTML = '';
         return;
       }
 
-      document.title = p.nome + ' — Acharia';
+      document.title = p.nome + ' — Garimpos da Mi';
       const precoTxt = precoNum(p) != null ? BRL.format(precoNum(p)) : 'preço na Shopee';
       document.querySelector('meta[name="description"]').setAttribute('content',
         p.nome + ' por ' + precoTxt + ' na Shopee. ' + (p.descricao || ''));
@@ -161,13 +161,14 @@
           ${temAv ? `<p class="card-rating"><span class="star">★</span> <b>${Number(p.avaliacao).toFixed(1).replace('.', ',')}</b> de 5 — avaliação de quem comprou na Shopee</p>` : ''}
           ${p.vendas ? `<p class="card-sales">${escapeHtml(p.vendas)}</p>` : ''}
           ${p.marca ? `<p>Marca: <b>${escapeHtml(p.marca)}</b></p>` : ''}
-          <p class="price">${precoNum(p) != null ? BRL.format(precoNum(p)) : 'Ver preço na Shopee'}<small>na Shopee</small></p>
+          <p class="price">${precoNum(p) != null ? BRL.format(precoNum(p)) : 'Ver preço na Shopee'} <small>na Shopee</small></p>
           ${coresHTML(p)}
           <p class="desc">${escapeHtml(p.descricao || '')}</p>
           <a class="btn btn-block" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>
+          <a class="btn btn-block btn-whats" href="https://wa.me/?text=${encodeURIComponent('Olha esse achadinho: ' + p.nome + ' por ' + (precoNum(p) != null ? BRL.format(precoNum(p)) : 'preço na Shopee') + ' — ' + p.link_afiliado)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
           <p class="trust-micro">🔒 Compra segura na Shopee · pagamento por lá${micro ? `<br><span class="star">★</span> ${micro}` : ''}</p>
           <div class="affiliate-note">
-            <b>Compra segura na Shopee:</b> ao clicar no botão, você será levada para a página do produto na Shopee, onde a compra acontece. A Acharia é uma vitrine de afiliados e pode receber uma comissão pela indicação, sem custo extra para você. Preço e frete conferidos na Shopee — podem variar por lá.
+            <b>Compra segura na Shopee:</b> ao clicar no botão, você será levada para a página do produto na Shopee, onde a compra acontece. A Garimpos da Mi é uma vitrine de afiliados e pode receber uma comissão pela indicação, sem custo extra para você. Preço e frete conferidos na Shopee — podem variar por lá.
           </div>
           <ul class="meta-list">
             <li><b>Categoria:</b> ${escapeHtml(CATEGORIAS[p.categoria] || p.categoria)}</li>
@@ -206,7 +207,7 @@
 
       // CTA fixo no mobile
       const sticky = document.getElementById('sticky-cta');
-      document.getElementById('sticky-preco').innerHTML = (precoNum(p) != null ? BRL.format(precoNum(p)) : 'Ver preço') + '<small>na Shopee</small>';
+      document.getElementById('sticky-preco').innerHTML = (precoNum(p) != null ? BRL.format(precoNum(p)) : 'Ver preço') + ' <small>na Shopee</small>';
       const sb = document.getElementById('sticky-botao');
       sb.href = p.link_afiliado; sb.dataset.afiliado = p.id;
       sticky.classList.remove('hidden');

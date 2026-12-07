@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://acharia.vercel.app/sitemap.xml
+Sitemap: https://garimpos-da-mi.vercel.app/sitemap.xml

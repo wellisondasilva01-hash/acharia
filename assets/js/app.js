@@ -1,4 +1,4 @@
-/* ACHARIA — lógica compartilhada: catálogo, cards, busca/filtros, looks, carrossel, cliques de afiliado */
+/* GARIMPOS DA MI — lógica compartilhada: catálogo, cards, busca/filtros, looks, carrossel, cliques de afiliado */
 const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
 const CATEGORIAS = {
@@ -224,6 +224,10 @@ function cardHTML(p, opts = {}) {
       : `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`)
     : '';
   const preco = precoNum(p);
+  // Compartilhar no WhatsApp: mensagem com nome, preço e link de afiliado.
+  const whats = (p.link_afiliado && /^https?:\/\//.test(p.link_afiliado))
+    ? `<a class="btn${opts.compact ? ' btn-mini' : ''} btn-whats" href="https://wa.me/?text=${encodeURIComponent('Olha esse achadinho: ' + p.nome + ' por ' + (preco != null ? BRL.format(preco) : 'preço na Shopee') + ' — ' + p.link_afiliado)}" target="_blank" rel="noopener">${opts.compact ? 'WhatsApp' : 'Compartilhar no WhatsApp'}</a>`
+    : '';
   const vendas = (opts.compact || !p.vendas) ? '' : `<span class="card-sales">${escapeHtml(p.vendas)}</span>`;
   return `<article class="card${opts.compact ? ' card-compact' : ''}">
     <div class="card-media">
@@ -234,10 +238,11 @@ function cardHTML(p, opts = {}) {
       <span class="card-cat">${escapeHtml(CATEGORIAS[p.categoria] || p.categoria)}</span>
       <h3 class="card-title"><a href="produto.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.nome)}</a></h3>
       ${estrelas(p.avaliacao)}
-      ${preco != null ? `<span class="card-price">${BRL.format(preco)}<small>na Shopee</small></span>` : ''}
+      ${preco != null ? `<span class="card-price">${BRL.format(preco)} <small>na Shopee</small></span>` : ''}
       ${coresMiniHTML(p)}
       ${vendas}
       ${cta}
+      ${whats}
     </div>
   </article>`;
 }
@@ -441,18 +446,39 @@ function mostrarFavoritos() {
   abrirPainel('Favoritos', '<div class="grid grid-compact" id="grid-favoritos"></div>');
   renderGrid(document.getElementById('grid-favoritos'), favs, { compact: true });
 }
+/* Ranking de cliques em "Comprar na Shopee" (localStorage 'acharia_cliques',
+   o mesmo registro do contador de cliques): agrega por produto, top 5. */
+function rankingCliques() {
+  let log = [];
+  try { log = JSON.parse(localStorage.getItem('acharia_cliques') || '[]'); } catch (e) { log = []; }
+  if (!Array.isArray(log)) return [];
+  const cont = {};
+  log.forEach(ev => { if (ev && ev.produto) cont[ev.produto] = (cont[ev.produto] || 0) + 1; });
+  return Object.entries(cont).sort((a, b) => b[1] - a[1]).slice(0, 5);
+}
 function mostrarPerfil() {
+  const top = rankingCliques();
+  const maisClicados = top.length
+    ? `<h3 class="painel-sub">Mais clicados</h3>
+    <ol class="painel-lista">
+      ${top.map(([id, n]) => {
+        const p = ((CATALOGO && CATALOGO.produtos) || []).find(x => x.id === id);
+        return `<li><a href="produto.html?id=${encodeURIComponent(id)}">${escapeHtml(p ? p.nome : id)}</a> — ${n} ${n === 1 ? 'clique' : 'cliques'}</li>`;
+      }).join('')}
+    </ol>`
+    : '';
   abrirPainel('Perfil', `
-    <h3 class="painel-sub">Acharia.</h3>
-    <p>Acharia é uma curadoria de achadinhos femininos na Shopee — para você se sentir linda sem pagar caro. Vestidos, blusas, calças, conjuntos, saias, bolsas, calçados e acessórios, todos com preço e avaliação verificados.</p>
+    <h3 class="painel-sub">Garimpos da Mi.</h3>
+    <p>Garimpos da Mi é uma curadoria de achadinhos femininos na Shopee — para você se sentir linda sem pagar caro. Vestidos, blusas, calças, conjuntos, saias, bolsas, calçados e acessórios, todos com preço e avaliação verificados.</p>
     <h3 class="painel-sub">Como funciona</h3>
     <ol class="painel-lista">
       <li>Escolha sem erro — só entra aqui o que tem avaliação real e preço justo.</li>
       <li>Um clique e é seu — você vai direto para o produto na Shopee.</li>
       <li>Compre tranquila — pagamento e entrega pela Shopee, com total segurança.</li>
     </ol>
+    ${maisClicados}
     <h3 class="painel-sub">Aviso de afiliado</h3>
-    <p>A Acharia é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>`);
+    <p>A Garimpos da Mi é uma vitrine de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Comprar na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>`);
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-fechar-painel]')) fecharPainel();

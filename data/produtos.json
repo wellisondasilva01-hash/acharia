@@ -20,7 +20,7 @@
   ]
  },
  "loja": {
-  "nome": "Acharia",
+  "nome": "Garimpos da Mi",
   "tagline": "Achadinhos escolhidos a dedo, para você."
  },
  "categorias": [
@@ -633,7 +633,7 @@
    "nome": "Brinco Feminino Metálico Ondulado Dourado",
    "categoria": "acessorios",
    "marca": "Y.M.C",
-   "preco": 12.45,
+   "preco": 17.99,
    "preco_anterior": null,
    "avaliacao": 4.9,
    "vendas": "1 mil+ vendas",
@@ -1472,7 +1472,7 @@
   },
   {
    "id": "vestido-midi-metalizado-verao",
-   "nome": "Vestido Midi Feminino Metalizado Moda Verão",
+   "nome": "Vestido Curto Metalizado Holográfico",
    "categoria": "vestidos",
    "marca": null,
    "preco": 38.44,
@@ -1482,51 +1482,13 @@
    "comissao": 36.5,
    "link_afiliado": "https://s.shopee.com.br/6VPzI0VUOs",
    "imagem": null,
-   "imagem_local": "assets/img/vestido-midi-metalizado-verao.jpg",
-   "descricao": "Vestido midi feminino metalizado, moda verão. Brilho na medida para sair à noite.",
+   "imagem_local": "assets/img/vestido-metalizado-holografico-real.jpg",
+   "descricao": "Vestido curto holográfico azul-lilás, frente única com keyhole no busto e recortes na cintura. Brilho holográfico para sair à noite.",
    "destaque": false,
    "visivel": true,
    "ocasiao": "festa/sair",
-   "imagem_gerada": true,
-   "foto_modelo": true,
-   "cores": [
-    {
-     "nome": "Verde",
-     "hex": "#2E8B57",
-     "imagem": "assets/img/vestido-midi-metalizado-verao.jpg"
-    },
-    {
-     "nome": "Vermelho",
-     "hex": "#C0392B",
-     "imagem": "assets/img/vestido-midi-metalizado-verao-cor-vermelho.jpg"
-    },
-    {
-     "nome": "Azul",
-     "hex": "#5B8DEF",
-     "imagem": "assets/img/vestido-midi-metalizado-verao-cor-azul.jpg"
-    },
-    {
-     "nome": "Prata",
-     "hex": "#C0C0C0",
-     "imagem": "assets/img/vestido-midi-metalizado-verao-cor-prata.jpg"
-    },
-    {
-     "nome": "Ouro",
-     "hex": "#D4AF37",
-     "imagem": "assets/img/vestido-midi-metalizado-verao-cor-ouro.jpg"
-    },
-    {
-     "nome": "Rosa",
-     "hex": "#F2A0B5",
-     "imagem": "assets/img/vestido-midi-metalizado-verao-cor-rosa.jpg"
-    },
-    {
-     "nome": "Preto",
-     "hex": "#1A1A1A",
-     "imagem": "assets/img/vestido-midi-metalizado-verao-cor-preto.jpg"
-    }
-   ],
-   "cor_inicial": "Verde"
+   "imagem_gerada": false,
+   "foto_modelo": true
   },
   {
    "id": "vestido-curto-manga-curta-estampa-floral-glamaura",
@@ -1711,7 +1673,7 @@
   },
   {
    "id": "vestido-feminino-midi-com-fenda-estampa-floral-verde-manga-b",
-   "nome": "Vestido Feminino Midi com Fenda Estampa Floral Verde, Manga Bufante e",
+   "nome": "Vestido Feminino Midi com Fenda Estampa Floral Verde, Manga Bufante",
    "categoria": "vestidos",
    "marca": null,
    "preco": 66.0,
@@ -1731,7 +1693,7 @@
   },
   {
    "id": "vestido-feminino-de-alca-canelado-basico-vestido-midi-vestid",
-   "nome": "Vestido Feminino De Alça Canelado Básico Vestido Midi Vestido Feminino De",
+   "nome": "Vestido Feminino de Alça Canelado Básico Midi",
    "categoria": "vestidos",
    "marca": null,
    "preco": 32.0,
@@ -1751,7 +1713,7 @@
   },
   {
    "id": "vestido-midi-feminino-fenda-lateral-longo-tecido-p-m-g-moda",
-   "nome": "Vestido Mídi Feminino Fenda Lateral Longo Tecido P M G Moda Blogueira",
+   "nome": "Vestido Mídi Feminino Fenda Lateral Longo",
    "categoria": "vestidos",
    "marca": null,
    "preco": 50.0,
@@ -1771,7 +1733,7 @@
   },
   {
    "id": "kit-2-3-4-vestido-tubinho-feminino-canelado-alcinha-basico-v",
-   "nome": "Kit 2 3 4 Vestido Tubinho Feminino Canelado Alcinha Básico – Vestidinho",
+   "nome": "Kit 2 3 4 Vestido Tubinho Feminino Canelado Alcinha Básico",
    "categoria": "vestidos",
    "marca": null,
    "preco": 49.9,
@@ -1851,7 +1813,7 @@
   },
   {
    "id": "camisa-manga-longa-feminina-social-y-casual-listrada-em-crep",
-   "nome": "Camisa Manga Longa Feminina Social y Casual Listrada em crepinho blusinha",
+   "nome": "Camisa Manga Longa Feminina Social e Casual Listrada em Crepinho",
    "categoria": "blusas",
    "marca": null,
    "preco": 50.13,
@@ -1991,7 +1953,7 @@
   },
   {
    "id": "cropped-feminino-canelado-alca-fina-regata-feminina-new-york",
-   "nome": "Cropped Feminino Canelado Alça Fina Regata Feminina New York Blusinha",
+   "nome": "Cropped Feminino Canelado Alça Fina Regata New York",
    "categoria": "blusas",
    "marca": null,
    "preco": 19.5,
@@ -2031,7 +1993,7 @@
   },
   {
    "id": "blusa-feminina-estilosa-cropped-tricot-modal-texturizado-alc",
-   "nome": "Blusa Feminina Estilosa Cropped Tricot Modal Texturizado Alça DAIANA Sem",
+   "nome": "Blusa Feminina Estilosa Cropped Tricot Modal Texturizado Alça Daiana",
    "categoria": "blusas",
    "marca": null,
    "preco": 24.99,
@@ -2071,7 +2033,7 @@
   },
   {
    "id": "calca-cargo-feminina-preta-skinny-estilosa-moda-cinto-calca",
-   "nome": "Calça Cargo Feminina preta skinny estilosa moda cinto calça comprida",
+   "nome": "Calça Cargo Feminina Preta Skinny Estilosa com Cinto",
    "categoria": "calcas",
    "marca": null,
    "preco": 110.62,
@@ -2091,7 +2053,7 @@
   },
   {
    "id": "calca-jogger-street-feminina-ampla-bolsos-funcionais-cintura",
-   "nome": "Calça Jogger Street Feminina Ampla Bolsos Funcionais Cintura e Bainha com",
+   "nome": "Calça Jogger Street Feminina Ampla Bolsos Funcionais Cintura e Bainha",
    "categoria": "calcas",
    "marca": null,
    "preco": 99.9,
@@ -2111,7 +2073,7 @@
   },
   {
    "id": "saida-de-praia-calca-pantalona-de-tule",
-   "nome": "Saida de praia calça pantalona de tule",
+   "nome": "Saída de Praia Calça Pantalona de Tule",
    "categoria": "calcas",
    "marca": null,
    "preco": 40.0,
@@ -2131,7 +2093,7 @@
   },
   {
    "id": "calca-pantalona-feminina-fendas-laterais-cintura-alto-forrad",
-   "nome": "Calça Pantalona Feminina Fendas Laterais Cintura Alto Forrado Moda Super",
+   "nome": "Calça Pantalona Feminina Fendas Laterais Cintura Alta Forrada",
    "categoria": "calcas",
    "marca": null,
    "preco": 39.99,
@@ -2151,7 +2113,7 @@
   },
   {
    "id": "calca-pantalona-feminina-wide-leg-moletinho-algodao-premium",
-   "nome": "Calça Pantalona Feminina Wide Leg Moletinho Algodão Premium Envio Rápido",
+   "nome": "Calça Pantalona Feminina Wide Leg Moletinho Algodão Premium",
    "categoria": "calcas",
    "marca": null,
    "preco": 48.93,
@@ -2191,7 +2153,7 @@
   },
   {
    "id": "calca-tule-saia-de-praia-bolinha-saida-de-praia-saida-de-pra",
-   "nome": "Calça Tule Saia de Praia Bolinha Saída de Praia",
+   "nome": "Calça Tule Saia de Praia Bolinha",
    "categoria": "calcas",
    "marca": null,
    "preco": 18.04,
@@ -2231,7 +2193,7 @@
   },
   {
    "id": "calca-de-moletom-grossa-sem-felpa-feminina-inverno-jogger-c",
-   "nome": "Calça de Moletom Grossa Sem Felpa Feminina Inverno Jogger c/ Bolsos Tecido",
+   "nome": "Calça de Moletom Grossa Sem Felpa Feminina Inverno Jogger com Bolsos",
    "categoria": "calcas",
    "marca": null,
    "preco": 42.0,
@@ -2251,7 +2213,7 @@
   },
   {
    "id": "vestido-3-marias-liso-longo-com-botoes-forrados-e-cinto-com",
-   "nome": "Vestido 3 Marias Liso Longo Com Botões Forrados e Cinto com Detalhe em",
+   "nome": "Vestido 3 Marias Liso Longo com Botões Forrados e Cinto",
    "categoria": "vestidos",
    "marca": null,
    "preco": 105.0,
@@ -2311,7 +2273,7 @@
   },
   {
    "id": "conjunto-de-calca-fitness-empina-bumbum-feminino-academia",
-   "nome": "conjunto de calça fitness empina bumbum feminino academia",
+   "nome": "Conjunto de Calça Fitness Empina Bumbum Feminino Academia",
    "categoria": "conjuntos",
    "marca": null,
    "preco": 99.0,
@@ -2351,7 +2313,7 @@
   },
   {
    "id": "conjunto-calca-e-blusa-feminina-calca-pantalona-com-blusa-fe",
-   "nome": "Conjunto Calça e Blusa Feminina Calça Pantalona Com Blusa Feminina Manga",
+   "nome": "Conjunto Calça Pantalona e Blusa Feminina",
    "categoria": "conjuntos",
    "marca": null,
    "preco": 49.14,
@@ -2391,7 +2353,7 @@
   },
   {
    "id": "conjunto-2-pecas-short-cintura-alta-estampado-blusa-regata-c",
-   "nome": "Conjunto 2 peças Short Cintura Alta Estampado + Blusa Regata Casual Dia a",
+   "nome": "Conjunto 2 Peças Short Cintura Alta Estampado + Blusa Regata Casual",
    "categoria": "conjuntos",
    "marca": null,
    "preco": 42.9,
@@ -2411,7 +2373,7 @@
   },
   {
    "id": "conjunto-blusa-regata-e-short-com-bolso-feminino-cos-cintura",
-   "nome": "Conjunto Blusa Regata e Short com Bolso Feminino Cós Cintura Alta com",
+   "nome": "Conjunto Blusa Regata e Short com Bolso Feminino Cós Cintura Alta",
    "categoria": "conjuntos",
    "marca": null,
    "preco": 42.9,
@@ -2451,7 +2413,7 @@
   },
   {
    "id": "conjunto-feminino-blusa-regata-e-short-com-bolso-cintura-alt",
-   "nome": "Conjunto Feminino Blusa Regata e Short Com Bolso Cintura Alta Soltinho Não",
+   "nome": "Conjunto Feminino Blusa Regata e Short com Bolso Cintura Alta Soltinho",
    "categoria": "conjuntos",
    "marca": null,
    "preco": 42.9,
@@ -2491,7 +2453,7 @@
   },
   {
    "id": "saia-curta-feminina-acetinada-alfaiataria-com-ziper-traseiro",
-   "nome": "Saia Curta Feminina Acetinada Alfaiataria Com Zíper Traseiro Moda Festa",
+   "nome": "Saia Curta Feminina Acetinada Alfaiataria com Zíper Traseiro",
    "categoria": "saias",
    "marca": null,
    "preco": 59.49,
@@ -2511,7 +2473,7 @@
   },
   {
    "id": "shorts-saia-couro-feminina-plissada-street-cintura-alta-cour",
-   "nome": "Shorts Saia Couro Feminina Plissada Street Cintura Alta Couro Cosplay",
+   "nome": "Shorts Saia Couro Feminina Plissada Street Cintura Alta",
    "categoria": "saias",
    "marca": null,
    "preco": 119.9,
@@ -2571,7 +2533,7 @@
   },
   {
    "id": "saia-longa-saida-de-praia-furada-com-fendas-e-cordao-de-regu",
-   "nome": "Saia longa Saída de praia furada com fendas e cordão de regulagem na",
+   "nome": "Saia Longa Saída de Praia Furada com Fendas e Cordão de Regulagem",
    "categoria": "saias",
    "marca": null,
    "preco": 29.8,
@@ -2611,7 +2573,7 @@
   },
   {
    "id": "short-saia-alfaiataria-cintura-alta-elegante-com-fivela-moda",
-   "nome": "Short Saia Alfaiataria Cintura Alta Elegante Com Fivela Moda Blogueira",
+   "nome": "Short Saia Alfaiataria Cintura Alta Elegante com Fivela",
    "categoria": "saias",
    "marca": null,
    "preco": 24.9,
@@ -2631,7 +2593,7 @@
   },
   {
    "id": "saia-curta-tricot-furadinha-saida-de-praia-feminina-estilo-v",
-   "nome": "Saia CURTA Tricot Furadinha – Saída de Praia Feminina Estilo Verão / Mini",
+   "nome": "Saia Curta Tricot Furadinha Saída de Praia Feminina Estilo Verão",
    "categoria": "saias",
    "marca": null,
    "preco": 19.99,
@@ -2651,7 +2613,7 @@
   },
   {
    "id": "saia-feminina-premium-midi-regata-com-fenda-feminino-luxo-pa",
-   "nome": "Saia Feminina Premium Midi Regata Com Fenda Feminino Luxo Para Festas",
+   "nome": "Saia Feminina Premium Midi Regata com Fenda Luxo para Festas",
    "categoria": "saias",
    "marca": null,
    "preco": 49.99,
@@ -2671,7 +2633,7 @@
   },
   {
    "id": "estilo-vintage-feminino-bolsa-de-mao-marrom-designer-versati",
-   "nome": "Estilo Vintage Feminino Bolsa de mão Marrom Designer Versátil Bolsa a",
+   "nome": "Estilo Vintage Feminino Bolsa de Mão Marrom Designer Versátil",
    "categoria": "bolsas",
    "marca": null,
    "preco": 53.98,
@@ -2691,7 +2653,7 @@
   },
   {
    "id": "bolsa-feminina-pequena-alca-transversal-tiracolo-lado-latera",
-   "nome": "Bolsa Feminina Pequena Alça Transversal Tiracolo Lado Lateral Mão Marca",
+   "nome": "Bolsa Feminina Pequena Alça Transversal Tiracolo",
    "categoria": "bolsas",
    "marca": null,
    "preco": 149.99,
@@ -2731,7 +2693,7 @@
   },
   {
    "id": "bolsa-feminina-media-bolsas-femininas-bolsa-pequena-feminina",
-   "nome": "Bolsa Feminina Media Bolsas Femininas Bolsa Pequena Feminina Bolsa Media",
+   "nome": "Bolsa Feminina Média Pequena",
    "categoria": "bolsas",
    "marca": null,
    "preco": 29.9,
@@ -2751,7 +2713,7 @@
   },
   {
    "id": "bolsas-femininas-bolsa-feminina-pequena-media-feminina-bolsa",
-   "nome": "Bolsas Femininas Bolsa Feminina Pequena Media Feminina Bolsa Transversal",
+   "nome": "Bolsa Feminina Pequena Média Transversal",
    "categoria": "bolsas",
    "marca": null,
    "preco": 29.9,
@@ -2771,7 +2733,7 @@
   },
   {
    "id": "bolsa-feminina-bolsas-femininas-bolsinha-media-feminina-bols",
-   "nome": "Bolsa feminina bolsas femininas bolsinha media feminina bolsa tiracolo",
+   "nome": "Bolsa Feminina Média Tiracolo",
    "categoria": "bolsas",
    "marca": null,
    "preco": 29.9,
@@ -2791,7 +2753,7 @@
   },
   {
    "id": "kit-bolsa-feminina-transversal-bolsa-tiracolo-anjik-carteira",
-   "nome": "Kit Bolsa Feminina Transversal Bolsa Tiracolo Anjik + Carteira Tendência",
+   "nome": "Kit Bolsa Feminina Transversal Tiracolo Anjik + Carteira Tendência",
    "categoria": "bolsas",
    "marca": null,
    "preco": 39.9,
@@ -2811,7 +2773,7 @@
   },
   {
    "id": "bolsa-feminina-bolsas-femininas-pequena-de-mao-tiracolo-bols",
-   "nome": "Bolsa Feminina Bolsas Femininas Pequena De Mão Tiracolo Bolsinha Bag",
+   "nome": "Bolsa Feminina Pequena de Mão Tiracolo",
    "categoria": "bolsas",
    "marca": null,
    "preco": 29.9,
@@ -2891,7 +2853,7 @@
   },
   {
    "id": "salto-bloco-sandalia-feminina-salto-grosso-quadrado-vermelho",
-   "nome": "Salto Bloco Sandália Feminina Salto Grosso Quadrado Vermelho Super",
+   "nome": "Salto Bloco Sandália Feminina Salto Grosso Quadrado Vermelho",
    "categoria": "calcados",
    "marca": null,
    "preco": 109.9,
@@ -2931,7 +2893,7 @@
   },
   {
    "id": "sapatilha-feminina-bico-fino-caramelo-elegante-sapato-femini",
-   "nome": "Sapatilha Feminina Bico Fino Caramelo Elegante Sapato Feminino Confortável",
+   "nome": "Sapatilha Feminina Bico Fino Caramelo Elegante Confortável",
    "categoria": "calcados",
    "marca": null,
    "preco": 34.74,
@@ -2951,7 +2913,7 @@
   },
   {
    "id": "sapatilha-feminina-rasteirinha-sandalia-mocassim-feminino-ca",
-   "nome": "Sapatilha Feminina Rasteirinha Sandália Mocassim Feminino Casual Preta",
+   "nome": "Sapatilha Feminina Rasteirinha Sandália Mocassim Casual Preta",
    "categoria": "calcados",
    "marca": null,
    "preco": 40.99,
@@ -2971,7 +2933,7 @@
   },
   {
    "id": "sapatilha-feminina-mocassim-feminino-rasteirinha-rasteira-ca",
-   "nome": "Sapatilha Feminina Mocassim Feminino Rasteirinha Rasteira Casual Bico Fino",
+   "nome": "Sapatilha Feminina Mocassim Rasteirinha Casual Bico Fino",
    "categoria": "calcados",
    "marca": null,
    "preco": 40.99,
@@ -3011,7 +2973,7 @@
   },
   {
    "id": "sapatilha-bico-feminina-fino-casual-confortavel-sapato-bico",
-   "nome": "Sapatilha Bico Feminina Fino Casual Confortável Sapato bico ALONGADO D",
+   "nome": "Sapatilha Bico Feminina Fino Casual Confortável Sapato Bico Alongado",
    "categoria": "calcados",
    "marca": null,
    "preco": 45.97,
@@ -3031,7 +2993,7 @@
   },
   {
    "id": "sapatilha-feminino-mule-sapato-bico-fino-mocassim-rasteirinh",
-   "nome": "Sapatilha Feminino Mule Sapato Bico Fino Mocassim Rasteirinha Feminina",
+   "nome": "Sapatilha Feminina Mule Bico Fino Mocassim Rasteirinha",
    "categoria": "calcados",
    "marca": null,
    "preco": 40.99,
@@ -3051,7 +3013,7 @@
   },
   {
    "id": "oculos-de-sol-london-gatinho-premium-vintage-classico-retro",
-   "nome": "Óculos de Sol London Gatinho Premium Vintage Clássico Retrô Blogueira",
+   "nome": "Óculos de Sol London Gatinho Premium Vintage Clássico Retrô",
    "categoria": "acessorios",
    "marca": null,
    "preco": 56.0,
@@ -3071,7 +3033,7 @@
   },
   {
    "id": "oculos-de-sol-capri-feminino-quadrado-grande-premium-classic",
-   "nome": "Óculos de Sol Capri Feminino Quadrado Grande Premium Clássico Blogueira",
+   "nome": "Óculos de Sol Capri Feminino Quadrado Grande Premium Clássico",
    "categoria": "acessorios",
    "marca": null,
    "preco": 56.0,
@@ -3091,7 +3053,7 @@
   },
   {
    "id": "oculos-de-sol-jade-gatinho-premium-vintage-classico-blogueir",
-   "nome": "Óculos de Sol Jade Gatinho Premium Vintage Clássico Blogueira Praia uv400",
+   "nome": "Óculos de Sol Jade Gatinho Premium Vintage Clássico Praia UV400",
    "categoria": "acessorios",
    "marca": null,
    "preco": 56.0,
@@ -3111,7 +3073,7 @@
   },
   {
    "id": "maxi-brinco-feminino-com-franja-e-micangas-sofisticacao-e-co",
-   "nome": "Maxi Brinco Feminino com Franja e Miçangas - Sofisticação e Cor para Um",
+   "nome": "Maxi Brinco Feminino com Franja e Miçangas",
    "categoria": "acessorios",
    "marca": null,
    "preco": 29.9,
@@ -3151,7 +3113,7 @@
   },
   {
    "id": "brinco-feminino-de-prata-925-lua-nova-banhado-a-prata-925-it",
-   "nome": "Brinco Feminino De Prata 925 Lua Nova Banhado a Prata 925 Italiana Brinco",
+   "nome": "Brinco Feminino de Prata 925 Lua Nova Banhado a Prata Italiana",
    "categoria": "acessorios",
    "marca": null,
    "preco": 15.9,
@@ -3231,7 +3193,7 @@
   },
   {
    "id": "colar-feminino-gargantilhas-chocker-cristais-de-vidro-colori",
-   "nome": "Colar feminino Gargantilhas chocker cristais de vidro colorido moda",
+   "nome": "Colar Feminino Gargantilha Choker Cristais de Vidro Coloridos",
    "categoria": "acessorios",
    "marca": null,
    "preco": 19.9,
@@ -3271,7 +3233,7 @@
   },
   {
    "id": "anel-feminino-de-letra-entre-e-escolha-a-sua-banho-a-ouro-24",
-   "nome": "Anel Feminino De Letra Entre e Escolha a Sua Banho a Ouro 24k Solitário",
+   "nome": "Anel Feminino de Letra Banho a Ouro 24k Solitário",
    "categoria": "acessorios",
    "marca": null,
    "preco": 20.35,
@@ -3371,7 +3333,7 @@
   },
   {
    "id": "cinto-feminino-marrocos-boho-country-chic-disco-couro-vegano",
-   "nome": "Cinto Feminino Marrocos Boho Country Chic Disco - Couro Vegano Elegante e",
+   "nome": "Cinto Feminino Marrocos Boho Country Chic Disco Couro Vegano Elegante",
    "categoria": "acessorios",
    "marca": null,
    "preco": 49.9,
@@ -3391,7 +3353,7 @@
   },
   {
    "id": "choker-com-pingente-signos-de-prata-925-colar-feminino-40cm",
-   "nome": "Choker com Pingente Signos de Prata 925 Colar Feminino 40cm Banhado",
+   "nome": "Choker com Pingente Signos de Prata 925 Colar Feminino 40cm",
    "categoria": "acessorios",
    "marca": null,
    "preco": 25.9,
@@ -3451,7 +3413,7 @@
   },
   {
    "id": "kit-3-bolsa-feminina-sacola-shopper-transversal-de-ombro-peq",
-   "nome": "Kit 3 Bolsa Feminina Sacola Shopper Transversal De Ombro Pequena De Lado E",
+   "nome": "Kit 3 Bolsa Feminina Sacola Shopper Transversal de Ombro Pequena de Lado",
    "categoria": "bolsas",
    "marca": null,
    "preco": 99.9,
