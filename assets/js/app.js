@@ -224,10 +224,6 @@ function cardHTML(p, opts = {}) {
       : `<a class="btn" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>`)
     : '';
   const preco = precoNum(p);
-  // Compartilhar no WhatsApp: mensagem com nome, preço e link de afiliado.
-  const whats = (p.link_afiliado && /^https?:\/\//.test(p.link_afiliado))
-    ? `<a class="btn${opts.compact ? ' btn-mini' : ''} btn-whats" href="https://wa.me/?text=${encodeURIComponent('Olha esse achadinho: ' + p.nome + ' por ' + (preco != null ? BRL.format(preco) : 'preço na Shopee') + ' — ' + p.link_afiliado)}" target="_blank" rel="noopener">${opts.compact ? 'WhatsApp' : 'Compartilhar no WhatsApp'}</a>`
-    : '';
   const vendas = (opts.compact || !p.vendas) ? '' : `<span class="card-sales">${escapeHtml(p.vendas)}</span>`;
   return `<article class="card${opts.compact ? ' card-compact' : ''}">
     <div class="card-media">
@@ -242,7 +238,6 @@ function cardHTML(p, opts = {}) {
       ${coresMiniHTML(p)}
       ${vendas}
       ${cta}
-      ${whats}
     </div>
   </article>`;
 }

@@ -199,11 +199,6 @@ section { margin-bottom: var(--section-gap); }
 .btn-small { min-height: 40px; padding: 8px 14px; font-size: 13px; }
 .btn-danger { background: var(--error); border-color: var(--error); }
 .btn-danger:hover { background: #8f1b12; }
-/* Compartilhar no WhatsApp: verde do app, branco por cima. */
-.btn-whats { background: #25D366; border-color: #25D366; }
-.btn-whats:hover, .btn-whats:active { background: #1da851; border-color: #1da851; }
-/* Nos cards, o botão do WhatsApp ocupa a largura do card, abaixo do CTA. */
-.card .btn-whats { display: flex; width: 100%; margin-top: 8px; min-height: 40px; padding: 10px 12px; font-size: 13px; }
 .trust-micro { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .trust-micro .star { color: var(--gold); }
 

@@ -165,7 +165,6 @@
           ${coresHTML(p)}
           <p class="desc">${escapeHtml(p.descricao || '')}</p>
           <a class="btn btn-block" href="${escapeHtml(p.link_afiliado)}" target="_blank" rel="nofollow sponsored noopener" data-afiliado="${escapeHtml(p.id)}">Comprar na Shopee</a>
-          <a class="btn btn-block btn-whats" href="https://wa.me/?text=${encodeURIComponent('Olha esse achadinho: ' + p.nome + ' por ' + (precoNum(p) != null ? BRL.format(precoNum(p)) : 'preço na Shopee') + ' — ' + p.link_afiliado)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
           <p class="trust-micro">🔒 Compra segura na Shopee · pagamento por lá${micro ? `<br><span class="star">★</span> ${micro}` : ''}</p>
           <div class="affiliate-note">
             <b>Compra segura na Shopee:</b> ao clicar no botão, você será levada para a página do produto na Shopee, onde a compra acontece. A Garimpos da Mi é uma vitrine de afiliados e pode receber uma comissão pela indicação, sem custo extra para você. Preço e frete conferidos na Shopee — podem variar por lá.
