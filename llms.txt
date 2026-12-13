@@ -1,0 +1,12 @@
+# Garimpos da Mi
+
+> Vitrine brasileira de curadoria de moda feminina na Shopee: vestidos, calças, blusas, cropped e achadinhos escolhidos a dedo, em geral até R$ 50, com avaliação real de compradoras e preço verificado. É uma vitrine de afiliado do Programa de Afiliados Shopee — pagamento, entrega e troca são feitos na Shopee; a vitrine pode receber comissão sem custo adicional para a compradora.
+
+## Categorias
+- Vestidos: https://garimpos-da-mi.vercel.app/index.html?categoria=vestidos
+- Calças: https://garimpos-da-mi.vercel.app/index.html?categoria=calcas
+- Blusas: https://garimpos-da-mi.vercel.app/index.html?categoria=blusas
+
+## Páginas
+- [Vitrine](https://garimpos-da-mi.vercel.app/): todos os achadinhos, com busca por nome e cor e filtro por categoria.
+- Blog parceiro de reviews de beleza: https://belezaquevale.pages.dev/
