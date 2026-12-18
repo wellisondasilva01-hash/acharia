@@ -4016,7 +4016,7 @@
       "imagem_local": "assets/img/vestido-verde-curto-manga-muscle.jpg",
       "descricao": "Vestido casual curto verde liso com manga muscle, 100% algodão, estilo moda gringa.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "dia a dia",
       "foto_modelo": true
     },
@@ -4035,7 +4035,7 @@
       "imagem_local": "assets/img/short-saia-vermelho-malha.jpg",
       "descricao": "Saia shortinho vermelha de malha anarruga, cintura alta com elástico e detalhe de corrente dourada.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "festa/sair",
       "foto_modelo": true
     },
@@ -4054,7 +4054,7 @@
       "imagem_local": "assets/img/calca-pantalona-branca-wide-leg.jpg",
       "descricao": "Calça pantalona branca cintura alta wide leg, fluida e leve com transparência, para verão, praia e resort.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "praia/verão",
       "foto_modelo": true
     },
@@ -4073,7 +4073,7 @@
       "imagem_local": "assets/img/conjunto-verde-oliva-alfaiataria.jpg",
       "descricao": "Conjunto de alfaiataria verde oliva com blazer cropped de manga curta e calça wide leg cintura alta com laço.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "trabalho",
       "foto_modelo": true
     },
@@ -4092,7 +4092,7 @@
       "imagem_local": "assets/img/sandalia-prata-salto-baixo.jpg",
       "descricao": "Sandália prata de salto baixo com laço na frente, tira no tornozelo e bico quadrado.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "festa/sair",
       "foto_modelo": false
     },
@@ -4111,7 +4111,7 @@
       "imagem_local": "assets/img/cropped-vermelho-alcinha-poliamida.jpg",
       "descricao": "Blusa regata top cropped vermelha de poliamida, básica de alcinha fina.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "dia a dia",
       "foto_modelo": false
     },
@@ -4130,7 +4130,7 @@
       "imagem_local": "assets/img/vestido-branco-croche-frente-unica.jpg",
       "descricao": "Vestido branco de crochê frente única com argola e recortes, tamanho P.",
       "destaque": false,
-      "visivel": true,
+      "visivel": false,
       "ocasiao": "praia/verão",
       "foto_modelo": true
     }
